@@ -8,6 +8,7 @@ Four club sites that share the `troy-high-llm` Firebase project but stay separat
 | Troy Learning League | `sites/tll` | troy-learning-league.web.app | Newsletter subscribers |
 | SUPER DW | `sites/superdw` | superdw-crystals.web.app | Order requests (no payment) |
 | Troy Car Club | `sites/carclub` | troy-car-club.web.app | M4 vs M5 poll votes |
+| 2nd Surf | `sites/surf` | second-surf-oc.web.app | Contact messages, rental requests (1 per 2 min, 20 per account each) |
 
 ## How it is protected
 
@@ -51,14 +52,14 @@ If a site name is taken, pick another and update `club-sites/.firebaserc`.
 
 Then:
 
-1. Firebase console → Authentication → Settings → Authorized domains: add the four sign-in sites (`troy-vsa`, `troy-learning-league`, `superdw-crystals`, `troy-car-club` `.web.app`). Sign-in won't work on them until you do. Also make sure the Google sign-in provider is enabled.
+1. Firebase console → Authentication → Settings → Authorized domains: add the sign-in sites (`troy-vsa`, `troy-learning-league`, `superdw-crystals`, `troy-car-club`, `second-surf-oc` `.web.app`). Sign-in won't work on them until you do. Also make sure the Google sign-in provider is enabled.
 2. Each officer / shop owner signs in on their site once. Then:
    ```sh
    gcloud auth login
    npm run grant:site-admin -- --site vsa --email officer@gmail.com            # dry run
    npm run grant:site-admin -- --site vsa --email officer@gmail.com --execute
    ```
-   Sites: `vsa`, `tll`, `superdw`, `carclub`. Add `--remove` to take admin away.
+   Sites: `vsa`, `tll`, `superdw`, `carclub`, `surf`. Add `--remove` to take admin away.
 3. Recommended: turn on App Check (reCAPTCHA Enterprise) for Firestore to block bots, and set a budget alert under Billing.
 
 ## Using it
@@ -66,6 +67,7 @@ Then:
 - **VSA officers:** sign in on the site; an officer box appears under the punch card. Pick the meeting, type the word, choose how long check-in stays open, press **Open check-in**. The list shows who checked in and their email.
 - **SUPER DW owner:** orders are in Firestore under `sites/superdw/orders`. Change `status` to `confirmed`, `paid`, `ready`, `done` or `cancelled`.
 - **TLL officers:** subscribers are under `sites/tll/subscribers`.
+- **2nd Surf (Chris):** messages are under `sites/surf/messages`, rental requests under `sites/surf/rentals`. Set `status` to `replied`, `booked`, `done` or `cancelled`.
 
 ## Editing a site
 

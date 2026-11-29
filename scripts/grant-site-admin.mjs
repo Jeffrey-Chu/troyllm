@@ -1,9 +1,9 @@
 import { execFileSync } from 'node:child_process';
 
-// Makes a Google account an admin of ONE club website (vsa, tll, superdw or carclub).
+// Makes a Google account an admin of ONE club website (vsa, tll, superdw, carclub or surf).
 // Run by a troy-high-llm project owner. Clients can never write admin records.
 const project = 'troy-high-llm';
-const SITES = ['vsa', 'tll', 'superdw', 'carclub'];
+const SITES = ['vsa', 'tll', 'superdw', 'carclub', 'surf'];
 const args = process.argv.slice(2);
 const option = (name) => {
   const index = args.indexOf(name);

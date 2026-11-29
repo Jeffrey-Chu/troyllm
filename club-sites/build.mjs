@@ -18,7 +18,7 @@ const bundle = (entryPoints, outfile, extra = {}) => build({
   entryPoints, outfile, bundle: true, format: 'iife', minify: true, target: 'es2020', legalComments: 'none', ...extra,
 });
 
-for (const site of ['vsa', 'superdw', 'carclub']) {
+for (const site of ['vsa', 'superdw', 'carclub', 'surf']) {
   const src = join(here, 'sites', site);
   const out = join(dist, site);
   mkdirSync(out, { recursive: true });
@@ -72,4 +72,4 @@ for (const site of staticSites) {
 }
 
 rmSync(tmp, { recursive: true, force: true });
-console.log(`Built club-sites/dist: vsa, tll, superdw, carclub, ${staticSites.join(', ')}`);
+console.log(`Built club-sites/dist: vsa, tll, superdw, carclub, surf, ${staticSites.join(', ')}`);

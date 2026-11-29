@@ -1,0 +1,1055 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2nd Surf — Second-hand boards &amp; repairs, Orange County</title>
+<meta name="description" content="2nd Surf: cheap second-hand surfboards, rentals and professional repairs in Orange County. Started by Chris to keep boards out of the landfill.">
+<meta name="theme-color" content="#0f2a33">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..800,50;1,9..144,300..800,50&family=Instrument+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap">
+<style>
+:root{
+  --paper:#f3efe6; --paper2:#ebe5d8; --ink:#0f2a33; --ink2:#3d5560; --sea:#12636b; --sea2:#1d8a8f; --foam:#e3efec;
+  --wax:#e8692b; --sand:#d8c9a8; --line:rgba(15,42,51,.14);
+  --disp:"Fraunces",Georgia,serif; --body:"Instrument Sans",system-ui,sans-serif; --mono:"DM Mono",ui-monospace,monospace;
+  --r:14px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 var(--body);-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--wax);outline-offset:3px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+.mono{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;z-index:99;background:#fff;padding:8px 12px}
+
+/* grain */
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;opacity:.35;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.3 0 0 0 0 0.25 0 0 0 0 0.2 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* header */
+header{position:sticky;top:0;z-index:40;background:rgba(243,239,230,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:24px;height:68px}
+.logo{display:flex;align-items:baseline;gap:6px;text-decoration:none;font-family:var(--disp);font-weight:700;font-size:26px;letter-spacing:-.02em;font-variation-settings:"SOFT" 100}
+.logo i{font-style:italic;color:var(--wax)}
+.logo small{font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:var(--ink2);font-weight:400}
+nav{margin-left:auto;position:relative;display:flex;gap:2px;padding:4px;border-radius:99px;background:var(--paper2)}
+nav a{position:relative;z-index:1;text-decoration:none;padding:8px 15px;border-radius:99px;font-size:14px;font-weight:500;color:var(--ink2);transition:color .25s}
+nav a[aria-current=page]{color:var(--paper)}
+nav .pill{position:absolute;top:4px;bottom:4px;left:0;border-radius:99px;background:var(--ink);transition:transform .45s cubic-bezier(.6,-0.2,.25,1.25),width .45s cubic-bezier(.6,-0.2,.25,1.25);z-index:0}
+.menu{display:none;margin-left:auto;background:none;border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+
+main{min-height:70vh}
+.view{display:none}
+.view.on{display:block;animation:rise .6s cubic-bezier(.2,.8,.2,1)}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+/* ---------- HOME: wash hero ---------- */
+.hero{position:relative;padding:56px 0 40px;overflow:hidden}
+.hero h1{font-family:var(--disp);font-weight:500;font-size:clamp(44px,7.4vw,104px);line-height:.92;letter-spacing:-.035em;margin:0;font-variation-settings:"SOFT" 60,"WONK" 1}
+.hero h1 em{font-style:italic;font-weight:300;color:var(--sea)}
+.hero .lede{display:grid;grid-template-columns:1fr auto;align-items:end;gap:24px}
+.hero p.sub{max-width:360px;color:var(--ink2);margin:0 0 8px}
+.stage{position:relative;margin-top:22px;height:min(46vw,470px);min-height:300px;border-radius:22px;
+  background:radial-gradient(120% 90% at 50% 120%,#c9b996 0%,#ddd0b4 45%,#e9e1cf 100%);overflow:hidden;touch-action:none;cursor:none;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.6),inset 0 -30px 60px rgba(90,70,40,.12)}
+.stage::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 46px,rgba(90,70,40,.05) 46px 47px);pointer-events:none}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%}
+.racks{position:absolute;left:0;right:0;top:50%;pointer-events:none}
+.racks span{position:absolute;top:-8px;width:58px;height:16px;border-radius:6px;background:#2b3e44;box-shadow:0 10px 18px rgba(0,0,0,.18)}
+.cursor{position:absolute;left:0;top:0;width:var(--cr,90px);height:var(--cr,90px);margin:calc(var(--cr,90px)/-2) 0 0 calc(var(--cr,90px)/-2);border-radius:50%;pointer-events:none;
+  border:1.5px solid rgba(255,255,255,.95);box-shadow:0 0 0 1px rgba(15,42,51,.25),inset 0 0 22px rgba(160,225,235,.55);background:radial-gradient(circle at 34% 30%,rgba(255,255,255,.55),rgba(255,255,255,0) 40%);
+  opacity:0;transition:opacity .25s,width .2s,height .2s;mix-blend-mode:normal}
+.stage:hover .cursor,.stage.touching .cursor{opacity:1}
+.hud{position:absolute;left:18px;right:18px;bottom:16px;display:flex;align-items:center;gap:14px;pointer-events:none}
+.meter{flex:0 0 220px;height:6px;border-radius:9px;background:rgba(15,42,51,.15);overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--sea),#7fd3d6);transition:width .3s}
+.hud .mono{color:var(--ink)}
+.hud button{pointer-events:auto;margin-left:auto;background:rgba(243,239,230,.9);border:1px solid var(--line);border-radius:99px;padding:7px 14px;cursor:pointer;font-size:13px}
+.hint{position:absolute;top:18px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:8px 14px;border-radius:99px;font-size:13px;pointer-events:none;transition:opacity .5s;white-space:nowrap}
+.done{position:absolute;right:22px;top:18px;max-width:280px;background:var(--paper);border-radius:12px;padding:14px 16px;font-size:14px;box-shadow:0 18px 40px rgba(15,42,51,.18);opacity:0;transform:translateY(-8px);transition:.5s;pointer-events:none}
+.done.show{opacity:1;transform:none;pointer-events:auto}
+.done b{font-family:var(--disp);font-size:20px;display:block;line-height:1.1;margin-bottom:4px}
+.done a{color:var(--sea);font-weight:600}
+
+/* mission */
+.mission{padding:90px 0 40px}
+.mgrid{display:grid;grid-template-columns:1.05fr 1fr;gap:64px;align-items:start}
+.quote{font-family:var(--disp);font-size:clamp(30px,3.6vw,48px);line-height:1.08;letter-spacing:-.02em;font-weight:400;margin:14px 0 0;font-variation-settings:"SOFT" 100}
+.quote em{color:var(--sea)}
+.story p{margin:0 0 16px;color:var(--ink2);font-size:17px}
+.story p:first-child::first-letter{font-family:var(--disp);float:left;font-size:64px;line-height:.85;padding:6px 10px 0 0;color:var(--wax);font-weight:600}
+.sig{font-family:var(--disp);font-style:italic;font-size:28px;color:var(--ink);margin-top:6px}
+.landfill{margin:70px 0 0;padding:34px;border-radius:22px;background:var(--ink);color:var(--paper);display:grid;grid-template-columns:auto 1fr;gap:40px;align-items:center;position:relative;overflow:hidden}
+.big{font-family:var(--disp);font-size:clamp(56px,8vw,112px);line-height:.9;letter-spacing:-.04em;font-weight:600;font-variant-numeric:tabular-nums}
+.landfill .mono{color:#9fc3c4}
+.landfill p{margin:8px 0 0;color:#c8d6d6;max-width:420px}
+.pile{display:grid;grid-template-columns:repeat(20,1fr);gap:6px}
+.pile i{height:28px;border-radius:50% 50% 45% 45%/80% 80% 20% 20%;background:#2f5059;transform:scaleY(.2);transform-origin:bottom;transition:transform .5s cubic-bezier(.3,1.6,.5,1),background .3s}
+.pile i.in{transform:none;background:#e9dfc9}
+.pile i.saved{background:var(--wax)}
+.pile i:hover{background:#7fd3d6}
+.pilecap{grid-column:1/-1;font-size:13px;color:#9fc3c4;margin-top:8px}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.btn{display:inline-flex;align-items:center;gap:8px;border-radius:99px;padding:12px 20px;text-decoration:none;font-weight:600;font-size:15px;border:1.5px solid var(--ink);cursor:pointer;background:var(--ink);color:var(--paper);transition:transform .2s,background .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:inherit}
+.landfill .btn{background:var(--paper);color:var(--ink);border-color:var(--paper)}
+.landfill .btn.ghost{background:transparent;color:var(--paper)}
+
+/* section titles */
+.head{padding:64px 0 28px;display:grid;grid-template-columns:1fr minmax(0,420px);gap:30px;align-items:end;border-bottom:1px solid var(--line);margin-bottom:34px}
+.head h2{font-family:var(--disp);font-weight:500;font-size:clamp(40px,5.6vw,76px);line-height:.95;letter-spacing:-.035em;margin:8px 0 0;font-variation-settings:"SOFT" 80}
+.head h2 em{font-style:italic;font-weight:300;color:var(--sea)}
+.head p{margin:0;color:var(--ink2)}
+
+/* ---------- WORK ---------- */
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.chip{border:1px solid var(--line);background:transparent;border-radius:99px;padding:7px 14px;cursor:pointer;font-size:14px;transition:.2s}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.chip sup{font-family:var(--mono);font-size:10px;margin-left:4px;opacity:.6}
+.gallery{columns:3 280px;column-gap:16px}
+.shot{break-inside:avoid;margin:0 0 16px;position:relative;border-radius:var(--r);overflow:hidden;cursor:zoom-in;background:var(--paper2);transition:opacity .35s,transform .35s}
+.shot img{width:100%;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.shot:hover img{transform:scale(1.04)}
+.shot figcaption{position:absolute;left:10px;right:10px;bottom:10px;background:rgba(243,239,230,.94);border-radius:10px;padding:9px 12px;font-size:13px;transform:translateY(calc(100% + 12px));transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.shot:hover figcaption,.shot:focus figcaption{transform:none}
+.shot figcaption b{display:block;font-size:14px}
+.shot .tag{position:absolute;top:10px;left:10px;background:var(--ink);color:var(--paper);border-radius:6px;padding:3px 7px;font-size:10px}
+.shot.out{display:none}
+.lb{position:fixed;inset:0;z-index:80;background:rgba(10,24,29,.92);display:none;align-items:center;justify-content:center;padding:40px}
+.lb.on{display:flex}
+.lb figure{margin:0;max-width:min(1000px,92vw);display:grid;gap:12px;color:var(--paper)}
+.lb img{max-height:78vh;width:auto;margin:auto;border-radius:12px}
+.lb figcaption{display:flex;justify-content:space-between;gap:20px;font-size:14px}
+.lb button{position:absolute;background:rgba(243,239,230,.12);color:var(--paper);border:0;width:48px;height:48px;border-radius:50%;cursor:pointer;font-size:22px}
+.lb .x{top:20px;right:20px}.lb .pv{left:20px;top:50%}.lb .nx{right:20px;top:50%}
+
+.split{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin:70px 0}
+.card{background:#fbf8f1;border:1px solid var(--line);border-radius:20px;padding:28px}
+.card h3{font-family:var(--disp);font-weight:500;font-size:30px;letter-spacing:-.02em;margin:6px 0 10px;line-height:1.05}
+/* repair stepper */
+.ding{height:190px;border-radius:14px;background:linear-gradient(#cfe6e6,#a7cfd2);position:relative;overflow:hidden;margin:16px 0}
+.ding svg{position:absolute;inset:0;width:100%;height:100%}
+.ding .layer{transition:opacity .5s,transform .5s}
+.steps{display:flex;gap:6px;margin:8px 0 12px}
+.steps button{flex:1;height:6px;border:0;border-radius:6px;background:var(--line);cursor:pointer;padding:0;transition:background .3s}
+.steps button.on{background:var(--sea)}
+.stepname{display:flex;justify-content:space-between;align-items:baseline}
+.stepname b{font-family:var(--disp);font-size:24px;font-weight:500}
+.stepnav{display:flex;gap:8px;margin-top:12px}
+.stepnav button{border:1px solid var(--line);background:none;border-radius:99px;padding:6px 14px;cursor:pointer}
+/* timeline */
+.tl{position:relative;padding-left:26px;margin-top:10px}
+.tl::before{content:"";position:absolute;left:7px;top:6px;bottom:6px;width:2px;background:repeating-linear-gradient(var(--sea) 0 6px,transparent 6px 10px)}
+.tl li{list-style:none;position:relative;padding:0 0 18px;cursor:default}
+.tl li::before{content:"";position:absolute;left:-24px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--paper);border:2px solid var(--sea);transition:.3s}
+.tl li:hover::before{background:var(--wax);border-color:var(--wax);transform:scale(1.3)}
+.tl b{display:block;font-family:var(--disp);font-size:20px;font-weight:500}
+.tl span{color:var(--ink2);font-size:15px}
+.tl ul{margin:0;padding:0}
+
+/* ---------- CREW ---------- */
+.founder{display:grid;grid-template-columns:420px 1fr;gap:48px;align-items:center}
+.swap{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:3/4;background:var(--paper2)}
+.swap img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .6s,transform 1s}
+.swap img+img{opacity:0}
+.swap:hover img+img,.swap.alt img+img{opacity:1}
+.swap .mono{position:absolute;left:12px;bottom:12px;background:var(--paper);border-radius:6px;padding:4px 8px;font-size:10px}
+.founder h3{font-family:var(--disp);font-size:56px;font-weight:500;letter-spacing:-.03em;margin:6px 0 4px;line-height:1}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:22px 0}
+.facts div{background:var(--paper);padding:14px}
+.facts b{display:block;font-family:var(--disp);font-size:22px;font-weight:500}
+.facts span{font-size:13px;color:var(--ink2)}
+.roles{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:60px 0 20px}
+.role{position:relative;border-radius:20px;padding:26px;background:#fbf8f1;border:1px solid var(--line);transform-style:preserve-3d;transition:transform .2s,box-shadow .3s;overflow:hidden}
+.role:hover{box-shadow:0 24px 50px rgba(15,42,51,.12)}
+.role .n{font-family:var(--mono);font-size:12px;color:var(--wax)}
+.role h4{font-family:var(--disp);font-size:28px;font-weight:500;margin:10px 0 8px;letter-spacing:-.02em}
+.role p{color:var(--ink2);margin:0 0 18px;font-size:15px}
+.role a{font-weight:600;color:var(--sea);text-decoration:none;border-bottom:1.5px solid currentColor}
+.role svg{position:absolute;right:-20px;top:-20px;width:120px;opacity:.12}
+.builder{display:flex;gap:24px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:16px 0 40px;padding:22px 26px;border-radius:20px;border:1.5px dashed var(--line)}
+.builder b{font-family:var(--disp);font-size:22px;font-weight:500}
+
+/* ---------- FORMS ---------- */
+.formgrid{display:grid;grid-template-columns:1.25fr .9fr;gap:36px;align-items:start;margin-bottom:40px}
+form .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+label{display:block;margin:0 0 16px}
+label>span,.lbl{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink2);margin-bottom:6px}
+input,select,textarea{width:100%;background:#fbf8f1;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;transition:border-color .2s,box-shadow .2s}
+input:focus,select:focus,textarea:focus{outline:0;border-color:var(--sea);box-shadow:0 0 0 4px rgba(18,99,107,.12)}
+textarea{min-height:130px;resize:vertical}
+.count{float:right;font-family:var(--mono);font-size:11px;color:var(--ink2)}
+.seg{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.seg button{border:1.5px solid var(--line);background:#fbf8f1;border-radius:12px;padding:10px 14px;cursor:pointer;font-weight:500;transition:.2s}
+.seg button[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:var(--paper)}
+.zones{background:#fbf8f1;border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:16px;transition:opacity .3s}
+.zones[hidden]{display:none}
+.zones svg{width:100%;height:auto;display:block}
+.zones .z{fill:#efe7d6;stroke:#b9a98a;stroke-width:1.2;cursor:pointer;transition:fill .2s}
+.zones .z:hover{fill:#d9eceb}
+.zones .z.on{fill:var(--wax)}
+.zones text{font-family:var(--mono);font-size:10px;fill:var(--ink2);pointer-events:none;text-transform:uppercase;letter-spacing:.08em}
+.zones .picked{font-size:14px;margin-top:6px}
+.who{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--ink2);margin:6px 0 14px;flex-wrap:wrap}
+.who button{background:none;border:0;color:var(--sea);font-weight:600;cursor:pointer;padding:0;text-decoration:underline}
+.err{color:#b3261e;font-size:14px;min-height:20px;margin:8px 0}
+.ok{display:none;border-radius:18px;padding:26px;background:var(--foam);border:1px solid #bcdcd8}
+.ok.on{display:block;animation:rise .5s}
+.ok b{font-family:var(--disp);font-size:28px;font-weight:500;display:block}
+.aside{position:sticky;top:96px}
+.note{font-size:14px;color:var(--ink2);border-left:3px solid var(--wax);padding:4px 0 4px 14px;margin:18px 0}
+/* rent */
+.boards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:18px}
+.bd{position:relative;text-align:left;border:1.5px solid var(--line);background:#fbf8f1;border-radius:14px;padding:12px 12px 12px;cursor:pointer;transition:.25s}
+.bd svg{height:74px;width:100%;display:block;margin-bottom:8px;transition:transform .4s cubic-bezier(.3,1.5,.5,1)}
+.bd:hover svg{transform:translateY(-4px) rotate(-3deg)}
+.bd b{display:block;font-size:14px}
+.bd small{color:var(--ink2);font-size:12px;line-height:1.3;display:block}
+.bd[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.bd.rec::after{content:"Suggested";position:absolute;top:8px;right:8px;font-family:var(--mono);font-size:9px;letter-spacing:.08em;text-transform:uppercase;background:var(--wax);color:#fff;border-radius:5px;padding:2px 6px}
+.finder{background:var(--ink);color:var(--paper);border-radius:18px;padding:20px;margin-bottom:22px}
+.finder .lbl{color:#9fc3c4}
+.finder input[type=range]{padding:0;border:0;background:none;accent-color:var(--wax)}
+.finder label>span.h{font-family:var(--disp);font-size:34px;line-height:1;color:var(--paper);text-transform:none;letter-spacing:0;margin:4px 0 8px}
+.finder select{background:#173a44;border-color:#2c535d;color:var(--paper)}
+.finder .row{align-items:end}
+.stepper{display:flex;align-items:center;border:1.5px solid var(--line);border-radius:12px;background:#fbf8f1;overflow:hidden}
+.stepper button{border:0;background:none;width:46px;height:46px;cursor:pointer;font-size:20px}
+.stepper output{flex:1;text-align:center;font-weight:600}
+.tagcard{position:relative;background:#f7e9cf;border-radius:16px 16px 16px 16px;padding:34px 24px 24px;box-shadow:0 20px 40px rgba(15,42,51,.12);transform:rotate(1.5deg);transition:transform .4s}
+.tagcard:hover{transform:rotate(0)}
+.tagcard::before{content:"";position:absolute;top:14px;left:50%;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--paper);box-shadow:inset 0 1px 3px rgba(0,0,0,.25)}
+.tagcard h4{font-family:var(--disp);font-size:30px;font-weight:600;margin:6px 0 12px;letter-spacing:-.02em}
+.tagcard dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:14px}
+.tagcard dt{font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:#8a6d3b;padding-top:2px}
+.tagcard dd{margin:0;font-weight:500}
+.tagcard .perf{border-top:2px dashed rgba(138,109,59,.35);margin:16px -24px 0;padding:14px 24px 0;font-size:13px;color:#6f5a35}
+
+/* footer */
+footer{margin-top:60px;background:var(--ink);color:var(--paper);position:relative}
+.wave{display:block;width:100%;height:60px;margin-top:-59px}
+.wave path{fill:var(--ink)}
+.fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:30px;padding:50px 0 34px}
+footer h5{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#9fc3c4;margin:0 0 12px;font-weight:400}
+footer a{color:var(--paper);text-decoration:none;display:block;padding:3px 0;opacity:.85}
+footer a:hover{opacity:1;color:#ffd2b8}
+footer .logo{font-size:34px}
+.fbase{border-top:1px solid rgba(243,239,230,.14);padding:18px 0 26px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:13px;color:#9fc3c4}
+.twdc{margin:0;padding:0 0 26px;font-size:12px;opacity:.75;text-align:center}
+
+@media (max-width:900px){
+  nav{position:fixed;top:68px;left:12px;right:12px;flex-direction:column;border-radius:18px;padding:8px;display:none;box-shadow:0 20px 40px rgba(15,42,51,.2)}
+  nav.open{display:flex}
+  nav .pill{display:none}
+  nav a[aria-current=page]{background:var(--ink)}
+  .menu{display:block}
+  .mgrid,.split,.founder,.formgrid,.head{grid-template-columns:1fr}
+  .founder{gap:26px}.swap{max-width:420px}
+  .landfill{grid-template-columns:1fr}
+  .roles{grid-template-columns:1fr}
+  .fgrid{grid-template-columns:1fr 1fr}
+  .aside{position:static}
+  .hero .lede{grid-template-columns:1fr}
+  .stage{height:auto;aspect-ratio:3/4;max-height:620px}
+  .meter{flex-basis:120px}
+}
+@media (max-width:560px){
+  .wrap{padding:0 18px}
+  .boards{grid-template-columns:1fr 1fr}
+  form .row{grid-template-columns:1fr}
+  .pile{grid-template-columns:repeat(10,1fr)}
+  .facts{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="#/" aria-label="2nd Surf home"><span>2<i>nd</i> Surf</span><small>ORANGE COUNTY</small></a>
+    <button class="menu" id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" aria-label="Main">
+      <span class="pill" aria-hidden="true"></span>
+      <a href="#/">Home</a>
+      <a href="#/work">Work</a>
+      <a href="#/crew">Who's involved</a>
+      <a href="#/contact">Contact</a>
+      <a href="#/rent">Rent a board</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<!-- HOME -->
+<section class="view" data-view="/">
+  <div class="hero wrap">
+    <div class="lede">
+      <h1>Used boards.<br><em>Second</em> waves.</h1>
+      <p class="sub">Cheap second-hand surfboards and professional repairs in Orange County. Drag across the board to see what a repair does.</p>
+    </div>
+    <div class="stage" id="stage" aria-label="Interactive: drag across the dirty surfboard to wash it clean">
+      <div class="racks" aria-hidden="true"><span style="left:22%"></span><span style="left:70%"></span></div>
+      <canvas id="wash"></canvas>
+      <div class="cursor" id="cursor"></div>
+      <div class="hint" id="hint">Drag across the board</div>
+      <div class="done" id="done" role="status"><b>Good as new.</b>That's a 2nd Surf repair. <a href="#/contact" data-topic="repair">Get a quote →</a></div>
+      <div class="hud"><span class="meter"><i id="meter"></i></span><span class="mono" id="pct">0% clean</span><button type="button" id="redirty">Dirty it again</button></div>
+    </div>
+  </div>
+
+  <div class="mission wrap" id="mission">
+    <div class="mgrid">
+      <div>
+        <span class="mono">Our mission</span>
+        <p class="quote">“I can't decide if I love the feeling of <em>flying</em> or the experience of the <em>ocean</em> more.”</p>
+      </div>
+      <div class="story">
+        <p>Hi, I'm Chris, and I began my surfing journey when I was 10.</p>
+        <p>When I started looking for my first board, Costco was sold out and everything else was too expensive, not to mention too far away.</p>
+        <p>That's why I started 2nd Surf: to bring my community the opportunities I wish I had. Enjoy professional repairs and cheap boards!</p>
+        <div class="sig">— Chris</div>
+      </div>
+    </div>
+    <div class="landfill" id="landfill">
+      <div>
+        <span class="mono">Thrown away every year</span>
+        <div class="big" id="bigNum">0</div>
+        <p>Industry estimates say over 400,000 surfboards are thrown away every year. Boards are made from plastic foam and fiberglass, which are hard on the environment. Through 2nd Surf, Orange County can fight that waste and still get everyone in the water.</p>
+        <div class="cta"><a class="btn" href="#/rent">Rent a board</a><a class="btn ghost" href="#/contact" data-topic="donate">Donate your old board</a></div>
+      </div>
+      <div>
+        <div class="pile" id="pile" aria-hidden="true"></div>
+        <div class="pilecap" id="pilecap">Each block ≈ 10,000 boards. Hover to see one of them; click to save it.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WORK -->
+<section class="view" data-view="/work">
+  <div class="wrap">
+    <div class="head">
+      <div><span class="mono">Portfolio</span><h2>Boards, bays &amp; <em>salt water.</em></h2></div>
+      <p>Repairs in the garage, the soft-top fleet, and time in the water. Tap any photo to open it.</p>
+    </div>
+    <div class="filters" id="filters" role="group" aria-label="Filter photos"></div>
+    <div class="gallery" id="gallery"></div>
+
+    <div class="split">
+      <div class="card">
+        <span class="mono">How a ding gets fixed</span>
+        <h3>Five steps from cracked to sealed.</h3>
+        <div class="ding" aria-hidden="true">
+          <svg viewBox="0 0 400 190" preserveAspectRatio="xMidYMid slice">
+            <defs><linearGradient id="foamg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#fffaf0"/><stop offset="1" stop-color="#eadfc6"/></linearGradient></defs>
+            <path d="M-10 70 Q200 40 410 70 L410 200 L-10 200Z" fill="url(#foamg)"/>
+            <path d="M-10 70 Q200 40 410 70" fill="none" stroke="#c9b98f" stroke-width="4"/>
+            <g class="layer" id="L-water"><circle cx="190" cy="92" r="5" fill="#7fb6c0"/><circle cx="214" cy="104" r="4" fill="#7fb6c0"/><circle cx="200" cy="116" r="3" fill="#7fb6c0"/></g>
+            <g class="layer" id="L-crack"><path d="M160 58 L178 76 L170 84 L196 92 L208 82 L232 90 L246 60 Z" fill="#a9874f"/><path d="M178 76 L150 96 M208 82 L218 112 M232 90 L262 104" stroke="#7a5c2d" stroke-width="2" fill="none"/></g>
+            <g class="layer" id="L-sanded"><path d="M150 56 Q200 100 256 58 Z" fill="#e6d6b0" stroke="#c4aa77" stroke-dasharray="3 3"/></g>
+            <g class="layer" id="L-fill"><path d="M150 56 Q200 92 256 58 Z" fill="#f4e7c4"/></g>
+            <g class="layer" id="L-cloth"><path d="M140 57 Q200 44 266 57 L262 64 Q200 52 144 64Z" fill="rgba(255,255,255,.85)"/><path d="M146 60 L262 60" stroke="#ddd" stroke-dasharray="2 4"/></g>
+            <g class="layer" id="L-shine"><path d="M60 56 Q200 34 340 56" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" opacity=".9"/></g>
+            <g id="L-tool" class="layer"></g>
+          </svg>
+        </div>
+        <div class="steps" id="steps" role="tablist" aria-label="Repair steps"></div>
+        <div class="stepname"><b id="stepT"></b><span class="mono" id="stepN"></span></div>
+        <p id="stepD" style="color:var(--ink2);margin:6px 0 0;min-height:52px"></p>
+        <div class="stepnav"><button type="button" id="sPrev">← Back</button><button type="button" id="sNext">Next →</button></div>
+      </div>
+      <div class="card">
+        <span class="mono">Accomplishments</span>
+        <h3>How 2nd Surf got here.</h3>
+        <ul class="tl">
+          <li><b>Age 10 — first waves</b><span>Chris starts surfing and gets hooked on the flying feeling.</span></li>
+          <li><b>The first-board hunt</b><span>Costco is sold out, shops are expensive and far. The problem that started everything.</span></li>
+          <li><b>2nd Surf launches</b><span>Second-hand boards and repairs, priced for kids and first-timers.</span></li>
+          <li><b>Soft-top rental fleet</b><span>A rack of foam boards ready for anyone who wants to try surfing.</span></li>
+          <li><b>Repair bay</b><span>Sanding, resin and polish in the garage so damaged boards ride again instead of hitting the landfill.</span></li>
+        </ul>
+        <a class="btn" href="#/contact" data-topic="repair" style="margin-top:6px">Send a board in for repair</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CREW -->
+<section class="view" data-view="/crew">
+  <div class="wrap">
+    <div class="head">
+      <div><span class="mono">Who's involved</span><h2>A surfer, a garage, <em>and you.</em></h2></div>
+      <p>2nd Surf is run by Chris, and it only works because people donate, rent and repair instead of throwing boards away.</p>
+    </div>
+    <div class="founder">
+      <div class="swap" id="swap" tabindex="0" aria-label="Photos of Chris; hover or tap to switch">
+        <img src="img/chris-longboard.webp" alt="Chris on the beach holding a soft-top longboard" loading="lazy">
+        <img src="img/chris-shortboard.webp" alt="Chris holding an Al Merrick shortboard" loading="lazy">
+        <span class="mono">Hover to switch boards</span>
+      </div>
+      <div>
+        <span class="mono">Founder</span>
+        <h3>Chris</h3>
+        <p style="color:var(--ink2);font-size:17px;max-width:520px">Surfer since he was 10. Started 2nd Surf after his own first-board search went nowhere. He fixes the dings, keeps the rental fleet in shape, and answers every message.</p>
+        <div class="facts">
+          <div><b>10</b><span>age he started surfing</span></div>
+          <div><b>Repairs</b><span>dings, cracks, sanding, resin</span></div>
+          <div><b>OC</b><span>local to Orange County</span></div>
+        </div>
+        <a class="btn" href="#/contact">Message Chris</a>
+      </div>
+    </div>
+
+    <div class="roles">
+      <article class="role tilt">
+        <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 4 C76 30 76 70 50 96 C24 70 24 30 50 4Z" fill="currentColor"/></svg>
+        <span class="n">01 · Donors</span><h4>Give a board a second life</h4>
+        <p>Got an old board in the garage? Chris repairs it and gets it to someone who needs a first board.</p>
+        <a href="#/contact" data-topic="donate">Donate a board</a>
+      </article>
+      <article class="role tilt">
+        <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M0 60 Q25 30 50 60 T100 60 V100 H0Z" fill="currentColor"/></svg>
+        <span class="n">02 · Riders</span><h4>First-timers &amp; regulars</h4>
+        <p>Rent a soft-top for a day or buy a used board for way less than new.</p>
+        <a href="#/rent">Rent a board</a>
+      </article>
+      <article class="role tilt">
+        <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="40" fill="currentColor"/></svg>
+        <span class="n">03 · Repairs</span><h4>Bring your dings</h4>
+        <p>Cracked nose, broken rail, waterlogged foam. Mark the spot and get a quote.</p>
+        <a href="#/contact" data-topic="repair">Get a repair quote</a>
+      </article>
+    </div>
+
+    <div class="builder">
+      <div><span class="mono">Website</span><br><b>Designed and built by Troy Web Development</b><br><span style="color:var(--ink2);font-size:14px">The web development club at Troy High School.</span></div>
+      <a class="btn ghost" href="https://troy-web-dev-club.web.app" target="_blank" rel="noopener">Visit Troy Web Development ↗</a>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="view" data-view="/contact">
+  <div class="wrap">
+    <div class="head">
+      <div><span class="mono">Contact</span><h2>Talk to <em>Chris.</em></h2></div>
+      <p>Repair quotes, buying a board, donating one, or anything else. Chris replies by email.</p>
+    </div>
+    <div class="formgrid">
+      <form id="cform" novalidate>
+        <span class="lbl">What's this about?</span>
+        <div class="seg" id="topics" role="group" aria-label="Topic">
+          <button type="button" data-v="repair" aria-pressed="true">Repair quote</button>
+          <button type="button" data-v="buy" aria-pressed="false">Buy a board</button>
+          <button type="button" data-v="donate" aria-pressed="false">Donate a board</button>
+          <button type="button" data-v="other" aria-pressed="false">Something else</button>
+        </div>
+        <div class="zones" id="zones">
+          <span class="lbl">Where's the damage? Tap the board</span>
+          <svg viewBox="0 0 560 150" role="group" aria-label="Board damage location">
+            <path class="z" data-z="tail" d="M20 45 L20 105 Q60 112 120 114 L120 36 Q60 38 20 45Z"/>
+            <path class="z" data-z="deck" d="M120 36 L380 32 L380 118 L120 114Z"/>
+            <path class="z" data-z="nose" d="M380 32 Q480 36 545 75 Q480 114 380 118Z"/>
+            <path class="z" data-z="rail" d="M120 22 L380 18 L380 30 L120 34Z"/>
+            <path class="z" data-z="rail" d="M120 116 L380 120 L380 132 L120 128Z"/>
+            <path class="z" data-z="fins" d="M34 62 h40 v26 h-40z"/>
+            <text x="54" y="58" text-anchor="middle">fins</text>
+            <text x="70" y="104" text-anchor="middle">tail</text>
+            <text x="250" y="80" text-anchor="middle">deck</text>
+            <text x="460" y="80" text-anchor="middle">nose</text>
+            <text x="250" y="146" text-anchor="middle">rail</text>
+          </svg>
+          <div class="picked" id="picked">No spot picked yet.</div>
+        </div>
+        <div class="row">
+          <label><span>Your name</span><input id="cname" maxlength="80" autocomplete="name" required></label>
+          <label><span>Board (optional)</span><input id="cboard" maxlength="40" placeholder="e.g. 8' soft-top"></label>
+        </div>
+        <label><span>Message <em class="count" id="ccount">0 / 1500</em></span><textarea id="cbody" maxlength="1500" required placeholder="Tell Chris what's going on."></textarea></label>
+        <div class="who" id="cwho"></div>
+        <div class="err" id="cerr" role="alert"></div>
+        <button class="btn" type="submit" id="csend">Send message</button>
+        <div class="ok" id="cok" role="status"></div>
+      </form>
+      <aside class="aside">
+        <div class="card">
+          <span class="mono">Good to know</span>
+          <h3>Getting a repair quote</h3>
+          <p style="color:var(--ink2);margin:0 0 10px">Rinse the board with fresh water and keep it out of the sun until it's fixed. Water in the foam makes damage worse. Mention how big the ding is and whether the foam is showing.</p>
+          <p class="note">You sign in with Google so Chris can reply to a real email and so bots can't flood the inbox. Your email is only seen by Chris.</p>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- RENT -->
+<section class="view" data-view="/rent">
+  <div class="wrap">
+    <div class="head">
+      <div><span class="mono">Rentals</span><h2>Grab a board. <em>Go surf.</em></h2></div>
+      <p>Pick a board (or let the finder pick), choose a day, and send the request. Chris confirms the price and pickup by email.</p>
+    </div>
+    <div class="formgrid">
+      <form id="rform" novalidate>
+        <div class="finder">
+          <span class="lbl">Board finder</span>
+          <div class="row">
+            <label><span class="lbl">Your height</span><span class="h" id="hOut">5'8"</span><input type="range" id="hIn" min="54" max="80" value="68" aria-label="Height in inches"></label>
+            <label><span class="lbl">Experience</span>
+              <select id="level"><option value="first-time">Never surfed</option><option value="beginner" selected>A few sessions</option><option value="intermediate">Catching green waves</option><option value="advanced">Turning &amp; carving</option></select></label>
+          </div>
+          <div id="recTxt" style="font-size:14px;color:#c8d6d6"></div>
+        </div>
+        <span class="lbl">Board</span>
+        <div class="boards" id="boards"></div>
+        <div class="row">
+          <label><span>Pickup date</span><input type="date" id="rdate" required></label>
+          <div><span class="lbl">Days</span><div class="stepper"><button type="button" id="dMinus" aria-label="Fewer days">−</button><output id="days">1</output><button type="button" id="dPlus" aria-label="More days">+</button></div></div>
+        </div>
+        <div class="row" style="margin-top:16px">
+          <label><span>Your name</span><input id="rname" maxlength="80" autocomplete="name" required></label>
+          <label><span>Phone (optional)</span><input id="rphone" maxlength="20" autocomplete="tel" inputmode="tel"></label>
+        </div>
+        <label><span>Anything else? <em class="count" id="rcount">0 / 600</em></span><textarea id="rnote" maxlength="600" style="min-height:90px" placeholder="Wetsuit size, which beach, questions…"></textarea></label>
+        <div class="who" id="rwho"></div>
+        <div class="err" id="rerr" role="alert"></div>
+        <button class="btn" type="submit" id="rsend">Request rental</button>
+        <div class="ok" id="rok" role="status"></div>
+      </form>
+      <aside class="aside">
+        <div class="tagcard" aria-live="polite">
+          <span class="mono" style="color:#8a6d3b">2nd Surf · Rental tag</span>
+          <h4 id="tBoard">Soft-top longboard</h4>
+          <dl>
+            <dt>Rider</dt><dd id="tName">—</dd>
+            <dt>Height</dt><dd id="tH">5'8"</dd>
+            <dt>Level</dt><dd id="tL">A few sessions</dd>
+            <dt>Pickup</dt><dd id="tDate">—</dd>
+            <dt>Days</dt><dd id="tDays">1 day</dd>
+          </dl>
+          <div class="perf">Price and pickup spot are confirmed by Chris by email. No payment online.</div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <svg class="wave" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path id="wavePath" d="M0 30 Q180 0 360 30 T720 30 T1080 30 T1440 30 V60 H0Z"/></svg>
+  <div class="wrap fgrid">
+    <div><a class="logo" href="#/"><span>2<i>nd</i> Surf</span></a><p style="color:#c8d6d6;max-width:300px;font-size:14px">Cheap boards, professional repairs, fewer boards in the landfill. Orange County, CA.</p></div>
+    <div><h5>Pages</h5><a href="#/">Home</a><a href="#/work">Work</a><a href="#/crew">Who's involved</a><a href="#/rent">Rent a board</a></div>
+    <div><h5>Contact</h5><a href="#/contact">Message Chris</a><a href="#/contact" data-topic="repair">Repair quote</a><a href="#/contact" data-topic="donate">Donate a board</a></div>
+    <div><h5>Website</h5><a href="https://troy-web-dev-club.web.app" target="_blank" rel="noopener">Built by Troy Web Development ↗</a><span style="font-size:13px;color:#9fc3c4;display:block;margin-top:6px">Want a site like this? Contact Troy Web Development through their site.</span></div>
+  </div>
+  <div class="wrap fbase"><span>© <span data-yr-twdc>2026</span> 2nd Surf</span><span>400,000 figure: industry estimate.</span></div>
+<p class="twdc">© <span data-yr-twdc>2026</span> Troy Web Development Club. Website designed and built by Troy Web Development Club.</p></footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer">
+  <button class="x" id="lbX" aria-label="Close">×</button>
+  <button class="pv" id="lbP" aria-label="Previous">‹</button>
+  <figure><img id="lbImg" alt=""><figcaption><span id="lbCap"></span><span class="mono" id="lbN"></span></figcaption></figure>
+  <button class="nx" id="lbN2" aria-label="Next">›</button>
+</div>
+
+<script>
+(() => {
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------------- router + nav pill ---------------- */
+const nav = $('#nav'), pill = $('.pill', nav);
+let pendingTopic = null;
+function movePill() {
+  const a = $('a[aria-current=page]', nav); if (!a) return;
+  pill.style.width = a.offsetWidth + 'px'; pill.style.transform = `translateX(${a.offsetLeft - 4}px)`;
+}
+function route() {
+  let r = location.hash.replace(/^#/, '') || '/';
+  if (!$(`[data-view="${r}"]`)) r = '/';
+  $$('.view').forEach((v) => v.classList.toggle('on', v.dataset.view === r));
+  $$('a', nav).forEach((a) => { if (a.getAttribute('href') === '#' + r) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+  nav.classList.remove('open'); $('#menu').setAttribute('aria-expanded', 'false');
+  movePill(); window.scrollTo(0, 0);
+  if (r === '/contact' && pendingTopic) setTopic(pendingTopic);
+  pendingTopic = null;
+  if (r === '/') requestAnimationFrame(() => wash.resize());
+  document.title = { '/': '2nd Surf — Second-hand boards & repairs, Orange County', '/work': 'Work — 2nd Surf', '/crew': "Who's involved — 2nd Surf", '/contact': 'Contact — 2nd Surf', '/rent': 'Rent a board — 2nd Surf' }[r];
+}
+document.addEventListener('click', (e) => { const a = e.target.closest('[data-topic]'); if (!a) return; if (location.hash === '#/contact') { setTopic(a.dataset.topic); window.scrollTo(0, 0); } else pendingTopic = a.dataset.topic; });
+$('#menu').addEventListener('click', () => { const o = nav.classList.toggle('open'); $('#menu').setAttribute('aria-expanded', o); });
+addEventListener('hashchange', route);
+addEventListener('resize', movePill);
+document.fonts && document.fonts.ready.then(movePill);
+
+/* ---------------- liquid wash hero ---------------- */
+const wash = (() => {
+  const stage = $('#stage'), cv = $('#wash'), ctx = cv.getContext('2d');
+  const cursor = $('#cursor'), hint = $('#hint'), meter = $('#meter'), pct = $('#pct'), done = $('#done');
+  const S = 4; // mask downscale
+  let W = 0, H = 0, dpr = 1, clean, dirty, comp, cctx, mw, mh, accum, actx, mask, mctx, mimg, rim, rctx, rimg, inBoard, boardPx = 0;
+  let drops = [], last = null, live = false, raf = 0, shown = false, demo = false, finished = false, healing = 0;
+
+  function rng(seed) { return () => { seed |= 0; seed = (seed + 0x6D2B79F5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+
+  // Board outline in local coords: x 0..L (tail→nose), y centered.
+  function outline(c, L, Bw) {
+    const N = 90, hw = (t) => {
+      if (t < 0.46) return Bw * (0.52 + 0.48 * Math.sin((t / 0.46) * Math.PI / 2));
+      const u = (t - 0.46) / 0.54; return Bw * Math.pow(Math.max(0, Math.cos(u * Math.PI / 2)), 0.72);
+    };
+    c.beginPath(); c.moveTo(0, -hw(0) * 0.92);
+    c.quadraticCurveTo(0, -hw(0), L * 0.01, -hw(0.01));
+    for (let i = 1; i <= N; i++) { const t = i / N; c.lineTo(t * L, -hw(t)); }
+    for (let i = N; i >= 1; i--) { const t = i / N; c.lineTo(t * L, hw(t)); }
+    c.quadraticCurveTo(0, hw(0), 0, hw(0) * 0.92); c.closePath();
+    return hw;
+  }
+  function frame() { // transform to board space; returns {L, Bw}
+    const vertical = H > W * 1.05;
+    const span = vertical ? H : W, cross = vertical ? W : H;
+    let L = span * 0.88, Bw = L / 9.4;
+    if (Bw * 2 > cross * 0.56) { Bw = cross * 0.28; L = Bw * 9.4; }
+    return { vertical, L, Bw };
+  }
+  function place(c, f) {
+    c.translate(W / 2, H / 2);
+    if (f.vertical) c.rotate(-Math.PI / 2);
+    c.translate(-f.L / 2, 0);
+  }
+
+  function drawClean(c, f) {
+    const { L, Bw } = f;
+    c.save(); place(c, f);
+    // shadow
+    c.save(); c.translate(6, 14); outline(c, L, Bw); c.fillStyle = 'rgba(60,40,15,.28)'; c.filter = 'blur(14px)'; c.fill(); c.restore(); c.filter = 'none';
+    const hw = outline(c, L, Bw); c.save(); c.clip();
+    let g = c.createLinearGradient(0, -Bw, 0, Bw);
+    g.addColorStop(0, '#1d8a8f'); g.addColorStop(0.1, '#7cc6c4'); g.addColorStop(0.16, '#fbf6ea'); g.addColorStop(0.5, '#fffdf7'); g.addColorStop(0.84, '#fbf6ea'); g.addColorStop(0.9, '#7cc6c4'); g.addColorStop(1, '#1d8a8f');
+    c.fillStyle = g; c.fillRect(-10, -Bw - 10, L + 20, Bw * 2 + 20);
+    // pinline
+    c.save(); c.translate(L * 0.006, 0); c.scale(0.97, 0.8); outline(c, L, Bw); c.restore();
+    c.strokeStyle = '#e8692b'; c.lineWidth = Math.max(1.5, Bw * 0.022); c.stroke();
+    // stringer
+    c.strokeStyle = '#9a6a3a'; c.lineWidth = Math.max(1, Bw * 0.018); c.beginPath(); c.moveTo(0, 0); c.lineTo(L, 0); c.stroke();
+    // traction pad
+    c.save(); c.beginPath(); c.roundRect ? c.roundRect(L * 0.015, -Bw * 0.5, L * 0.13, Bw, Bw * 0.12) : c.rect(L * 0.015, -Bw * 0.5, L * 0.13, Bw);
+    c.fillStyle = '#1b2a30'; c.fill(); c.clip();
+    c.strokeStyle = 'rgba(255,255,255,.07)'; c.lineWidth = 2; for (let y = -Bw; y < Bw; y += Bw * 0.07) { c.beginPath(); c.moveTo(0, y); c.lineTo(L * 0.2, y + Bw * 0.2); c.stroke(); }
+    c.fillStyle = '#2a3d44'; c.fillRect(L * 0.015, -Bw * 0.5, L * 0.025, Bw); c.restore();
+    c.beginPath(); c.arc(L * 0.008 + 2, 0, Bw * 0.04, 0, 7); c.fillStyle = '#c9c2b2'; c.fill();
+    // logo
+    c.save(); c.translate(L * 0.6, 0);
+    c.fillStyle = '#0f2a33'; c.textAlign = 'center'; c.textBaseline = 'middle';
+    c.font = `italic 600 ${Bw * 0.62}px Fraunces, Georgia, serif`; c.fillText('2nd', -Bw * 0.55, -Bw * 0.04);
+    c.font = `500 ${Bw * 0.2}px "DM Mono", monospace`; c.fillStyle = '#e8692b'; c.fillText('S U R F', Bw * 0.55, Bw * 0.02);
+    c.restore();
+    c.font = `400 ${Bw * 0.09}px "DM Mono", monospace`; c.fillStyle = 'rgba(15,42,51,.5)'; c.fillText('SHAPED FOR A SECOND LIFE · OC', L * 0.25, Bw * 0.22);
+    // gloss
+    g = c.createLinearGradient(0, -Bw, 0, Bw * 0.2); g.addColorStop(0, 'rgba(255,255,255,0)'); g.addColorStop(0.35, 'rgba(255,255,255,.75)'); g.addColorStop(0.5, 'rgba(255,255,255,0)');
+    c.fillStyle = g; c.fillRect(L * 0.18, -Bw, L * 0.6, Bw * 1.2);
+    c.globalAlpha = 0.5; c.fillStyle = '#fff';
+    for (const [x, w] of [[0.3, 0.012], [0.33, 0.004], [0.72, 0.008]]) { c.save(); c.translate(L * x, 0); c.rotate(-0.5); c.fillRect(0, -Bw, L * w, Bw * 2); c.restore(); }
+    c.restore(); // clip
+    c.lineWidth = 1.2; c.strokeStyle = 'rgba(15,42,51,.35)'; outline(c, L, Bw); c.stroke();
+    c.restore();
+    return hw;
+  }
+
+  function drawDirty(c, f) {
+    const { L, Bw } = f, R = rng(7);
+    drawClean(c, f);
+    c.save(); place(c, f); outline(c, L, Bw); c.clip();
+    // yellowing
+    c.globalCompositeOperation = 'multiply';
+    let g = c.createLinearGradient(0, 0, L, 0); g.addColorStop(0, '#c9a868'); g.addColorStop(0.5, '#ddc287'); g.addColorStop(1, '#c49f5a');
+    c.fillStyle = g; c.globalAlpha = 0.78; c.fillRect(0, -Bw, L, Bw * 2);
+    // grime blotches
+    for (let i = 0; i < 120; i++) {
+      const x = R() * L, y = (R() * 2 - 1) * Bw, r = Bw * (0.08 + R() * 0.45);
+      const gg = c.createRadialGradient(x, y, 0, x, y, r); gg.addColorStop(0, `rgba(${110 + R() * 40},${80 + R() * 30},${40 + R() * 20},${0.12 + R() * 0.22})`); gg.addColorStop(1, 'rgba(120,90,40,0)');
+      c.fillStyle = gg; c.globalAlpha = 1; c.beginPath(); c.arc(x, y, r, 0, 7); c.fill();
+    }
+    c.globalCompositeOperation = 'source-over';
+    // wax smears (bumpy)
+    for (let i = 0; i < 700; i++) {
+      const x = L * (0.15 + R() * 0.62), y = (R() * 1.6 - 0.8) * Bw, r = Bw * (0.015 + R() * 0.05);
+      c.fillStyle = `rgba(${235 + R() * 20},${228 + R() * 20},${205 + R() * 20},${0.25 + R() * 0.4})`;
+      c.beginPath(); c.ellipse(x, y, r * (1 + R()), r, R() * 3, 0, 7); c.fill();
+      if (R() < 0.5) { c.fillStyle = 'rgba(70,50,25,.25)'; c.beginPath(); c.arc(x + r * 0.4, y + r * 0.4, r * 0.35, 0, 7); c.fill(); }
+    }
+    // sand + specks
+    for (let i = 0; i < 2600; i++) {
+      const x = R() * L, y = (R() * 2 - 1) * Bw;
+      c.fillStyle = R() < 0.6 ? `rgba(60,40,20,${0.15 + R() * 0.4})` : `rgba(240,220,170,${0.4 + R() * 0.4})`;
+      c.fillRect(x, y, 1 + R() * 2, 1 + R() * 2);
+    }
+    // pressure dents where feet stand
+    for (const [x, y] of [[0.24, -0.22], [0.27, 0.18], [0.42, -0.16], [0.45, 0.2]]) {
+      const gg = c.createRadialGradient(L * x, Bw * y, 0, L * x, Bw * y, Bw * 0.28); gg.addColorStop(0, 'rgba(90,60,25,.32)'); gg.addColorStop(1, 'rgba(90,60,25,0)');
+      c.fillStyle = gg; c.beginPath(); c.ellipse(L * x, Bw * y, Bw * 0.3, Bw * 0.2, 0, 0, 7); c.fill();
+    }
+    // delam / water stain
+    { const x = L * 0.53, y = -Bw * 0.35, gg = c.createRadialGradient(x, y, Bw * 0.05, x, y, Bw * 0.42); gg.addColorStop(0, 'rgba(120,80,30,.15)'); gg.addColorStop(0.75, 'rgba(120,80,30,.35)'); gg.addColorStop(0.82, 'rgba(90,55,20,.55)'); gg.addColorStop(1, 'rgba(90,55,20,0)');
+      c.fillStyle = gg; c.beginPath(); c.arc(x, y, Bw * 0.42, 0, 7); c.fill(); }
+    // dings + cracks
+    const ding = (x, y, s) => {
+      c.save(); c.translate(x, y); c.beginPath();
+      for (let a = 0; a < 6.28; a += 0.5) { const rr = s * (0.6 + R() * 0.6); c.lineTo(Math.cos(a) * rr, Math.sin(a) * rr * 0.7); }
+      c.closePath(); c.fillStyle = '#7b5527'; c.fill(); c.strokeStyle = '#4a2f12'; c.lineWidth = 1.2; c.stroke();
+      c.strokeStyle = 'rgba(60,35,10,.8)'; c.lineWidth = 1;
+      for (let k = 0; k < 4; k++) { let px = 0, py = 0, a = R() * 6.28; c.beginPath(); c.moveTo(px, py); for (let j = 0; j < 4; j++) { a += (R() - 0.5); px += Math.cos(a) * s * 0.7; py += Math.sin(a) * s * 0.7; c.lineTo(px, py); } c.stroke(); }
+      c.restore();
+    };
+    ding(L * 0.93, Bw * 0.02, Bw * 0.09); ding(L * 0.66, Bw * 0.74, Bw * 0.07); ding(L * 0.2, -Bw * 0.8, Bw * 0.06); ding(L * 0.36, Bw * 0.4, Bw * 0.035);
+    // rail scuffs
+    c.strokeStyle = 'rgba(70,45,20,.55)'; c.lineWidth = 1;
+    for (let i = 0; i < 70; i++) { const x = R() * L * 0.9, s = R() < 0.5 ? -1 : 1; c.beginPath(); c.moveTo(x, s * Bw * (0.78 + R() * 0.15)); c.lineTo(x + Bw * (0.1 + R() * 0.3), s * Bw * (0.8 + R() * 0.15)); c.stroke(); }
+    // duct tape over a nose crack
+    c.save(); c.translate(L * 0.8, -Bw * 0.55); c.rotate(0.35);
+    c.fillStyle = '#9ea4a6'; c.fillRect(-Bw * 0.35, -Bw * 0.11, Bw * 0.7, Bw * 0.22);
+    c.fillStyle = 'rgba(255,255,255,.25)'; c.fillRect(-Bw * 0.35, -Bw * 0.11, Bw * 0.7, Bw * 0.04);
+    c.strokeStyle = 'rgba(60,60,60,.25)'; for (let i = -Bw * 0.35; i < Bw * 0.35; i += 3) { c.beginPath(); c.moveTo(i, -Bw * 0.11); c.lineTo(i + 1, Bw * 0.11); c.stroke(); }
+    c.fillStyle = 'rgba(60,40,20,.35)'; c.fillRect(-Bw * 0.35, Bw * 0.06, Bw * 0.7, Bw * 0.05);
+    c.restore();
+    // a crack through the logo
+    c.strokeStyle = 'rgba(70,40,15,.85)'; c.lineWidth = 1.4; c.beginPath(); let px = L * 0.56, py = -Bw * 0.9; c.moveTo(px, py);
+    for (let i = 0; i < 9; i++) { px += Bw * (R() * 0.12 - 0.02); py += Bw * 0.16; c.lineTo(px, py); } c.stroke();
+    c.restore();
+  }
+
+  function build() {
+    const r = stage.getBoundingClientRect(); W = Math.round(r.width); H = Math.round(r.height);
+    if (!W || !H) return false;
+    dpr = Math.min(2, devicePixelRatio || 1);
+    cv.width = W * dpr; cv.height = H * dpr;
+    const mk = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
+    const f = frame();
+    clean = mk(W * dpr, H * dpr); dirty = mk(W * dpr, H * dpr); comp = mk(W * dpr, H * dpr); cctx = comp.getContext('2d');
+    for (const [cnv, fn] of [[clean, drawClean], [dirty, drawDirty]]) { const c = cnv.getContext('2d'); c.scale(dpr, dpr); fn(c, f); }
+    mw = Math.ceil(W / S); mh = Math.ceil(H / S);
+    const oldAccum = accum && accum.width === mw && accum.height === mh ? accum : null;
+    accum = oldAccum || mk(mw, mh); actx = accum.getContext('2d');
+    mask = mk(mw, mh); mctx = mask.getContext('2d', { willReadFrequently: true }); mimg = mctx.createImageData(mw, mh);
+    rim = mk(mw, mh); rctx = rim.getContext('2d'); rimg = rctx.createImageData(mw, mh);
+    // which mask pixels are on the board
+    const b = mk(mw, mh), bc = b.getContext('2d'); bc.scale(1 / S, 1 / S); bc.save(); place(bc, f); outline(bc, f.L, f.Bw); bc.fillStyle = '#000'; bc.fill(); bc.restore();
+    const bd = bc.getImageData(0, 0, mw, mh).data; inBoard = new Uint8Array(mw * mh); boardPx = 0;
+    for (let i = 0; i < inBoard.length; i++) if (bd[i * 4 + 3] > 128) { inBoard[i] = 1; boardPx++; }
+    const cr = Math.max(56, Math.min(110, f.Bw * 0.75)); stage.style.setProperty('--cr', cr + 'px');
+    return true;
+  }
+
+  const blurA = new Float32Array(0);
+  let va = blurA, vb = blurA;
+  function render() {
+    // live drops → mask
+    mctx.clearRect(0, 0, mw, mh); mctx.drawImage(accum, 0, 0);
+    mctx.fillStyle = '#000';
+    const t = performance.now() / 1000;
+    for (const d of drops) {
+      const wob = 1 + 0.12 * Math.sin(t * 9 + d.ph) * d.life;
+      mctx.beginPath(); mctx.ellipse(d.x / S, d.y / S, d.r * wob / S, d.r * (2 - wob) / S, d.ph, 0, 7); mctx.fill();
+    }
+    const src = mctx.getImageData(0, 0, mw, mh).data, n = mw * mh;
+    if (va.length !== n) { va = new Float32Array(n); vb = new Float32Array(n); }
+    for (let i = 0; i < n; i++) va[i] = src[i * 4 + 3] / 255;
+    // separable box blur, radius 2, two passes → goo
+    for (let pass = 0; pass < 2; pass++) {
+      for (let y = 0; y < mh; y++) { let s = 0; const o = y * mw; for (let x = -2; x <= 2; x++) s += va[o + Math.min(mw - 1, Math.max(0, x))];
+        for (let x = 0; x < mw; x++) { vb[o + x] = s / 5; s += va[o + Math.min(mw - 1, x + 3)] - va[o + Math.max(0, x - 2)]; } }
+      for (let x = 0; x < mw; x++) { let s = 0; for (let y = -2; y <= 2; y++) s += vb[Math.min(mh - 1, Math.max(0, y)) * mw + x];
+        for (let y = 0; y < mh; y++) { va[y * mw + x] = s / 5; s += vb[Math.min(mh - 1, y + 3) * mw + x] - vb[Math.max(0, y - 2) * mw + x]; } }
+    }
+    const md = mimg.data, rd = rimg.data; let cleanPx = 0;
+    for (let i = 0; i < n; i++) {
+      const v = va[i]; let a = (v - 0.38) / 0.2; a = a < 0 ? 0 : a > 1 ? 1 : a * a * (3 - 2 * a);
+      md[i * 4 + 3] = a * 255;
+      const e = 1 - Math.abs(v - 0.45) / 0.14; const ea = e > 0 && inBoard[i] ? e * e : 0;
+      rd[i * 4] = 225; rd[i * 4 + 1] = 248; rd[i * 4 + 2] = 255; rd[i * 4 + 3] = ea * 200;
+      if (inBoard[i] && a > 0.5) cleanPx++;
+    }
+    mctx.putImageData(mimg, 0, 0); rctx.putImageData(rimg, 0, 0);
+    // compose
+    cctx.globalCompositeOperation = 'source-over'; cctx.clearRect(0, 0, comp.width, comp.height); cctx.drawImage(clean, 0, 0);
+    cctx.globalCompositeOperation = 'destination-in'; cctx.imageSmoothingEnabled = true; cctx.drawImage(mask, 0, 0, comp.width, comp.height);
+    ctx.clearRect(0, 0, cv.width, cv.height); ctx.drawImage(dirty, 0, 0); ctx.drawImage(comp, 0, 0);
+    // wet rim, only over the board
+    cctx.globalCompositeOperation = 'source-over'; cctx.clearRect(0, 0, comp.width, comp.height); cctx.drawImage(rim, 0, 0, comp.width, comp.height);
+    cctx.globalCompositeOperation = 'destination-in'; cctx.drawImage(clean, 0, 0);
+    ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha = 0.55; ctx.drawImage(comp, 0, 0); ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
+    const p = boardPx ? Math.min(100, Math.round((cleanPx / boardPx) * 100)) : 0;
+    meter.style.width = p + '%'; pct.textContent = p + '% clean';
+    if (!demo && p >= 85 && !finished) { finished = true; done.classList.add('show'); }
+  }
+
+  function tick() {
+    raf = 0;
+    for (const d of drops) {
+      d.life -= d.drip ? 0.022 : 0.04;
+      if (d.drip) { d.vy += 0.18; d.y += d.vy * d.gy; d.x += d.vy * d.gx; d.r *= 0.992; paint(d.x, d.y, d.r * 0.7); }
+    }
+    drops = drops.filter((d) => d.life > 0 && d.r > 1.5);
+    if (healing > 0) { actx.globalCompositeOperation = 'destination-out'; actx.fillStyle = 'rgba(0,0,0,.06)'; actx.fillRect(0, 0, mw, mh); actx.globalCompositeOperation = 'source-over'; healing--; }
+    render();
+    if (drops.length || live || healing > 0) raf = requestAnimationFrame(tick);
+  }
+  const kick = () => { if (!raf) raf = requestAnimationFrame(tick); };
+  function paint(x, y, r) { actx.fillStyle = '#000'; actx.beginPath(); actx.arc(x / S, y / S, r / S, 0, 7); actx.fill(); }
+  function splash(x, y, speed) {
+    const base = parseFloat(getComputedStyle(stage).getPropertyValue('--cr')) / 2 || 40;
+    const r = base * (0.7 + Math.min(0.5, speed / 60));
+    drops.push({ x, y, r, life: 1, ph: Math.random() * 6 });
+    paint(x, y, r * 0.78);
+    if (Math.random() < 0.1) { // drip runs "down" the board
+      drops.push({ x: x + (Math.random() - 0.5) * r, y: y + r * 0.5, r: r * (0.14 + Math.random() * 0.12), life: 1, ph: 0, drip: true, vy: 0.5, gx: 0, gy: 1 });
+    }
+    if (Math.random() < 0.35) { const a = Math.random() * 6.28, d = r * (1 + Math.random() * 0.4); drops.push({ x: x + Math.cos(a) * d, y: y + Math.sin(a) * d, r: r * 0.18, life: 0.8, ph: a }); paint(x + Math.cos(a) * d, y + Math.sin(a) * d, r * 0.14); }
+  }
+  function stroke(x, y) {
+    if (last) {
+      const dx = x - last.x, dy = y - last.y, dist = Math.hypot(dx, dy), steps = Math.max(1, Math.ceil(dist / 10));
+      for (let i = 1; i <= steps; i++) splash(last.x + (dx * i) / steps, last.y + (dy * i) / steps, dist);
+    } else splash(x, y, 0);
+    last = { x, y }; kick();
+  }
+  const pos = (e) => { const r = stage.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
+  function hideHint() { if (!demo) hint.style.opacity = 0; }
+  stage.addEventListener('pointermove', (e) => {
+    const p = pos(e); cursor.style.transform = `translate(${p.x}px,${p.y}px)`;
+    if (demo) return;
+    if (e.pointerType === 'mouse' || e.buttons) { live = true; hideHint(); stroke(p.x, p.y); clearTimeout(stage._t); stage._t = setTimeout(() => { live = false; last = null; }, 80); }
+  });
+  stage.addEventListener('pointerdown', (e) => { if (demo) return; stage.setPointerCapture(e.pointerId); stage.classList.add('touching'); last = null; live = true; hideHint(); stroke(...Object.values(pos(e))); });
+  const up = () => { live = false; last = null; stage.classList.remove('touching'); };
+  stage.addEventListener('pointerup', up); stage.addEventListener('pointercancel', up); stage.addEventListener('pointerleave', () => { if (!stage.classList.contains('touching')) last = null; });
+  $('#redirty').addEventListener('click', () => { actx.clearRect(0, 0, mw, mh); drops = []; finished = false; done.classList.remove('show'); kick(); });
+
+  function runDemo() {
+    if (reduce) { hint.textContent = 'Drag across the board'; return; }
+    demo = true; let t0 = null;
+    const step = (ts) => {
+      if (t0 == null) t0 = ts; const k = (ts - t0) / 1300;
+      if (k <= 1) {
+        const f = frame(), along = (0.2 + 0.6 * k) * f.L - f.L / 2, across = Math.sin(k * Math.PI * 2.2) * f.Bw * 0.4;
+        const x = W / 2 + (f.vertical ? across : along), y = H / 2 + (f.vertical ? -along : across);
+        cursor.style.transform = `translate(${x}px,${y}px)`; cursor.style.opacity = 1;
+        stroke(x, y); requestAnimationFrame(step);
+      } else {
+        last = null; cursor.style.opacity = ''; hint.textContent = 'Your turn — drag across the board';
+        setTimeout(() => { healing = 60; demo = false; kick(); }, 700);
+      }
+    };
+    requestAnimationFrame(step);
+  }
+
+  let built = false;
+  const io = new IntersectionObserver((es) => { if (es[0].isIntersecting && built && !shown) { shown = true; setTimeout(runDemo, 500); } }, { threshold: 0.5 });
+  io.observe(stage);
+  let rt;
+  addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { if ($('[data-view="/"]').classList.contains('on')) { accum = null; built = build(); if (built) render(); } }, 150); });
+  document.fonts && document.fonts.ready.then(() => { if (built) { const ok = build(); if (ok) render(); } });
+  return {
+    resize() { const ok = build(); if (ok) { built = true; render(); } },
+  };
+})();
+
+/* ---------------- landfill counter + pile ---------------- */
+(() => {
+  const pile = $('#pile'), big = $('#bigNum'), cap = $('#pilecap');
+  const kinds = ['soft-top', 'shortboard', 'longboard', 'fish', 'funboard', 'gun', 'mid-length'];
+  for (let i = 0; i < 40; i++) { const b = document.createElement('i'); b.title = `≈10,000 ${kinds[i % kinds.length]}s`; pile.appendChild(b); }
+  let saved = 0;
+  pile.addEventListener('mouseover', (e) => { if (e.target.tagName === 'I') cap.textContent = e.target.title + (e.target.classList.contains('saved') ? ' — saved.' : ' in the landfill. Click to save them.'); });
+  pile.addEventListener('click', (e) => { const b = e.target; if (b.tagName !== 'I' || b.classList.contains('saved')) return; b.classList.add('saved'); saved++;
+    cap.textContent = `You saved ≈${(saved * 10000).toLocaleString()} boards (on paper). Real ones start with one donation.`; });
+  const io = new IntersectionObserver((es) => {
+    if (!es[0].isIntersecting) return; io.disconnect();
+    const t0 = performance.now(), D = reduce ? 1 : 1800;
+    const f = (t) => { const k = Math.min(1, (t - t0) / D), e = 1 - Math.pow(1 - k, 3); big.textContent = Math.round(400000 * e).toLocaleString() + (k === 1 ? '+' : '');
+      $$('i', pile).forEach((b, i) => b.classList.toggle('in', i / 40 < e)); if (k < 1) requestAnimationFrame(f); };
+    requestAnimationFrame(f);
+  }, { threshold: 0.35 });
+  io.observe($('#landfill'));
+})();
+
+/* ---------------- gallery + lightbox ---------------- */
+(() => {
+  const P = [
+    ['repair', 'Repairs', 'Garage repair bay', 'Washing and sanding a longboard before new resin.'],
+    ['fleet', 'Fleet', 'The soft-top fleet', 'Foam boards lined up for rentals and first-timers.'],
+    ['paddle', 'Ocean', 'Paddling out', 'Getting past the shorebreak.'],
+    ['quiver', 'Fleet', 'The quiver', 'Soft-tops, a fish and a glassed longboard.'],
+    ['chris-shortboard', 'Ocean', 'Shortboard day', 'Chris with an Al Merrick shortboard.'],
+    ['shop', 'Shop', 'Doing the research', 'Studying shapes and glass jobs at a surf shop.'],
+    ['sunset', 'Ocean', 'Golden hour', 'Sunset over the Orange County coast.'],
+    ['chris-longboard', 'Ocean', 'Morning check', 'Soft-top longboard, calm morning.'],
+  ];
+  const g = $('#gallery'), fl = $('#filters');
+  g.innerHTML = P.map(([f, c, t, d], i) => `<figure class="shot" tabindex="0" data-i="${i}" data-c="${c}"><span class="tag mono">${c}</span><img src="img/${f}.webp" alt="${esc(t + '. ' + d)}" loading="lazy" width="900" height="${f === 'sunset' ? 674 : 1200}"><figcaption><b>${t}</b>${d}</figcaption></figure>`).join('');
+  const cats = ['All', ...new Set(P.map((p) => p[1]))];
+  fl.innerHTML = cats.map((c) => `<button type="button" class="chip" data-c="${c}" aria-pressed="${c === 'All'}">${c}<sup>${c === 'All' ? P.length : P.filter((p) => p[1] === c).length}</sup></button>`).join('');
+  fl.addEventListener('click', (e) => { const b = e.target.closest('.chip'); if (!b) return; $$('.chip', fl).forEach((x) => x.setAttribute('aria-pressed', x === b));
+    $$('.shot', g).forEach((s) => s.classList.toggle('out', b.dataset.c !== 'All' && s.dataset.c !== b.dataset.c)); });
+  const lb = $('#lb'), img = $('#lbImg'); let cur = 0;
+  const vis = () => $$('.shot:not(.out)', g).map((s) => +s.dataset.i);
+  const show = (i) => { cur = i; const [f, , t, d] = P[i]; img.src = `img/${f}.webp`; img.alt = t; $('#lbCap').innerHTML = `<b>${t}</b> — ${d}`; const v = vis(); $('#lbN').textContent = `${v.indexOf(i) + 1} / ${v.length}`; };
+  const open = (i) => { show(i); lb.classList.add('on'); $('#lbX').focus(); };
+  const close = () => { lb.classList.remove('on'); const s = $(`.shot[data-i="${cur}"]`); s && s.focus(); };
+  const go = (d) => { const v = vis(); show(v[(v.indexOf(cur) + d + v.length) % v.length]); };
+  g.addEventListener('click', (e) => { const s = e.target.closest('.shot'); if (s) open(+s.dataset.i); });
+  g.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.classList.contains('shot')) open(+e.target.dataset.i); });
+  $('#lbX').addEventListener('click', close); $('#lbP').addEventListener('click', () => go(-1)); $('#lbN2').addEventListener('click', () => go(1));
+  lb.addEventListener('click', (e) => { if (e.target === lb) close(); });
+  addEventListener('keydown', (e) => { if (!lb.classList.contains('on')) return; if (e.key === 'Escape') close(); if (e.key === 'ArrowRight') go(1); if (e.key === 'ArrowLeft') go(-1); });
+  let sx = null; lb.addEventListener('touchstart', (e) => { sx = e.touches[0].clientX; }, { passive: true });
+  lb.addEventListener('touchend', (e) => { if (sx == null) return; const dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 50) go(dx < 0 ? 1 : -1); sx = null; });
+})();
+
+/* ---------------- repair stepper ---------------- */
+(() => {
+  const S = [
+    ['Rinse & dry', 'Rinse off salt with fresh water and let the board dry out of the sun. Water trapped in the foam has to come out first.', { 'L-water': 1, 'L-crack': 1 }],
+    ['Cut & sand', 'Cut away loose, cracked glass and sand the edges so the new material has something to grip.', { 'L-sanded': 1 }],
+    ['Fill', 'Fill the hole with resin mixed with filler, back up to the shape of the board.', { 'L-fill': 1 }],
+    ['Cloth & resin', 'Lay fiberglass cloth over the fill and wet it out with resin to make it watertight and strong.', { 'L-fill': 1, 'L-cloth': 1 }],
+    ['Sand & polish', 'Sand the patch flush, feather the edges and polish so it blends into the board.', { 'L-shine': 1 }],
+  ];
+  const steps = $('#steps'); let i = 0;
+  steps.innerHTML = S.map((s, k) => `<button type="button" role="tab" aria-label="${s[0]}" data-k="${k}"></button>`).join('');
+  const set = (k) => { i = (k + S.length) % S.length; const [t, d, on] = S[i];
+    $('#stepT').textContent = t; $('#stepD').textContent = d; $('#stepN').textContent = `Step ${i + 1} / ${S.length}`;
+    $$('button', steps).forEach((b, j) => { b.classList.toggle('on', j <= i); b.setAttribute('aria-selected', j === i); });
+    ['L-water', 'L-crack', 'L-sanded', 'L-fill', 'L-cloth', 'L-shine'].forEach((id) => { const el = document.getElementById(id); el.style.opacity = on[id] ? 1 : 0; el.style.transform = on[id] ? 'none' : 'translateY(6px)'; }); };
+  steps.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) set(+b.dataset.k); });
+  $('#sPrev').addEventListener('click', () => set(i - 1)); $('#sNext').addEventListener('click', () => set(i + 1));
+  set(0);
+})();
+
+/* ---------------- tilt + photo swap ---------------- */
+if (!reduce && matchMedia('(hover:hover)').matches) $$('.tilt').forEach((el) => {
+  el.addEventListener('pointermove', (e) => { const r = el.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+    el.style.transform = `perspective(700px) rotateY(${x * 8}deg) rotateX(${-y * 8}deg) translateY(-4px)`; });
+  el.addEventListener('pointerleave', () => { el.style.transform = ''; });
+});
+$('#swap').addEventListener('click', () => $('#swap').classList.toggle('alt'));
+$('#swap').addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); $('#swap').classList.toggle('alt'); } });
+
+/* ---------------- footer wave ---------------- */
+if (!reduce) { const wp = $('#wavePath'); let t = 0; const f = () => { t += 0.012; let d = 'M0 30';
+  for (let x = 0; x <= 1440; x += 40) d += ` L${x} ${30 + Math.sin(x / 140 + t) * 9 + Math.sin(x / 61 - t * 1.6) * 4}`; wp.setAttribute('d', d + ' V60 H0Z'); requestAnimationFrame(f); }; f(); }
+
+/* ---------------- auth line shared by both forms ---------------- */
+const ready = () => typeof window.SURF === 'object';
+function whoLine(el, errEl) {
+  const draw = () => {
+    if (!ready()) { el.textContent = 'Sign-in loads with the page…'; return; }
+    const u = SURF.user;
+    el.innerHTML = u ? `Sending as <b>${esc(u.email)}</b> · <button type="button" data-out>use another account</button>` : `You'll sign in with Google when you send. <button type="button" data-in>Sign in now</button>`;
+  };
+  el.addEventListener('click', (e) => {
+    if (e.target.matches('[data-in]')) SURF.signIn().catch((x) => { errEl.textContent = SURF.friendlyError(x); });
+    if (e.target.matches('[data-out]')) SURF.signOut();
+  });
+  if (ready()) SURF.onUser(draw); else draw();
+}
+const errText = (e, what) => e.code === 'wait' ? `You just sent a ${what}. Wait 2 minutes before sending another.` : e.code === 'limit' ? `This account has hit the ${what} limit. Reach Chris another way.` : (ready() ? SURF.friendlyError(e) : 'Something went wrong. Try again.');
+
+/* ---------------- contact form ---------------- */
+let topic = 'repair', spot = '';
+function setTopic(v) { topic = v; $$('#topics button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.v === v)); $('#zones').hidden = v !== 'repair'; }
+$('#topics').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) setTopic(b.dataset.v); });
+$('#zones svg').addEventListener('click', (e) => { const z = e.target.closest('.z'); if (!z) return; spot = z.dataset.z;
+  $$('#zones .z').forEach((x) => x.classList.toggle('on', x.dataset.z === spot)); $('#picked').innerHTML = `Damage on the <b>${spot}</b>.`; });
+$('#cbody').addEventListener('input', () => { $('#ccount').textContent = `${$('#cbody').value.length} / 1500`; });
+whoLine($('#cwho'), $('#cerr'));
+$('#cform').addEventListener('submit', async (e) => {
+  e.preventDefault(); const err = $('#cerr'); err.textContent = '';
+  const name = $('#cname').value.trim(), body = $('#cbody').value.trim(), board = $('#cboard').value.trim();
+  if (!name) { err.textContent = 'Add your name.'; $('#cname').focus(); return; }
+  if (!body) { err.textContent = 'Write a message.'; $('#cbody').focus(); return; }
+  if (!ready()) { err.textContent = 'Still loading. Try again in a second.'; return; }
+  const btn = $('#csend'); btn.disabled = true; btn.textContent = 'Sending…';
+  try {
+    const r = await SURF.sendMessage({ name, topic, spot: topic === 'repair' ? (spot + (board ? ' · ' + board : '')).slice(0, 40) : board.slice(0, 40), body });
+    $('#cform').querySelectorAll('input,textarea').forEach((x) => { x.value = ''; });
+    $('#ccount').textContent = '0 / 1500';
+    const ok = $('#cok'); ok.innerHTML = `<b>Sent.</b>Reference <span class="mono">${esc(r.id)}</span>. Chris will reply to ${esc(r.email)}.`; ok.classList.add('on');
+  } catch (x) { err.textContent = errText(x, 'message'); }
+  btn.disabled = false; btn.textContent = 'Send message';
+});
+
+/* ---------------- rental form ---------------- */
+(() => {
+  const B = [
+    ['softtop-long', 'Soft-top longboard', 'Stable and forgiving. Best first board.', 'M8 52 C30 30 70 30 92 52 C70 74 30 74 8 52Z', '#2f6fb3'],
+    ['softtop-fun', 'Soft-top funboard', 'Shorter foamie, still easy to paddle.', 'M14 52 C34 32 70 34 88 52 C70 72 34 72 14 52Z', '#3c7fc5'],
+    ['softtop-fish', 'Soft-top fish', 'Short, wide, swallow tail. Small-wave fun.', 'M20 44 L26 52 L20 60 C50 74 76 66 86 52 C76 38 50 30 20 44Z', '#2a5d97'],
+    ['hard-short', 'Shortboard', 'Glassed and sharp. For confident surfers.', 'M14 52 C40 40 70 42 92 52 C70 62 40 64 14 52Z', '#efe6d0'],
+    ['hard-long', 'Glassed longboard', 'Classic noserider for clean days.', 'M6 52 C30 38 74 38 94 52 C74 66 30 66 6 52Z', '#d9b36c'],
+    ['recommend', 'Pick for me', 'Chris chooses from your height and level.', '', ''],
+  ];
+  const box = $('#boards'); let board = 'softtop-long', days = 1;
+  box.innerHTML = B.map(([v, n, d, p, c]) => `<button type="button" class="bd" data-v="${v}" aria-pressed="${v === board}"><svg viewBox="0 0 100 100" aria-hidden="true">${p
+    ? `<g transform="rotate(-62 50 52)"><path d="${p}" fill="${c}" stroke="#0f2a33" stroke-width="1.4"/><path d="M14 52 H88" stroke="rgba(15,42,51,.35)" stroke-width="1"/></g>`
+    : '<circle cx="50" cy="50" r="26" fill="none" stroke="#0f2a33" stroke-width="1.6" stroke-dasharray="4 4"/><text x="50" y="58" text-anchor="middle" font-size="26" font-family="Fraunces,serif" fill="#e8692b">?</text>'}</svg><b>${n}</b><small>${d}</small></button>`).join('');
+  const name = (v) => B.find((b) => b[0] === v)[1];
+  const lvl = $('#level'), hIn = $('#hIn');
+  const ht = () => { const v = +hIn.value; return `${Math.floor(v / 12)}'${v % 12}"`; };
+  function suggest() {
+    const h = +hIn.value, l = lvl.value;
+    let s = 'softtop-long', why = 'A long soft-top paddles easily and catches whitewater without much effort.';
+    if (l === 'beginner' && h < 63) { s = 'softtop-fun'; why = 'At your height a shorter foamie is easier to carry and turn while still being stable.'; }
+    if (l === 'intermediate') { s = h > 70 ? 'hard-long' : 'softtop-fish'; why = s === 'hard-long' ? 'Clean days on a glassed longboard teach trim and walking the board.' : 'A fish keeps speed in small, soft waves and turns easily.'; }
+    if (l === 'advanced') { s = 'hard-short'; why = 'You can handle a glassed shortboard. Ask Chris about volume for your weight.'; }
+    $$('.bd', box).forEach((b) => b.classList.toggle('rec', b.dataset.v === s));
+    $('#recTxt').innerHTML = `Suggested: <b style="color:#ffd2b8">${name(s)}</b>. ${why}`;
+    $('#hOut').textContent = ht(); sync();
+  }
+  function sync() {
+    $('#tBoard').textContent = name(board); $('#tName').textContent = $('#rname').value.trim() || '—';
+    $('#tH').textContent = ht(); $('#tL').textContent = lvl.options[lvl.selectedIndex].text;
+    const d = $('#rdate').value; $('#tDate').textContent = d ? new Date(d + 'T12:00').toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' }) : '—';
+    $('#days').textContent = days; $('#tDays').textContent = days + (days === 1 ? ' day' : ' days');
+  }
+  box.addEventListener('click', (e) => { const b = e.target.closest('.bd'); if (!b) return; board = b.dataset.v; $$('.bd', box).forEach((x) => x.setAttribute('aria-pressed', x === b)); sync(); });
+  hIn.addEventListener('input', suggest); lvl.addEventListener('change', suggest);
+  $('#dMinus').addEventListener('click', () => { days = Math.max(1, days - 1); sync(); });
+  $('#dPlus').addEventListener('click', () => { days = Math.min(7, days + 1); sync(); });
+  const dt = $('#rdate'), today = new Date(); const iso = (d) => new Date(d.getTime() - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
+  dt.min = iso(today); dt.max = iso(new Date(today.getTime() + 180 * 864e5));
+  ['input', 'change'].forEach((ev) => { dt.addEventListener(ev, sync); $('#rname').addEventListener(ev, sync); });
+  $('#rnote').addEventListener('input', () => { $('#rcount').textContent = `${$('#rnote').value.length} / 600`; });
+  suggest();
+  whoLine($('#rwho'), $('#rerr'));
+  $('#rform').addEventListener('submit', async (e) => {
+    e.preventDefault(); const err = $('#rerr'); err.textContent = '';
+    const nm = $('#rname').value.trim(), date = dt.value;
+    if (!date || date < dt.min) { err.textContent = 'Pick a pickup date from today on.'; dt.focus(); return; }
+    if (!nm) { err.textContent = 'Add your name.'; $('#rname').focus(); return; }
+    if (!ready()) { err.textContent = 'Still loading. Try again in a second.'; return; }
+    const btn = $('#rsend'); btn.disabled = true; btn.textContent = 'Sending…';
+    try {
+      const r = await SURF.sendRental({ name: nm, phone: $('#rphone').value, board, date, days, height: ht(), level: lvl.value, note: $('#rnote').value });
+      const ok = $('#rok'); ok.innerHTML = `<b>Request sent.</b>Reference <span class="mono">${esc(r.id)}</span>. Chris will confirm price and pickup at ${esc(r.email)}.`; ok.classList.add('on');
+    } catch (x) { err.textContent = errText(x, 'rental request'); }
+    btn.disabled = false; btn.textContent = 'Request rental';
+  });
+})();
+
+route();
+})();
+</script>
+</body>
+</html>

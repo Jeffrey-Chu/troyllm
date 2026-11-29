@@ -26,6 +26,7 @@ beforeEach(async () => {
     const db = ctx.firestore();
     await setDoc(doc(db, 'sites/vsa/admins/vsaOfficer'), { email: 'vsaOfficer@gmail.com' });
     await setDoc(doc(db, 'sites/superdw/admins/owner'), { email: 'owner@gmail.com' });
+    await setDoc(doc(db, 'sites/surf/admins/chris'), { email: 'chris@gmail.com' });
     await setDoc(doc(db, 'members/llmOfficer'), { role: 'officer', email: 'llmOfficer@example.com' });
   });
 });
@@ -153,4 +154,37 @@ test('club-site users cannot reach LLM club data, and LLM officers cannot reach 
   await assertFails(getDoc(doc(google('vsaOfficer'), 'members/llmOfficer')));
   await assertFails(getDocs(collection(google('llmOfficer'), 'sites/vsa/checkins')));
   await assertFails(setDoc(doc(google('alice'), 'sites/vsa'), { x: 1 }));
+});
+
+async function surf(db, uid, kind, n, extra = {}) {
+  const b = writeBatch(db);
+  const base = kind === 'message'
+    ? { name: 'Alice', topic: 'repair', spot: 'nose', body: 'Ding on the nose' }
+    : { name: 'Alice', phone: '', board: 'softtop-long', date: '2026-12-05', days: 1, height: '', level: 'beginner', note: '' };
+  b.set(site(db, 'surf', `${kind}Meta`, uid), { count: n, last: serverTimestamp() });
+  b.set(site(db, 'surf', `${kind}s`, `${uid}_${n}`), {
+    uid, email: `${uid}@gmail.com`, ...base, status: 'new', at: serverTimestamp(), ...extra,
+  });
+  return b.commit();
+}
+
+test('2nd Surf: messages and rentals are validated, rate limited and private', async () => {
+  const db = google('alice');
+  for (const kind of ['message', 'rental']) {
+    await assertFails(surf(anon('alice'), 'alice', kind, 1));
+    await assertFails(surf(db, 'alice', kind, 2));
+    await assertFails(surf(db, 'alice', kind, 1, { status: 'done' }));
+    await assertSucceeds(surf(db, 'alice', kind, 1));
+    await assertFails(surf(db, 'alice', kind, 2)); // within 2 minutes
+    await assertFails(getDoc(site(google('bob'), 'surf', `${kind}s`, 'alice_1')));
+    await assertSucceeds(getDoc(site(db, 'surf', `${kind}s`, 'alice_1')));
+    await assertFails(updateDoc(site(db, 'surf', `${kind}s`, 'alice_1'), { status: 'done' }));
+    await assertSucceeds(updateDoc(site(google('chris'), 'surf', `${kind}s`, 'alice_1'), { status: 'replied' }));
+    await assertFails(updateDoc(site(google('chris'), 'surf', `${kind}s`, 'alice_1'), { name: 'x' }));
+    await assertSucceeds(getDocs(collection(google('chris'), `sites/surf/${kind}s`)));
+    await assertFails(getDocs(collection(google('owner'), `sites/surf/${kind}s`)));
+  }
+  await assertFails(surf(google('bob'), 'bob', 'message', 1, { topic: 'spam' }));
+  await assertFails(surf(google('bob'), 'bob', 'rental', 1, { days: 30 }));
+  await assertFails(surf(google('bob'), 'bob', 'rental', 1, { date: 'tomorrow' }));
 });
