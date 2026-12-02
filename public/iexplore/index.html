@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>iExplore Music</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, warm, easy on the eyes — a recital programme, not a billboard
+   IDEA: a concert hall in miniature: photos hang on a turning 3D ring, the piano has depth, the season is a score
+   PICTURE: a slowly turning 3D ring of the group's real performance photos
+   COLOUR+TYPE: soft stone ground, charcoal-green ink, muted dining-room teal, dusty rose accent; EB Garamond + Work Sans
+   LAYOUT: ring hero, 3D keyboard + ear game, about, featured, season score, coverflow photos, team flip cards, booking, footer */
+:root{color-scheme:light dark;
+--bg:light-dark(#eceae4,#1a1f1e);--bg2:light-dark(#e2e1da,#212827);--ink:light-dark(#2b3130,#d9dad3);--mute:light-dark(#68706d,#9aa29e);
+--teal:light-dark(#4d7470,#6f9a95);--teal2:light-dark(#d6dfdc,#26302f);--rose:light-dark(#b9725f,#d08e7b);--line:light-dark(#d2d0c8,#303837);--card:light-dark(#f5f4f0,#232a29)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.65 "Work Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"EB Garamond",Garamond,Georgia,serif;font-weight:400;line-height:1.08;text-wrap:balance;margin:0}
+h2{font-size:clamp(34px,4.6vw,50px)}h3{font-size:25px}
+h1 i,h2 i{color:var(--teal)}
+a{color:inherit}
+.band{padding:clamp(48px,7vw,100px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.lead{font-size:17.5px;max-width:60ch;color:var(--mute)}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:10px;border:1.5px solid var(--ink);background:none;font:500 15px "Work Sans",sans-serif;color:var(--ink);text-decoration:none;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 6px 0 -2px var(--line)}
+.btn.f{background:var(--teal);border-color:var(--teal);color:#f4f3ee}
+.btn:disabled{opacity:.4;cursor:default}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+:focus-visible{outline:3px solid var(--rose);outline-offset:3px}
+.ph{position:relative;overflow:hidden;background:var(--teal2)}
+.ph img{display:block;width:100%;height:100%;object-fit:cover}
+.ph.noimg img{display:none}.ph.noimg::after{content:attr(data-l);position:absolute;inset:auto 12px 10px;color:var(--mute);font:italic 17px "EB Garamond",serif}
+/* nav */
+nav{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:16px;padding:8px max(5vw,16px);flex-wrap:wrap}
+.logo{height:46px;display:flex;align-items:center;text-decoration:none;font:500 22px "EB Garamond",serif}
+.logo img{height:46px;width:auto}.logo b{display:none;font-weight:500}.logo.noimg b{display:inline}.logo.noimg img{display:none}
+nav ul{display:flex;gap:2px;list-style:none;margin:0 0 0 auto;padding:0;overflow-x:auto}
+nav ul a{display:block;padding:10px 13px;border-radius:8px;text-decoration:none;font-size:15px;white-space:nowrap}
+nav ul a.on,nav ul a:hover{background:var(--teal2)}
+/* hero ring */
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,4vw,60px);align-items:center}
+.hero h1{font-size:clamp(46px,6.6vw,86px)}
+.hero p{font-size:18px;color:var(--mute);max-width:34em;margin:18px 0 26px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:34px}
+.stat{border-top:1px solid var(--line);padding-top:10px}.stat b{display:block;font:400 clamp(34px,4.4vw,48px)/1 "EB Garamond",serif;color:var(--teal)}.stat span{font-size:13.5px;color:var(--mute)}
+.scene{height:clamp(320px,40vw,460px);perspective:1100px;position:relative;cursor:grab;touch-action:pan-y;user-select:none}
+.scene:active{cursor:grabbing}
+.ring{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d}
+.ring figure{position:absolute;margin:0;width:var(--cw);height:calc(var(--cw)*.75);left:calc(var(--cw)/-2);top:calc(var(--cw)*-.375);border-radius:10px;overflow:hidden;box-shadow:0 18px 30px -18px #0007;cursor:pointer;backface-visibility:hidden;border:5px solid var(--card)}
+.ring .ph{position:absolute;inset:0}
+.floor{position:absolute;left:10%;right:10%;bottom:4%;height:40px;border-radius:50%;background:radial-gradient(#0002,transparent 70%)}
+.hint{position:absolute;bottom:0;left:0;right:0;text-align:center;font-size:13px;color:var(--mute)}
+/* piano */
+.pianoband{background:var(--bg2)}
+.pgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.2fr);gap:clamp(20px,4vw,56px);align-items:center}
+.pstage{perspective:900px;position:relative}
+#fx{position:absolute;left:0;right:0;bottom:100%;height:170px;width:100%;pointer-events:none}
+.keys{position:relative;display:flex;height:clamp(140px,16vw,190px);transform:rotateX(24deg);transform-origin:50% 0;transform-style:preserve-3d;user-select:none;touch-action:none;background:#2b3130;padding:0 6px 8px;border-radius:0 0 12px 12px;box-shadow:0 30px 40px -24px #0008}
+.w{flex:1;background:linear-gradient(#f7f6f1,#e8e6de);border-right:1px solid #bbb8ae;border-radius:0 0 6px 6px;position:relative;cursor:pointer;transform-origin:50% 0;transition:transform .08s,background .1s;box-shadow:inset 0 -6px 0 #d5d2c8}
+.b{position:absolute;top:0;height:60%;background:linear-gradient(#3e4645,#161a19);border-radius:0 0 5px 5px;z-index:2;cursor:pointer;transform-origin:50% 0;transition:transform .08s;box-shadow:inset 0 -5px 0 #000,0 4px 4px #0006}
+.w.on{transform:rotateX(-5deg);background:linear-gradient(#e9d3cb,#dfc2b8)}.b.on{transform:rotateX(-6deg);background:linear-gradient(#b9725f,#8c5040)}
+.w.hit{background:linear-gradient(#cfe0dc,#b7cfca)}.w.miss,.b.miss{background:#d9a79a}
+.k{position:absolute;bottom:12px;left:0;right:0;text-align:center;font-size:11px;color:#8d8a80}.b .k{color:#8d958f;bottom:8px}
+.deck{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}.deck .btn{min-height:42px;font-size:14px;padding:0 14px}
+.rec.on{background:var(--rose);border-color:var(--rose);color:#fff}
+.game{margin-top:16px;padding:14px 16px;border-radius:12px;background:var(--card);border:1px solid var(--line);font-size:15px}
+.game b{color:var(--teal)}
+@media(max-width:720px){.k{display:none}}
+/* about */
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center}
+.tilt3{perspective:900px}
+.tilt3 .ph{aspect-ratio:4/3;border-radius:14px;transition:transform .3s;box-shadow:0 30px 50px -30px #0006;transform:rotateY(-8deg) rotateX(3deg)}
+.quote{font:italic 22px/1.4 "EB Garamond",serif;border-left:2px solid var(--rose);padding-left:16px;margin:22px 0;color:var(--ink)}
+/* featured */
+.feat{background:var(--teal2)}
+.vid{display:block;position:relative;aspect-ratio:16/10;text-decoration:none;perspective:1000px}
+.vid .ph{position:absolute;inset:0;border-radius:14px;transition:transform .5s;box-shadow:0 30px 50px -30px #0007}
+.vid:hover .ph{transform:rotateY(4deg) rotateX(-2deg) scale(1.02)}
+.pb{position:absolute;inset:0;display:grid;place-items:center;z-index:2}
+.pb b{width:78px;height:78px;border-radius:50%;background:#f4f3eeee;display:grid;place-items:center;box-shadow:0 10px 30px #0004}
+.pb b::after{content:"";border-left:22px solid var(--teal);border-block:13px solid transparent;margin-left:6px}
+.mvt{font:italic 21px "EB Garamond",serif;border-left:2px solid var(--rose);padding-left:14px;margin:16px 0}
+.tag{display:inline-block;padding:4px 12px;border-radius:6px;font-size:13px;font-weight:600;background:var(--rose);color:#fff}
+.tag.past{background:var(--ink);color:var(--bg)}
+/* season */
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:42px;padding:0 15px;border-radius:8px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:500 14.5px "Work Sans";cursor:pointer}
+.chip[aria-pressed=true]{background:var(--teal);color:#f4f3ee;border-color:var(--teal)}
+.staffbox{margin-top:24px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 14px 4px;overflow-x:auto}
+#staff{display:block;width:100%;min-width:720px;height:240px}
+#staff .nh{cursor:pointer;transition:transform .2s;transform-box:fill-box;transform-origin:center}
+#staff .nh:hover,#staff .nh.sel{transform:scale(1.35)}
+.detail{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px;margin-top:20px;align-items:center;perspective:1000px}
+.detail .ph{aspect-ratio:4/3;border-radius:14px;box-shadow:0 26px 40px -28px #0007;animation:swing .6s ease}
+@keyframes swing{from{transform:rotateY(-25deg);opacity:0}}
+.detail h3{font-size:clamp(28px,3.4vw,38px);margin:8px 0 10px}
+dl{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;margin:0 0 16px}dt{color:var(--mute)}dd{margin:0}
+.bars{display:grid;gap:10px;margin-top:22px}
+.bar{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr) 36px;gap:12px;align-items:center;font-size:15px}
+.bar i{display:block;height:12px;border-radius:6px;background:var(--teal);width:0;transition:width 1.2s cubic-bezier(.2,.8,.2,1)}.bar b{text-align:right;font-weight:600}
+/* coverflow */
+.flowwrap{position:relative;margin-top:26px;perspective:1200px}
+.flow{display:flex;gap:0;overflow-x:auto;scroll-snap-type:x mandatory;padding:30px calc(50% - min(36vw,230px));scrollbar-width:none;transform-style:preserve-3d}
+.flow::-webkit-scrollbar{display:none}
+.flow figure{flex:0 0 min(72vw,460px);scroll-snap-align:center;margin:0 -30px;transition:transform .15s linear;cursor:zoom-in}
+.flow .ph{aspect-ratio:4/3;border-radius:12px;box-shadow:0 30px 40px -26px #0008}
+.flow figcaption{text-align:center;font-size:14px;color:var(--mute);margin-top:12px}
+.fnav{display:flex;justify-content:center;gap:10px;margin-top:8px}
+.fnav button{width:46px;height:46px;border-radius:50%;border:1.5px solid var(--ink);background:none;color:var(--ink);font-size:18px;cursor:pointer}
+.lb{position:fixed;inset:0;z-index:60;background:#121615e6;display:none;place-items:center;padding:60px 16px}
+.lb.on{display:grid}.lb .ph{width:min(1000px,100%);aspect-ratio:4/3;border-radius:10px;background:#000}.lb .ph img{object-fit:contain}
+.lb p{color:#ddd;text-align:center;margin:10px 0 0}
+.lbb{position:absolute;width:48px;height:48px;border-radius:50%;border:0;background:#eceae4;color:#2b3130;font-size:20px;cursor:pointer}
+/* team */
+.team{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:18px;margin-top:28px}
+.card3{perspective:900px;aspect-ratio:3/4;cursor:pointer;background:none;border:0;padding:0;color:inherit;font:inherit;text-align:left}
+.inner{position:relative;width:100%;height:100%;transition:transform .7s;transform-style:preserve-3d}
+.card3.flip .inner{transform:rotateY(180deg)!important}
+.face{position:absolute;inset:0;backface-visibility:hidden;border-radius:16px;overflow:hidden;box-shadow:0 24px 36px -26px #0007}
+.face.front .ph{position:absolute;inset:0}
+.nm{position:absolute;left:0;right:0;bottom:0;padding:40px 16px 14px;background:linear-gradient(transparent,#1a1f1ee0);color:#f1f0ea}
+.nm span{font-size:14px;opacity:.85}
+.face.back{transform:rotateY(180deg);background:var(--teal);color:#f4f3ee;padding:22px;display:flex;flex-direction:column;justify-content:space-between}
+.face.back h3{font-size:30px}
+/* booking */
+.builder{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;margin-top:28px}
+fieldset{border:0;margin:0 0 18px;padding:0}legend{font-weight:600;margin-bottom:10px}
+.opt input{position:absolute;opacity:0;pointer-events:none}
+.opt label{min-height:42px;display:inline-flex;align-items:center;padding:0 15px;border:1.5px solid var(--line);border-radius:8px;cursor:pointer;font-size:15px;background:var(--card)}
+.opt input:checked+label{background:var(--teal);color:#f4f3ee;border-color:var(--teal)}
+.opt input:focus-visible+label{outline:3px solid var(--rose);outline-offset:2px}
+.fl{display:grid;gap:6px;margin-bottom:14px}
+.fl input{font:16px "Work Sans";padding:12px 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);min-height:46px}
+.ticket{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px;align-self:start;position:sticky;top:90px;box-shadow:0 30px 50px -40px #0008}
+.ticket pre{white-space:pre-wrap;font:14.5px/1.6 "Work Sans";margin:16px 0;border-top:1.5px dashed var(--line);padding-top:16px}
+.note{font-size:13.5px;color:var(--mute);margin-top:12px}
+footer{background:#2b3130;color:#d9dad3}
+.fg{display:grid;grid-template-columns:minmax(0,1.5fr) repeat(2,minmax(0,1fr));gap:32px}
+footer ul{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:8px}
+footer .btn{color:#d9dad3;border-color:#5b6361}
+.small{font-size:13.5px;opacity:.6;border-top:1px solid #ffffff1c;margin-top:40px;padding-top:16px}
+.toast{position:fixed;bottom:20px;left:50%;translate:-50% 0;background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:10px;font-weight:500;opacity:0;transition:opacity .3s;z-index:70;pointer-events:none}.toast.on{opacity:1}
+.rv{opacity:0;translate:0 26px;transition:opacity .8s,translate .8s}.rv.in{opacity:1;translate:0 0}
+@media(max-width:860px){.hero .wrap,.pgrid,.two,.detail,.builder,.fg{grid-template-columns:minmax(0,1fr)}.ticket{position:relative;top:0}.bar{grid-template-columns:minmax(0,1fr) 36px}.bar i{grid-column:1/-1;grid-row:2}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;translate:0}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="logo" id="logo" href="#top"><img src="https://images.squarespace-cdn.com/content/v1/67ea3176b33887384cc3027c/b6dc52e9-98dc-43b2-a9e4-4382345df237/Asset+22x.png?format=1500w" alt="iExplore Music"><b>iExplore Music</b></a>
+  <ul id="menu"><li><a href="#about">About</a></li><li><a href="#season">Performances</a></li><li><a href="#photos">Photos</a></li><li><a href="#team">Team</a></li><li><a href="#book">Book us</a></li></ul>
+</div></nav>
+
+<header class="hero band" id="top"><div class="wrap">
+  <div>
+    <h1>Student musicians, playing <i>for our community</i>.</h1>
+    <p>iExplore Music is a student-run organization that showcases young talent and brings live performances to assisted living communities near us.</p>
+    <div class="row"><a class="btn f" href="#season">See performances</a><a class="btn" href="#book">Host us</a></div>
+    <div class="stats" id="stats"></div>
+  </div>
+  <div class="scene" id="scene" aria-label="Rotating gallery of performance photos — drag to spin, tap a photo to open">
+    <div class="floor"></div><div class="ring" id="ring"></div>
+    <div class="hint">Drag to spin · tap a photo</div>
+  </div>
+</div></header>
+
+<section class="band pianoband" id="play"><div class="wrap pgrid">
+  <div>
+    <h2>Sit down at <i>the piano</i>.</h2>
+    <p class="lead">Tap the keys or type A–; (black keys W E T Y U O P). Record a phrase, play it back, or train your ear.</p>
+    <div class="deck">
+      <button class="btn rec" id="rec" type="button" aria-pressed="false">● Record</button>
+      <button class="btn" id="pl" type="button" disabled>▶ Play back</button>
+      <button class="btn" id="demo" type="button">♪ Demo</button>
+      <button class="btn" id="sus" type="button" aria-pressed="false">Pedal off</button>
+    </div>
+    <div class="game" id="game" aria-live="polite"><button class="btn" id="ear" type="button" style="min-height:40px">Ear trainer: start</button> <span id="gmsg" style="margin-left:6px">Hear a note, find it on the keys.</span></div>
+  </div>
+  <div class="pstage"><canvas id="fx" aria-hidden="true"></canvas><div class="keys" id="keys" role="group" aria-label="Playable piano"></div></div>
+</div></section>
+
+<section class="band" id="about"><div class="wrap two">
+  <div class="rv">
+    <h2>A stage for <i>every</i> young musician.</h2>
+    <p class="lead">Our team works to produce strong performances and share the joy of music. We create performance opportunities for young and aspiring musicians in our community, and we welcome experienced performers and first-timers alike — on stage and in the audience.</p>
+    <p class="quote">Music brings people together.</p>
+    <div class="row"><a class="btn f" href="#season">Perform with us</a><a class="btn" href="#team">Meet the team</a></div>
+  </div>
+  <div class="tilt3 rv" id="aboutTilt"><div class="ph" data-l="iExplore Music"><img src="https://images.squarespace-cdn.com/content/v1/67ea3176b33887384cc3027c/5a92c0ff-08f6-4d1e-84c8-147b641d6e43/image_2025-05-09_154948767.jpg" alt="iExplore Music performers"></div></div>
+</div></section>
+
+<section class="band feat" id="featured"><div class="wrap two">
+  <a class="vid rv" href="https://www.youtube.com/@iExploreMusic" target="_blank" rel="noopener" aria-label="Watch on YouTube">
+    <div class="ph" data-l="Rachmaninoff · Concerto No. 2"><img src="https://images.squarespace-cdn.com/content/v1/67ea3176b33887384cc3027c/b40b6001-ff1b-4265-9068-5a6884deaca1/image_2025-04-27_224338347.jpg" alt=""></div>
+    <span class="pb"><b></b></span>
+  </a>
+  <div class="rv">
+    <span class="tag">Featured performance</span>
+    <h2 style="margin-top:14px">Rachmaninoff, <i>Concerto No. 2</i></h2>
+    <p class="mvt">Piano Concerto No. 2, Op. 18 — III. Allegro scherzando<br><span style="font:500 15.5px 'Work Sans';color:var(--mute);font-style:normal">Ryan Jian &amp; Hanyu Huang</span></p>
+    <p class="lead">The full performance is on our YouTube channel.</p>
+    <div class="row"><a class="btn f" href="https://www.youtube.com/@iExploreMusic" target="_blank" rel="noopener">Watch on YouTube</a><a class="btn" href="https://www.instagram.com/iexplore_org/" target="_blank" rel="noopener">Instagram</a></div>
+  </div>
+</div></section>
+
+<section class="band" id="season"><div class="wrap">
+  <div class="row" style="justify-content:space-between;align-items:end">
+    <div><h2>The season, <i>as a score</i>.</h2><p class="lead">Each concert is a note on its venue’s line. Tap one to open it — it plays, too.</p></div>
+    <div class="chips" id="vf"></div>
+  </div>
+  <div class="staffbox"><svg id="staff" role="img" aria-label="Timeline of performances"></svg></div>
+  <div class="detail" id="det" aria-live="polite"></div>
+  <div class="row" style="margin-top:16px"><button class="btn" id="prev" type="button">← Earlier</button><button class="btn" id="next" type="button">Later →</button></div>
+  <h3 style="margin-top:48px">Where we’ve played</h3>
+  <div class="bars" id="bars"></div>
+</div></section>
+
+<section class="band" id="photos" style="background:var(--bg2)"><div class="wrap">
+  <div class="row" style="justify-content:space-between;align-items:end"><h2>From the <i>dining rooms</i>.</h2><div class="chips" id="yf"></div></div>
+  <div class="flowwrap"><div class="flow" id="flow" tabindex="0" aria-label="Photo gallery"></div></div>
+  <div class="fnav"><button type="button" id="fp" aria-label="Previous photo">←</button><button type="button" id="fn" aria-label="Next photo">→</button></div>
+</div></section>
+<div class="lb" id="lb" role="dialog" aria-label="Photo viewer"><div style="width:100%;display:grid;justify-items:center"><div class="ph" id="lbph"><img id="lbi" alt=""></div><p id="lbc"></p></div>
+<button class="lbb" id="lbx" style="top:12px;right:12px" aria-label="Close">×</button><button class="lbb" id="lbp" style="left:12px;top:50%" aria-label="Previous">←</button><button class="lbb" id="lbn" style="right:12px;top:50%" aria-label="Next">→</button></div>
+
+<section class="band" id="team"><div class="wrap">
+  <h2>Meet the <i>team</i>.</h2><p class="lead">Tap a card to turn it over.</p>
+  <div class="team" id="tm"></div>
+</div></section>
+
+<section class="band feat" id="book"><div class="wrap">
+  <h2>Bring live music to <i>your venue</i>.</h2>
+  <p class="lead">Open to student performances? Build your request and we’ll draft the email. Musicians: sign up for a date from the season above.</p>
+  <div class="builder">
+    <form id="req" novalidate>
+      <fieldset><legend>Venue type</legend><div class="chips opt" id="o-venue"></div></fieldset>
+      <fieldset><legend>Music you’d enjoy</legend><div class="chips opt" id="o-style"></div></fieldset>
+      <fieldset><legend>Instruments</legend><div class="chips opt" id="o-inst"></div></fieldset>
+      <div class="fl"><label for="org">Venue name</label><input id="org" autocomplete="organization"></div>
+      <div class="fl"><label for="when">Preferred date</label><input id="when" type="date"></div>
+      <div class="fl"><label for="who">Your name</label><input id="who" autocomplete="name"></div>
+    </form>
+    <aside class="ticket" aria-live="polite">
+      <h3>Performance inquiry</h3><pre id="out"></pre>
+      <div class="row"><button class="btn f" type="button" id="cp">Copy email</button><a class="btn" id="mail" href="#">Open in mail</a></div>
+      <p class="note">To: iexploremusic98@gmail.com · or use the <a href="https://docs.google.com/forms/d/e/1FAIpQLSeFjXSUZdb1e-NzOWA8gfwIqdOcq8Yjbj7qPf-1OcMk7dulDg/viewform?usp=header" target="_blank" rel="noopener">venue request form</a></p>
+    </aside>
+  </div>
+</div></section>
+
+<footer class="band"><div class="wrap">
+  <div class="fg">
+    <div><h2 style="color:#eceae4">iExplore Music</h2><p style="opacity:.75;max-width:40ch">A student-run organization sharing live music with our community. Recognized through the <a href="https://www.presidentialserviceawards.gov/" target="_blank" rel="noopener">President’s Volunteer Service Award</a>.</p></div>
+    <div><b>Contact</b><ul><li><a href="mailto:iexploremusic98@gmail.com">iexploremusic98@gmail.com</a></li><li><button class="btn" type="button" id="cpe" style="min-height:40px;font-size:13.5px">Copy address</button></li></ul></div>
+    <div><b>Follow</b><ul><li><a href="https://www.instagram.com/iexplore_org/" target="_blank" rel="noopener">Instagram @iexplore_org</a></li><li><a href="https://www.youtube.com/@iExploreMusic" target="_blank" rel="noopener">YouTube @iExploreMusic</a></li></ul></div>
+  </div>
+  <div class="small">© <span id="yr"></span> iExplore Music Organization</div>
+</div></footer>
+<div class="toast" id="toast"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s),CDN='https://images.squarespace-cdn.com/content/v1/67ea3176b33887384cc3027c/';
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t.h);t.h=setTimeout(()=>t.classList.remove('on'),1800)};
+const fail=img=>{const p=img.closest('.ph,.logo');if(p)p.classList.add('noimg')};
+document.addEventListener('error',e=>{if(e.target.tagName==='IMG')fail(e.target)},true);
+const sweep=()=>document.querySelectorAll('img').forEach(i=>{if(i.complete&&!i.naturalWidth)fail(i)});
+const src=s=>/^(img\/|data:|https?:)/.test(s)?s:CDN+s;
+const ph=(s,alt,label)=>`<div class="ph" data-l="${esc(label||alt)}"><img src="${src(s)}" alt="${esc(alt)}" loading="lazy"></div>`;
+$('#yr').textContent=new Date().getFullYear();
+
+/* ---------- data (from iexploremusic.org) ---------- */
+const P=[
+{d:'2026-11-29',v:'Oakmont',full:'Oakmont Senior Living',t:'3:00–4:00 pm',img:'3fe01835-305c-40cf-a715-aa04473fc1d1/Screenshot+2026-06-05+151002.png',form:'https://forms.gle/v2S4UgZTXNQXTtGU7',venueImg:1},
+{d:'2026-11-22',v:'Cambridge Court',full:'Cambridge Court Assisted Living',t:'11:30 am–12:30 pm',img:'54d61070-700c-4035-8852-79a7e0080e74/cambridge-court--fullerton.jpg',form:'https://forms.gle/FPBnN9EtM4XBjgnFA',venueImg:1},
+{d:'2026-07-12',v:'Oakmont',full:'Oakmont of Whittier',img:'a05871a0-695e-493e-984c-93ff2faf88b4/oakmont.jpg'},
+{d:'2026-04-19',v:'Cambridge Court',full:'Cambridge Court Assisted Living',img:'484ae7cd-c0be-44fd-a495-2811ecb9d9cf/111.jpg'},
+{d:'2026-02-22',v:'Cambridge Court',full:'Cambridge Court Assisted Living',img:'cc4b7067-f04b-461e-93bc-a7fcfefbb6ae/555.jpg'},
+{d:'2026-01-18',v:'Cambridge Court',full:'Cambridge Court Assisted Living',img:'bb1fa653-3aec-42b4-90df-089a58a1fb6b/444.jpg'},
+{d:'2025-11-23',v:'Cambridge Court',full:'Cambridge Court Assisted Living',img:'6850ceb9-eaab-4d67-b984-9926c4be2913/222.jpg'},
+{d:'2025-09-21',v:'Park Vista',full:'Park Vista Assisted Living',img:'5c7d66d9-9bdc-426d-b62f-0e63a8ef6290/parkvista_sept2125.jpg'},
+{d:'2025-03-23',v:'Cambridge Court',full:'Cambridge Court Assisted Living',img:'4f723806-4e63-4c8d-99a3-db02cd65f034/marchiexplore.jpg'},
+{d:'2025-02-23',v:'Cambridge Court',full:'Cambridge Court Assisted Living',img:'08b9df00-425f-40e4-be4f-a9db17cf492b/febiexplore.jpg'},
+{d:'2025-01-26',v:'Cambridge Court',full:'Cambridge Court Assisted Living',img:'4389432d-b4ee-4514-bf26-06312cf96886/Janiexplore.jpg'},
+{d:'2024-12-22',v:'Cambridge Court',full:'Cambridge Court Assisted Living',img:'b483b5ee-e6f8-4310-870b-86d376a2bfc3/Decemberiexplore.jpg'}
+].map(p=>({...p,date:new Date(p.d+'T12:00')})).sort((a,b)=>a.date-b.date);
+const today=new Date();today.setHours(0,0,0,0);P.forEach(p=>p.up=p.date>=today);
+const VEN=['Cambridge Court','Oakmont','Park Vista'];
+const fmt=(d,o)=>d.toLocaleDateString('en-US',o||{month:'short',day:'numeric',year:'numeric'});
+const TEAM=[
+{n:'Hanyu Huang',r:'President',l:'Performance Lead',img:'b596153f-82a5-41b2-b7f4-099f625d8d54/hanyuiexplore.jpg'},
+{n:'Zhengbo Yu',r:'Co-President',l:'Outreach Lead',img:'f0eb9bcd-c322-4c86-a7b9-2e1c0cee8d2f/mesmhvp.png'},
+{n:'Ryan Jian',r:'Vice President',l:'Development Lead',img:'e425233c-5ee0-4ae3-9632-a9a358ecb589/734755836_27508158048854801_8164087247772079858_n.jpg'},
+{n:'Eliana Wong',r:'Activities Director',l:'Logistics Lead',img:'383318f8-9627-47e7-9d56-9824de5dce2d/elianaiexplore.jpg'}];
+const PH=[...P.filter(p=>!p.venueImg).reverse().map(p=>({src:p.img,c:`${p.full} · ${fmt(p.date)}`,y:p.date.getFullYear()})),
+ {src:'5a92c0ff-08f6-4d1e-84c8-147b641d6e43/image_2025-05-09_154948767.jpg',c:'iExplore Music',y:2025},
+ {src:'b40b6001-ff1b-4265-9068-5a6884deaca1/image_2025-04-27_224338347.jpg',c:'Featured performance',y:2025}];
+
+/* ---------- stats ---------- */
+const past=P.filter(p=>!p.up);
+$('#stats').innerHTML=[[past.length,'concerts played'],[new Set(P.map(p=>p.full)).size,'venues'],[P[0].date.getFullYear(),'performing since']].map(([n,l])=>`<div class="stat"><b>${n}</b><span>${l}</span></div>`).join('');
+
+/* ---------- lightbox ---------- */
+let shown=PH,cur=0;const lb=$('#lb');
+const openLb=(list,i)=>{shown=list;cur=(i+list.length)%list.length;const p=list[cur];$('#lbph').classList.remove('noimg');$('#lbph').dataset.l=p.c;$('#lbi').src=src(p.src);$('#lbi').alt=p.c;$('#lbc').textContent=`${p.c} · ${cur+1}/${list.length}`;lb.classList.add('on')};
+$('#lbx').onclick=()=>lb.classList.remove('on');$('#lbp').onclick=()=>openLb(shown,cur-1);$('#lbn').onclick=()=>openLb(shown,cur+1);
+lb.addEventListener('click',e=>{if(e.target===lb)lb.classList.remove('on')});
+addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key==='Escape')lb.classList.remove('on');if(e.key==='ArrowRight')openLb(shown,cur+1);if(e.key==='ArrowLeft')openLb(shown,cur-1)});
+let sx=0;lb.addEventListener('touchstart',e=>sx=e.touches[0].clientX,{passive:true});lb.addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>50)openLb(shown,cur+(d<0?1:-1))});
+
+/* ---------- 3D ring ---------- */
+const ring=$('#ring'),scene=$('#scene'),RP=PH.slice(0,10),n=RP.length;
+ring.innerHTML=RP.map((p,i)=>`<figure data-i="${i}">${ph(p.src,p.c)}</figure>`).join('');
+let ang=0,vel=RM?0:.12,drag=null,moved=0;
+function layout(){const W=scene.clientWidth,cw=Math.min(240,W*.42),r=Math.round(cw/2/Math.tan(Math.PI/n))+14;scene.style.setProperty('--cw',cw+'px');
+  ring.querySelectorAll('figure').forEach((f,i)=>f.style.transform=`rotateY(${i*360/n}deg) translateZ(${r}px)`);ring.dataset.r=r}
+const rro=new ResizeObserver(layout);rro.observe(scene);
+(function spin(){if(!drag){ang+=vel;vel+=((RM?0:.12)-vel)*.02}ring.style.transform=`translateZ(-${ring.dataset.r||300}px) rotateX(-6deg) rotateY(${ang}deg)`;requestAnimationFrame(spin)})();
+scene.addEventListener('pointerdown',e=>{drag={x:e.clientX,a:ang,t:performance.now()};moved=0;scene.setPointerCapture(e.pointerId)});
+scene.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x;moved=Math.max(moved,Math.abs(dx));const na=drag.a+dx*.35;vel=na-ang;ang=na});
+scene.addEventListener('pointerup',e=>{if(drag&&moved<6){scene.releasePointerCapture(e.pointerId);const f=document.elementFromPoint(e.clientX,e.clientY)?.closest('figure');if(f)openLb(RP,+f.dataset.i)}drag=null});
+
+/* ---------- piano ---------- */
+const WH=['C','D','E','F','G','A','B'],OFF=[0,2,4,5,7,9,11],wk="asdfghjkl;'zxc".split(''),bk='wetyuop[]-'.split('');
+const N=[];let wi=0,bi=0;
+for(let o=4;o<=5;o++)WH.forEach((nm,i)=>{N.push({m:12*(o+1)+OFF[i],w:1,k:wk[wi++],nm:nm+o});if(nm!=='E'&&nm!=='B')N.push({m:12*(o+1)+OFF[i]+1,w:0,k:bk[bi++],nm:nm+'♯'+o})});
+const kb=$('#keys'),nw=N.filter(x=>x.w).length;let c=0;
+kb.innerHTML=N.map(x=>x.w?(c++,`<div class="w" data-m="${x.m}"><span class="k">${x.k.toUpperCase()}</span></div>`):`<div class="b" data-m="${x.m}" style="left:calc(6px + ${c/nw*100}% - ${100/nw*.3}%);width:${100/nw*.6}%"><span class="k">${x.k.toUpperCase()}</span></div>`).join('');
+const KM={};N.forEach(x=>KM[x.k]=x.m);
+let ac,out,sus=false,rec=false,take=[],t0=0;
+const audio=()=>{if(!ac){ac=new (window.AudioContext||window.webkitAudioContext)();out=ac.createDynamicsCompressor();out.connect(ac.destination)}if(ac.state==='suspended')ac.resume();return ac};
+const fx=$('#fx'),cx=fx.getContext('2d'),parts=[];
+const fit=()=>{fx.width=fx.clientWidth*devicePixelRatio;fx.height=fx.clientHeight*devicePixelRatio};const fro=new ResizeObserver(fit);fro.observe(fx);
+function tone(m,len){try{const a=audio(),t=a.currentTime,f=440*2**((m-69)/12),g=a.createGain(),L=len||(sus?3.5:1.3);
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.26,t+.006);g.gain.exponentialRampToValueAtTime(.001,t+L);g.connect(out);
+  [[1,'triangle',1],[2,'sine',.3],[4,'sine',.06]].forEach(([h,ty,v])=>{const o=a.createOscillator(),og=a.createGain();o.type=ty;o.frequency.value=f*h;og.gain.value=v;o.connect(og).connect(g);o.start(t);o.stop(t+L+.05)})}catch(e){}}
+function play(m,len,user){tone(m,len);const el=kb.querySelector(`[data-m="${m}"]`);if(!el)return;el.classList.add('on');setTimeout(()=>el.classList.remove('on'),180);
+  const r=el.getBoundingClientRect(),R=fx.getBoundingClientRect();parts.push({x:(r.left-R.left+r.width/2)*devicePixelRatio,y:fx.height,w:r.width*.6*devicePixelRatio,h:18*devicePixelRatio,b:el.classList.contains('b')});
+  if(rec)take.push({m,t:performance.now()-t0});if(user)guess(m,el)}
+(function draw(){cx.clearRect(0,0,fx.width,fx.height);for(let i=parts.length-1;i>=0;i--){const p=parts[i];p.y-=2*devicePixelRatio;p.h+=.4;
+  cx.globalAlpha=Math.max(0,p.y/fx.height)*.8;cx.fillStyle=p.b?'#b9725f':'#6f9a95';cx.beginPath();cx.roundRect?cx.roundRect(p.x-p.w/2,p.y,p.w,p.h,5*devicePixelRatio):cx.rect(p.x-p.w/2,p.y,p.w,p.h);cx.fill();if(p.y+p.h<0)parts.splice(i,1)}
+  cx.globalAlpha=1;requestAnimationFrame(draw)})();
+let lastK=null;
+kb.addEventListener('pointerdown',e=>{const k=e.target.closest('[data-m]');if(k){lastK=k;play(+k.dataset.m,0,1)}});
+kb.addEventListener('pointermove',e=>{if(e.buttons!==1)return;const k=document.elementFromPoint(e.clientX,e.clientY)?.closest('[data-m]');if(k&&k!==lastK){lastK=k;play(+k.dataset.m,0,1)}});
+addEventListener('pointerup',()=>lastK=null);
+const held=new Set();
+addEventListener('keydown',e=>{if(e.target.closest('input,textarea')||e.metaKey||e.ctrlKey||e.altKey||lb.classList.contains('on'))return;const m=KM[e.key.toLowerCase()];if(m&&!held.has(m)){held.add(m);play(m,0,1)}});
+addEventListener('keyup',e=>held.delete(KM[e.key.toLowerCase()]));
+$('#sus').onclick=e=>{sus=!sus;e.currentTarget.textContent='Pedal '+(sus?'on':'off');e.currentTarget.setAttribute('aria-pressed',sus)};
+$('#rec').onclick=e=>{rec=!rec;const b=e.currentTarget;b.classList.toggle('on',rec);b.setAttribute('aria-pressed',rec);
+  if(rec){take=[];t0=performance.now();b.textContent='■ Stop';toast('Recording — play something')}else{b.textContent='● Record';$('#pl').disabled=!take.length;toast(take.length?`Recorded ${take.length} notes`:'Nothing recorded')}};
+const seq=s=>s.forEach(({m,t})=>setTimeout(()=>play(m,1.5),t));
+$('#pl').onclick=()=>seq(take);
+$('#demo').onclick=()=>{audio();seq([60,64,67,72,76,79,76,72,74,71,67,72].map((m,i)=>({m,t:i*170})).concat([72,76,79].map(m=>({m,t:2250}))))};
+/* ear trainer */
+let target=null,score=0,tries=0,best=0;try{best=+localStorage.getItem('iem-best')||0}catch(e){}
+const gm=$('#gmsg'),pool=N.map(x=>x.m);
+const nameOf=m=>N.find(x=>x.m===m).nm;
+function newRound(){target=pool[Math.floor(Math.random()*pool.length)];tries=0;setTimeout(()=>tone(target,1.4),250);gm.innerHTML=`Listen… which key? Score <b>${score}</b> · best <b>${best}</b>`;$('#ear').textContent='↻ Hear again'}
+$('#ear').onclick=()=>{audio();if(target==null)newRound();else tone(target,1.4)};
+function guess(m,el){if(target==null)return;tries++;
+  if(m===target){score+=tries===1?3:1;best=Math.max(best,score);try{localStorage.setItem('iem-best',best)}catch(e){}el.classList.add('hit');setTimeout(()=>el.classList.remove('hit'),600);gm.innerHTML=`Yes — ${nameOf(m)}! Score <b>${score}</b> · best <b>${best}</b>`;target=null;$('#ear').textContent='Next note';setTimeout(()=>{if(target==null)newRound()},1300)}
+  else{el.classList.add('miss');setTimeout(()=>el.classList.remove('miss'),400);gm.innerHTML=`Not quite — ${m<target?'higher':'lower'}. Score <b>${score}</b>`;if(tries>=3){gm.innerHTML=`It was ${nameOf(target)}. Score <b>${score}</b>`;const t=target;target=null;setTimeout(()=>play(t,1),300);$('#ear').textContent='Next note';score=0}}}
+
+/* ---------- season staff ---------- */
+let vf='All',sel=P.findIndex(p=>p.up);if(sel<0)sel=P.length-1;
+$('#vf').innerHTML=['All',...VEN].map(v=>`<button class="chip" type="button" data-v="${v}" aria-pressed="${v==='All'}">${v}</button>`).join('');
+const svg=$('#staff'),vis=()=>P.map((p,i)=>i).filter(i=>vf==='All'||P[i].v===vf);
+function drawStaff(){const W=Math.max(svg.clientWidth,720),H=240,top=44,gap=34,x0=130,x1=W-30;svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  const a=P[0].date-30*864e5,b=P[P.length-1].date.getTime()+30*864e5,X=d=>x0+(d-a)/(b-a)*(x1-x0);
+  let s='';for(let i=0;i<5;i++)s+=`<line x1="16" x2="${W-10}" y1="${top+i*gap}" y2="${top+i*gap}" stroke="currentColor" stroke-opacity=".2"/>`;
+  VEN.forEach((v,i)=>s+=`<text x="16" y="${top+i*gap*2-8}" font-size="13" fill="currentColor" fill-opacity=".6" font-family="Work Sans">${v}</text>`);
+  for(let y=P[0].date.getFullYear()+1;y<=P[P.length-1].date.getFullYear();y++){const x=X(new Date(y,0,1));s+=`<line x1="${x}" x2="${x}" y1="${top}" y2="${top+4*gap}" stroke="currentColor" stroke-opacity=".45" stroke-width="2"/><text x="${x+6}" y="${H-10}" font-size="16" fill="currentColor" font-family="EB Garamond" font-style="italic">${y}</text>`}
+  const tx=X(today);if(tx<x1+20)s+=`<line x1="${tx}" x2="${tx}" y1="${top-22}" y2="${top+4*gap+6}" stroke="#b9725f" stroke-dasharray="4 4"/><text x="${tx}" y="${top-28}" font-size="12" fill="#b9725f" text-anchor="middle" font-family="Work Sans" font-weight="600">today</text>`;
+  const show=new Set(vis());
+  P.forEach((p,i)=>{const x=X(p.date),y=top+VEN.indexOf(p.v)*gap*2,on=show.has(i),col=p.up?'#b9725f':'currentColor';
+    s+=`<g class="nh${i===sel?' sel':''}" data-i="${i}" opacity="${on?1:.15}" tabindex="${on?0:-1}" role="button" aria-label="${esc(p.full+', '+fmt(p.date))}"><line x1="${x+8}" x2="${x+8}" y1="${y}" y2="${y-42}" stroke="${col}" stroke-width="2.2"/><ellipse cx="${x}" cy="${y}" rx="10" ry="7.5" transform="rotate(-22 ${x} ${y})" fill="${i===sel?'#4d7470':col}"/></g>`});
+  svg.innerHTML=s;svg.style.color='var(--ink)'}
+function showDet(){const p=P[sel];
+  $('#det').innerHTML=`${ph(p.img,p.full+' — '+fmt(p.date),p.full)}<div><span class="tag ${p.up?'':'past'}">${p.up?'Upcoming':'Past performance'}</span><h3>${esc(p.full)}</h3>
+  <dl><dt>Date</dt><dd>${fmt(p.date,{weekday:'long',month:'long',day:'numeric',year:'numeric'})}</dd>${p.t?`<dt>Time</dt><dd>${p.t} (1 hour)</dd>`:''}</dl>
+  ${p.form?`<a class="btn ${p.up?'f':''}" href="${p.form}" target="_blank" rel="noopener">${p.up?'Sign up to perform':'Sign-up form'}</a>`:''}</div>`;
+  sweep();drawStaff()}
+const move=d=>{const v=vis(),k=v.indexOf(sel);sel=v[Math.max(0,Math.min(v.length-1,(k<0?0:k+d)))];showDet()};
+svg.addEventListener('click',e=>{const g=e.target.closest('.nh');if(g&&g.getAttribute('opacity')==='1'){sel=+g.dataset.i;showDet();tone([67,71,74][VEN.indexOf(P[sel].v)],.9)}});
+svg.addEventListener('keydown',e=>{const g=e.target.closest('.nh');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();sel=+g.dataset.i;showDet()}});
+$('#prev').onclick=()=>move(-1);$('#next').onclick=()=>move(1);
+$('#vf').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;vf=b.dataset.v;$('#vf').querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x===b));if(!vis().includes(sel))sel=vis().at(-1);showDet()};
+const sro=new ResizeObserver(drawStaff);sro.observe(svg);showDet();
+const cnt=VEN.map(v=>[v,P.filter(p=>p.v===v&&!p.up).length]),mx=Math.max(...cnt.map(x=>x[1]));
+$('#bars').innerHTML=cnt.map(([v,k])=>`<div class="bar"><span>${v}</span><i data-w="${k/mx*100}"></i><b>${k}</b></div>`).join('');
+
+/* ---------- coverflow ---------- */
+let yf='All',fl=[];const flow=$('#flow');
+$('#yf').innerHTML=['All',...[...new Set(PH.map(p=>p.y))].sort()].map(y=>`<button class="chip" type="button" data-y="${y}" aria-pressed="${y==='All'}">${y}</button>`).join('');
+function cover(){const mid=flow.getBoundingClientRect().left+flow.clientWidth/2;flow.querySelectorAll('figure').forEach(f=>{const r=f.getBoundingClientRect(),d=Math.max(-1.5,Math.min(1.5,(r.left+r.width/2-mid)/r.width));
+  f.style.transform=`rotateY(${-d*38}deg) translateZ(${-Math.abs(d)*140}px) scale(${1-Math.abs(d)*.06})`;f.style.zIndex=10-Math.round(Math.abs(d)*4);f.style.opacity=1-Math.abs(d)*.25})}
+function flowRender(){fl=PH.filter(p=>yf==='All'||p.y==yf);flow.innerHTML=fl.map((p,i)=>`<figure data-i="${i}">${ph(p.src,p.c)}<figcaption>${esc(p.c)}</figcaption></figure>`).join('');flow.scrollLeft=0;requestAnimationFrame(cover);setTimeout(sweep,1500)}
+flow.addEventListener('scroll',()=>requestAnimationFrame(cover),{passive:true});const cro=new ResizeObserver(cover);cro.observe(flow);
+const fstep=d=>{const f=flow.querySelector('figure');if(f)flow.scrollBy({left:d*(f.offsetWidth-60),behavior:'smooth'})};
+$('#fp').onclick=()=>fstep(-1);$('#fn').onclick=()=>fstep(1);
+flow.addEventListener('keydown',e=>{if(e.key==='ArrowRight')fstep(1);if(e.key==='ArrowLeft')fstep(-1)});
+flow.addEventListener('click',e=>{const f=e.target.closest('figure');if(f)openLb(fl,+f.dataset.i)});
+$('#yf').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;yf=b.dataset.y;$('#yf').querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x===b));flowRender()};
+flowRender();
+
+/* ---------- team ---------- */
+$('#tm').innerHTML=TEAM.map(t=>`<button class="card3" type="button" aria-label="${esc(t.n)} — turn card"><div class="inner"><div class="face front">${ph(t.img,t.n,t.n)}<div class="nm"><h3>${t.n}</h3><span>${t.r}</span></div></div>
+<div class="face back"><span style="font-size:14px;opacity:.85">${t.r}</span><div><h3>${t.n}</h3><p style="margin:.4em 0 0;font-size:17px">${t.l}</p></div></div></div></button>`).join('');
+$('#tm').addEventListener('click',e=>{const c=e.target.closest('.card3');if(c){c.classList.toggle('flip');tone(72+[...c.parentNode.children].indexOf(c)*2,.8)}});
+const tilt=(box,sel,amt)=>{box.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const c=e.target.closest(sel);if(!c)return;const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;(c.querySelector('.inner,.ph')).style.transform=`rotateY(${x*amt}deg) rotateX(${-y*amt}deg)`});
+  box.addEventListener('pointerleave',()=>box.querySelectorAll('.inner,.ph').forEach(i=>i.style.transform=''))};
+tilt($('#tm'),'.card3:not(.flip)',14);tilt($('#aboutTilt'),'.tilt3',12);
+
+/* ---------- booking ---------- */
+const O={venue:['Senior living','Hospital','Library','School','Community event'],style:['Classical','Film & musicals','Pop covers','Holiday','Chinese folk'],inst:['Piano','Violin','Cello','Voice','Flute','Ensemble']};
+for(const k in O)$('#o-'+k).innerHTML=O[k].map((o,i)=>`<input type="${k==='venue'?'radio':'checkbox'}" name="${k}" id="${k}${i}" value="${o}" ${i===0?'checked':''}><label for="${k}${i}">${o}</label>`).join('');
+const pick=k=>[...document.querySelectorAll(`[name=${k}]:checked`)].map(x=>x.value);let body='';
+function render(){const org=$('#org').value.trim()||'our venue',who=$('#who').value.trim(),d=$('#when').value,dt=d?fmt(new Date(d+'T12:00'),{weekday:'long',month:'long',day:'numeric',year:'numeric'}):'a date that works for you',s=pick('style'),ins=pick('inst');
+  body=`Hi iExplore Music,\n\nI’m reaching out from ${org} (${(pick('venue')[0]||'venue').toLowerCase()}). We’d love to host a student performance on ${dt}.\n\nMusic we’d enjoy: ${s.join(', ')||'open to suggestions'}\nInstruments: ${ins.join(', ')||'whatever you bring'}\n\nPlease let us know what you need from us (piano, space, timing).\n\nThank you!${who?'\n'+who:''}`;
+  $('#out').textContent=body;$('#mail').href='mailto:iexploremusic98@gmail.com?subject='+encodeURIComponent('Performance Inquiry — '+org)+'&body='+encodeURIComponent(body);
+  try{localStorage.setItem('iem',JSON.stringify({o:$('#org').value,w:$('#who').value}))}catch(e){}}
+try{const s=JSON.parse(localStorage.getItem('iem')||'{}');if(s.o)$('#org').value=s.o;if(s.w)$('#who').value=s.w}catch(e){}
+['input','change'].forEach(ev=>$('#req').addEventListener(ev,render));$('#req').addEventListener('submit',e=>e.preventDefault());render();
+const copy=(t,m)=>navigator.clipboard.writeText(t).then(()=>toast(m),()=>toast('Copy blocked — select the text instead'));
+$('#cp').onclick=()=>copy(body,'Email copied');$('#cpe').onclick=()=>copy('iexploremusic98@gmail.com','Address copied');
+
+/* ---------- scroll ---------- */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('in');e.target.querySelectorAll?.('.bar i').forEach(i=>i.style.width=i.dataset.w+'%');io.unobserve(e.target)}),{threshold:.15});
+document.querySelectorAll('.rv,#bars').forEach(el=>io.observe(el));
+const links=[...document.querySelectorAll('#menu a')];
+const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.hash==='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
+['about','season','photos','team','book'].forEach(id=>so.observe(document.getElementById(id)));
+sweep();setTimeout(sweep,2500);
+}
+</script>
+</body>
+</html>
