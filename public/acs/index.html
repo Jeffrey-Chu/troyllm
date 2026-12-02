@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Troy Cancer Society</title>
+<meta name="description" content="The American Cancer Society club at Troy High School. Meetings Mondays at lunch in Room 904.">
+<link rel="icon" href="img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: calm, informative, school-club official
+IDEA: a well-kept club bulletin board, organized
+PICTURE: real meeting photos and the club's own posters
+COLOUR: white, deep ACS navy, ACS red accent, soft ribbon pink
+TYPE: Fraunces headings, Instrument Sans body
+*/
+:root{
+  --bg:#fff;--soft:#f5f7fc;--ink:#0e1733;--muted:#3a4562;--line:#dde2ee;--rose:#e2648a;--sky:#9fbbe3;
+  --blue:#1d3fc0;--navy:#0f1d4d;--red:#d4252d;--pink:#f6dbe3;
+  --serif:'Fraunces',Georgia,serif;--sans:'Instrument Sans',system-ui,sans-serif;
+  --r:10px;
+}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{background:var(--bg);color:var(--ink);font:18px/1.7 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+.wrap{width:min(1160px,90vw);margin:0 auto}
+section{padding:96px 0}
+h2{font-family:var(--serif);font-weight:500;font-size:clamp(32px,4vw,44px);line-height:1.1;letter-spacing:-.015em;text-wrap:balance}
+.kicker{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:600;color:var(--red);margin-bottom:12px}.kicker svg{width:16px;height:22px}
+.lead{color:var(--muted);max-width:62ch;margin-top:14px;font-size:19px}
+.head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:40px}
+
+/* nav */
+nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--serif);font-weight:600;font-size:18px}
+.brand img{width:36px;height:36px;border-radius:50%}
+.links{display:flex;gap:4px;list-style:none;align-items:center}
+.links a{display:block;text-decoration:none;font-size:16px;font-weight:500;color:var(--muted);padding:8px 12px;border-radius:8px;transition:color .2s,background .2s}
+.links a:hover{color:var(--ink);background:var(--soft)}
+.links a.active{color:var(--blue)}
+.links .cta{background:var(--navy);color:#fff;margin-left:8px}
+.links .cta:hover{background:var(--blue);color:#fff}
+.menu{display:none;background:none;border:1px solid var(--line);border-radius:8px;width:44px;height:44px;font-size:18px;cursor:pointer}
+@media(max-width:820px){
+  .menu{display:block}
+  .links{position:absolute;top:68px;left:0;right:0;flex-direction:column;align-items:stretch;background:#fff;border-bottom:1px solid var(--line);padding:10px 5vw 16px;display:none}
+  .links.open{display:flex}.links .cta{margin:6px 0 0;text-align:center}
+}
+
+/* hero */
+.hero{padding:64px 0 84px;position:relative}.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--soft) 0%,rgba(245,247,252,.92) 45%,rgba(245,247,252,.35) 75%,rgba(245,247,252,.1))}.hero .wrap{position:relative}.join.ribbons{position:relative}.join.ribbons::before{content:"";position:absolute;inset:0;background:rgba(245,247,252,.75)}.join .wrap{position:relative}
+.hero .wrap{display:grid;grid-template-columns:1fr 1.05fr;gap:56px;align-items:center}
+.hero h1{font-family:var(--serif);font-weight:500;font-size:clamp(42px,6vw,72px);line-height:1.02;letter-spacing:-.025em}
+.hero p{color:var(--muted);font-size:20px;line-height:1.65;margin-top:18px;max-width:500px}
+.facts{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.facts span{font-size:16px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 14px}
+.facts b{font-weight:600}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:600;font-size:15.5px;padding:13px 20px;border-radius:8px;border:1.5px solid var(--navy);transition:background .2s,color .2s,transform .2s}
+.btn.primary{background:var(--navy);color:#fff}
+.btn.primary:hover{background:var(--blue);border-color:var(--blue)}
+.btn.ghost:hover{background:var(--navy);color:#fff}
+.btn:active{transform:translateY(1px)}
+.stack{position:relative;aspect-ratio:5/4}
+.stack figure{position:absolute;border-radius:var(--r);overflow:hidden;box-shadow:0 24px 50px -22px rgba(16,26,58,.45);background:var(--soft)}
+.stack figure img{width:100%;height:100%;object-fit:cover}
+.stack .a{inset:0 18% 22% 0}
+.stack .b{width:44%;aspect-ratio:599/753;right:0;bottom:0;border:6px solid #fff}
+.stack .a img{transition:opacity 1.2s}
+.stack .tagline{position:absolute;left:16px;bottom:calc(22% + 16px);background:#fff;border-radius:8px;padding:8px 12px;font-size:13.5px;box-shadow:0 6px 18px rgba(16,26,58,.15)}
+.stack .tagline b{color:var(--red)}
+@media(max-width:900px){.hero .wrap{grid-template-columns:1fr}.stack{max-width:560px}}
+
+/* about */
+.focus{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.card{border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:#fff;transition:box-shadow .25s,transform .25s}
+.card:hover{transform:translateY(-4px);box-shadow:0 18px 36px -20px rgba(16,26,58,.35)}
+.card img{width:100%;aspect-ratio:16/10;object-fit:cover}
+.card div{padding:20px 22px 24px}
+.card h3{font-family:var(--serif);font-weight:500;font-size:25px;margin-bottom:6px}
+.card p{color:var(--muted);font-size:17px}
+@media(max-width:860px){.focus{grid-template-columns:1fr}}
+
+/* events */
+.events{background:var(--soft)}
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.filters button{font:500 16px var(--sans);border:1px solid var(--line);background:#fff;color:var(--muted);padding:9px 16px;border-radius:999px;cursor:pointer;transition:all .2s;min-height:40px}
+.filters button:hover{color:var(--ink)}
+.filters button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.list{display:grid;gap:14px}
+.ev{position:relative;display:grid;grid-template-columns:92px minmax(0,1fr) 180px;gap:28px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;transition:opacity .3s,transform .3s}
+.ev.hide{display:none}
+.date{text-align:center;border-right:1px solid var(--line);padding-right:20px}
+.date b{display:block;font-family:var(--serif);font-weight:500;font-size:34px;line-height:1}
+.date span{font-size:15px;color:var(--muted);font-weight:500}
+.ev h3{font-size:20px;font-weight:600;margin-bottom:4px}
+.ev p{color:var(--muted);font-size:17px;max-width:62ch}
+.ev p a{color:var(--blue);font-weight:500}
+.pill{display:inline-block;font-size:14px;font-weight:600;border-radius:999px;padding:2px 10px;margin-bottom:8px}
+.p-meeting{background:#e6ebfb;color:var(--blue)}.p-outreach{background:var(--pink);color:#a3173f}.p-fundraiser{background:#fdecd4;color:#9a5300}.p-research{background:#dff1ec;color:#126150}
+.thumbs{display:flex;gap:6px;height:104px}
+.thumbs img{flex:1;height:100%;object-fit:cover;object-position:top;border-radius:6px;cursor:zoom-in}
+@media(max-width:760px){.ev{grid-template-columns:64px minmax(0,1fr)}.date{padding-right:12px}.date b{font-size:28px}.thumbs{grid-column:1/-1;height:150px}}
+
+/* awareness */
+.aware{background:var(--navy);color:#fff;padding:72px 0}
+.aware .wrap{display:grid;grid-template-columns:1fr 2fr;gap:48px;align-items:center}
+.aware h2{color:#fff}
+.aware .lead{color:#dfe4f3}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.num{border-top:2px solid var(--red);padding-top:16px}
+.num b{display:block;font-family:var(--serif);font-weight:500;font-size:clamp(34px,4vw,48px);line-height:1.05;font-variant-numeric:tabular-nums;white-space:nowrap}
+.num span{color:#dfe4f3;font-size:17px;line-height:1.5}
+.aware small{display:block;margin-top:18px;color:#8e98ba;font-size:13.5px}
+@media(max-width:860px){.aware .wrap,.nums{grid-template-columns:1fr}}
+
+/* board */
+.board-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.member{border:1px solid var(--line);border-radius:var(--r);overflow:hidden;cursor:pointer;background:#fff;text-align:left;font:inherit;color:inherit;padding:0;transition:box-shadow .25s,transform .25s}
+.member:hover,.member:focus-visible{transform:translateY(-4px);box-shadow:0 18px 36px -20px rgba(16,26,58,.35);outline:none}
+.member img{width:100%;aspect-ratio:599/753;object-fit:cover}
+.member div{padding:14px 16px 16px;border-top:1px solid var(--line)}
+.member h3{font-size:18px;font-weight:600}
+.member p{color:var(--muted);font-size:16px;line-height:1.5}
+.member.intro{background:var(--navy);color:#fff;display:flex;flex-direction:column;justify-content:space-between;padding:24px;cursor:default}
+.member.intro:hover{transform:none;box-shadow:none}
+.member.intro h3{font-family:var(--serif);font-weight:500;font-size:26px;line-height:1.15}
+.member.intro p{color:#c3cbe4;margin-top:10px}
+@media(max-width:980px){.board-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.board-grid{grid-template-columns:1fr}}
+
+/* gallery */
+.gallery{columns:3;column-gap:14px}
+.gallery img{width:100%;margin-bottom:14px;border-radius:8px;cursor:zoom-in;break-inside:avoid;transition:opacity .2s}
+.gallery img:hover{opacity:.88}
+@media(max-width:860px){.gallery{columns:2}}
+
+/* join */
+.join{background:var(--soft)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.step{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:26px;display:flex;flex-direction:column}
+.step .n{width:34px;height:34px;border-radius:50%;background:var(--pink);color:var(--red);display:grid;place-items:center;font-weight:600;margin-bottom:16px}
+.step h3{font-family:var(--serif);font-weight:500;font-size:24px;margin-bottom:6px}
+.step p{color:var(--muted);font-size:17px;flex:1}
+.copy{margin-top:18px;display:flex;align-items:center;justify-content:space-between;width:100%;border:1.5px dashed var(--navy);background:var(--soft);border-radius:8px;padding:12px 14px;font:600 19px var(--sans);letter-spacing:.1em;color:var(--ink);cursor:pointer;min-height:48px}
+.copy small{font-size:13px;letter-spacing:0;color:var(--blue);font-weight:600}
+.step .btn{margin-top:18px;justify-content:center}
+@media(max-width:860px){.steps{grid-template-columns:1fr}}
+
+footer{background:var(--navy);color:#dfe4f3;padding:44px 0;font-size:16px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;align-items:center}
+footer .brand{color:#fff}
+footer a{color:#fff;text-decoration:none}
+footer a:hover{text-decoration:underline}
+
+
+/* awareness theme */
+.ribbons{background-color:var(--soft);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' fill='none' stroke-linecap='round' stroke-width='5'%3E%3Cpath d='M30 70 44 42c4-8 0-15-6-15s-10 7-6 15l14 28' stroke='%23f7d6df' transform='rotate(-14 38 48)'/%3E%3Cpath d='M118 160l14-28c4-8 0-15-6-15s-10 7-6 15l14 28' stroke='%23dbe5f4' transform='rotate(12 126 138)'/%3E%3Cpath d='M140 50l9-18c3-5 0-10-4-10s-7 5-4 10l9 18' stroke='%23dbe5f4' stroke-width='3.5'/%3E%3Cpath d='M60 150l9-18c3-5 0-10-4-10s-7 5-4 10l9 18' stroke='%23f7d6df' stroke-width='3.5' transform='rotate(20 64 138)'/%3E%3C/svg%3E")}
+.rib{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.divider{display:flex;align-items:center;gap:14px;width:min(1160px,90vw);margin:0 auto;color:var(--rose)}
+.divider::before,.divider::after{content:"";flex:1;height:1px;background:var(--line)}
+.divider svg{width:18px;height:26px}
+.ev::before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:4px;border-radius:0 4px 4px 0;background:var(--c,var(--blue))}
+.ev[data-c=outreach]{--c:var(--rose)}.ev[data-c=fundraiser]{--c:#e39a2d}.ev[data-c=research]{--c:#1f8a72}
+.people{display:flex;gap:10px;margin-bottom:26px}
+.people svg{width:38px;height:62px}
+.people svg path{fill:rgba(255,255,255,.18)}
+.people svg.on path{fill:#f3a5bb}
+.aware{position:relative;overflow:hidden}
+.aware .big-rib{position:absolute;right:-60px;top:-40px;width:340px;height:480px;opacity:.09;color:#f3a5bb;pointer-events:none}
+.mission-note{margin-top:34px;display:flex;gap:18px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-left:4px solid var(--rose);border-radius:var(--r);padding:20px 24px;max-width:860px}
+.mission-note svg{flex:none;width:22px;height:32px;color:var(--rose);margin-top:4px}
+.mission-note p{color:var(--muted);font-size:17px}
+.mission-note b{color:var(--ink)}
+
+
+/* learn */
+.learn .wrap>.grid2{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.panel{border:1px solid var(--line);border-radius:var(--r);padding:28px;background:#fff}
+.panel h3{font-family:var(--serif);font-weight:500;font-size:26px;margin-bottom:6px}
+.panel>p{color:var(--muted);font-size:17px}
+.rc{display:grid;grid-template-columns:170px 1fr;gap:24px;align-items:center;margin-top:20px}
+.rc-big{width:150px;height:212px;color:var(--pink);filter:drop-shadow(0 10px 14px rgba(16,26,58,.18))}
+.rc-big path{transition:stroke .45s}
+.rc-big .edge{stroke:rgba(16,26,58,.25)}
+.rc-name{font-family:var(--serif);font-size:30px;line-height:1.1}
+.rc-col{color:var(--muted);font-size:16px;margin-top:2px}
+.swatches{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.sw{width:40px;height:40px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px var(--line);cursor:pointer;transition:transform .2s,box-shadow .2s}
+.sw:hover{transform:scale(1.12)}
+.sw.on{box-shadow:0 0 0 2px var(--ink);transform:scale(1.12)}
+.quiz{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px}
+.qc{perspective:900px;height:200px;cursor:pointer;border:0;background:none;padding:0;font:inherit;text-align:left}
+.qc .in{position:relative;width:100%;height:100%;transition:transform .6s cubic-bezier(.2,.8,.2,1);transform-style:preserve-3d}
+.qc.flip .in{transform:rotateY(180deg)}
+.qc .f,.qc .b{position:absolute;inset:0;backface-visibility:hidden;border-radius:8px;padding:16px;display:flex;flex-direction:column;justify-content:space-between}
+.qc .f{background:var(--soft);border:1px solid var(--line)}
+.qc .f p{font-size:17px;font-weight:500;line-height:1.4}
+.qc .f .ask{display:flex;gap:8px}
+.qc .f .ask span{font-size:14px;font-weight:600;border:1px solid var(--ink);border-radius:999px;padding:4px 12px;background:#fff}
+.qc .f .ask span:hover{background:var(--ink);color:#fff}
+.qc .b{transform:rotateY(180deg);background:var(--navy);color:#fff}
+.qc .b b{font-size:15px}
+.qc .b b.ok{color:#8fe3c0}.qc .b b.no{color:#f3a5bb}
+.qc .b p{font-size:15.5px;line-height:1.45;color:#dfe4f3}
+.score{margin-top:16px;display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:16px}
+.score button{font:600 15px var(--sans);background:none;border:0;color:var(--blue);cursor:pointer;padding:8px 0}
+@media(max-width:900px){.learn .wrap>.grid2{grid-template-columns:1fr}}
+@media(max-width:520px){.quiz{grid-template-columns:1fr}.rc{grid-template-columns:110px 1fr}.rc-big{width:100px;height:142px}}
+/* fundraiser calc */
+.calc{margin-top:20px;background:var(--soft);border-radius:8px;padding:18px 20px}
+.calc label{display:flex;justify-content:space-between;font-size:16px;font-weight:500}
+.calc input{width:100%;margin:12px 0 6px;accent-color:var(--red);height:28px}
+.calc .out{font-size:16px;color:var(--muted)}
+.calc .out b{font-family:var(--serif);font-size:30px;color:var(--red);font-weight:500;margin-right:6px}
+.next b{color:var(--red)}
+.member{transform-style:preserve-3d;will-change:transform}
+
+/* viewer */
+.viewer{position:fixed;inset:0;z-index:100;background:rgba(10,16,38,.94);display:none;align-items:center;justify-content:center;padding:60px 70px}
+.viewer.open{display:flex}
+.viewer figure{display:flex;flex-direction:column;align-items:center;gap:14px;max-height:100%}
+.viewer img{max-height:calc(100vh - 160px);max-width:min(1000px,84vw);border-radius:6px;object-fit:contain}
+.viewer figcaption{color:#fff;text-align:center;font-size:17px}
+.viewer figcaption b{display:block;font-family:var(--serif);font-weight:500;font-size:22px}
+.viewer figcaption span{color:#c3cbe4}
+.vbtn{position:absolute;background:rgba(255,255,255,.1);color:#fff;border:0;width:48px;height:48px;border-radius:50%;font-size:20px;cursor:pointer;transition:background .2s}
+.vbtn:hover{background:rgba(255,255,255,.25)}
+.vprev{left:16px;top:50%;transform:translateY(-50%)}.vnext{right:16px;top:50%;transform:translateY(-50%)}.vclose{top:16px;right:16px}
+.vcount{position:absolute;top:28px;left:24px;color:#c3cbe4;font-size:14px}
+@media(max-width:600px){.viewer{padding:60px 12px}.vprev,.vnext{top:auto;bottom:16px;transform:none}}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,100px);background:var(--navy);color:#fff;padding:12px 18px;border-radius:8px;font-size:14.5px;z-index:120;opacity:0;transition:transform .35s,opacity .35s}
+.toast.show{transform:translate(-50%,0);opacity:1}
+.fade{opacity:0;transform:translateY(16px);transition:opacity .6s,transform .6s}
+.fade.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.fade{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute"><symbol id="ribbon" viewBox="0 0 24 34"><path class="rib" stroke="currentColor" stroke-width="3.4" d="M5 32 15.2 12.6c2.6-5 .3-10-3.2-10s-5.8 5-3.2 10L19 32"/></symbol></svg>
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="img/logo.png" alt="">Troy Cancer Society</a>
+    <button class="menu" id="menu" aria-label="Menu" aria-expanded="false">☰</button>
+    <ul class="links" id="links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#events">Events</a></li>
+      <li><a href="#learn">Learn</a></li>
+      <li><a href="#board">Board</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#join" class="cta">Join</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero ribbons" id="top">
+  <div class="wrap">
+    <div>
+      <h1>Troy Cancer Society</h1>
+      <p>The American Cancer Society club at Troy High School. We learn from cancer researchers, host speakers, volunteer, and fundraise for the American Cancer Society.</p>
+      <div class="facts">
+        <span class="next" id="next">Meets <b>Mondays at lunch</b></span>
+        <span><b>Room 904</b> · Mr. Blake</span>
+        <span>Classroom code <b>bminfczc</b></span>
+      </div>
+      <div class="btns">
+        <a class="btn primary" href="#join">How to join →</a>
+        <a class="btn ghost" href="https://www.instagram.com/troyhsacssocials/" target="_blank" rel="noopener">Instagram</a>
+      </div>
+    </div>
+    <div class="stack">
+      <figure class="a"><img id="heroImg" src="img/elections_3.jpg" alt="Members at an ACS club meeting"></figure>
+      <figure class="b"><img src="img/board_0.jpg" alt="Troy High School American Cancer Society logo"></figure>
+      <div class="tagline"><b>●</b> Latest: meet the 2026–27 board</div>
+    </div>
+  </div>
+</header>
+
+<section id="about">
+  <div class="wrap">
+    <div class="head fade">
+      <div><div class="kicker"><svg viewBox="0 0 24 34" aria-hidden="true"><use href="#ribbon"/></svg>About</div><h2>What we do</h2>
+      <p class="lead">A student-run club working with the American Cancer Society. Members get involved through three areas, each led by board directors.</p></div>
+    </div>
+    <div class="focus">
+      <article class="card fade"><img src="img/acsmain_0.jpg" alt="Student presenting cancer research at Azusa Pacific University" loading="lazy"><div><h3>Research</h3><p>Trips and talks with real cancer researchers, like the Azusa Pacific University research symposium. Led by our research and computations directors.</p></div></article>
+      <article class="card fade"><img src="img/drlin.jpg" alt="Guest speaker flyer for Dr. Erin Lin" loading="lazy" style="object-position:top"><div><h3>Outreach</h3><p>Guest speakers, awareness months, and volunteering opportunities for members to give back in the community.</p></div></article>
+      <article class="card fade"><img src="img/chipotle.jpg" alt="Chipotle fundraiser flyer" loading="lazy" style="object-position:top"><div><h3>Fundraising</h3><p>Restaurant nights and collaborations with other clubs, with proceeds going to the American Cancer Society.</p><div class="calc"><label for="spend">If you spend <span id="spendV">$15</span></label><input type="range" id="spend" min="5" max="60" step="1" value="15"><div class="out"><b id="give">$3.75</b>goes to the cause at a 25% fundraiser</div></div></div></article>
+    </div>
+    <div class="mission-note fade"><svg viewBox="0 0 24 34" aria-hidden="true"><use href="#ribbon"/></svg><p><b>Our goal:</b> help students understand cancer, from the research to the people it affects, and turn that into real support for the American Cancer Society.</p></div>
+  </div>
+</section>
+
+<section class="events" id="events">
+  <div class="wrap">
+    <div class="head fade">
+      <div><div class="kicker"><svg viewBox="0 0 24 34" aria-hidden="true"><use href="#ribbon"/></svg>Events</div><h2>This year so far</h2></div>
+      <div class="filters" id="filters">
+        <button class="on" data-f="all">All</button>
+        <button data-f="meeting">Meetings</button>
+        <button data-f="outreach">Outreach</button>
+        <button data-f="fundraiser">Fundraisers</button>
+        <button data-f="research">Research</button>
+      </div>
+    </div>
+    <div class="list" id="list"></div>
+  </div>
+</section>
+
+<section class="aware" id="awareness">
+  <svg class="big-rib" viewBox="0 0 24 34" aria-hidden="true"><use href="#ribbon"/></svg>
+  <div class="wrap">
+    <div><div class="kicker" style="color:#f3a5bb"><svg viewBox="0 0 24 34" aria-hidden="true"><use href="#ribbon"/></svg>Breast Cancer Awareness</div><h2>Why early detection matters</h2></div>
+    <div>
+      <div class="people" id="people" aria-label="1 in 8 women"></div>
+      <div class="nums">
+        <div class="num"><b>1 in 8</b><span>U.S. women will be diagnosed with breast cancer</span></div>
+        <div class="num"><b data-to="99" data-suf="%">99%</b><span>5-year relative survival rate with early diagnosis</span></div>
+        <div class="num"><b data-to="42140">42,140</b><span>estimated U.S. deaths among women this year</span></div>
+      </div>
+      <small>Source: American Cancer Society, from our October awareness post.</small>
+    </div>
+  </div>
+</section>
+
+
+<section class="learn" id="learn">
+  <div class="wrap">
+    <div class="head fade"><div><div class="kicker"><svg viewBox="0 0 24 34" aria-hidden="true"><use href="#ribbon"/></svg>Learn</div><h2>Test what you know</h2><p class="lead">Every cancer has an awareness ribbon color, and a lot of common beliefs about cancer are wrong. Try both.</p></div></div>
+    <div class="grid2">
+      <div class="panel fade">
+        <h3>Ribbon colors</h3>
+        <p>Pick a color to see which cancer it stands for.</p>
+        <div class="rc">
+          <svg class="rc-big" viewBox="0 0 24 34" aria-hidden="true"><path class="edge rib" stroke-width="4.6" d="M5 32 15.2 12.6c2.6-5 .3-10-3.2-10s-5.8 5-3.2 10L19 32"/><path id="rcPath" class="rib" stroke="#f5a3bd" stroke-width="3.4" d="M5 32 15.2 12.6c2.6-5 .3-10-3.2-10s-5.8 5-3.2 10L19 32"/></svg>
+          <div aria-live="polite"><div class="rc-name" id="rcName">Breast cancer</div><div class="rc-col" id="rcCol">Pink</div></div>
+        </div>
+        <div class="swatches" id="sw"></div>
+      </div>
+      <div class="panel fade">
+        <h3>Myth or fact?</h3>
+        <p>Click an answer to flip the card.</p>
+        <div class="quiz" id="quiz"></div>
+        <div class="score"><span id="score">0 of 4 answered</span><button id="qreset">Reset</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="board">
+  <div class="wrap">
+    <div class="head fade"><div><div class="kicker"><svg viewBox="0 0 24 34" aria-hidden="true"><use href="#ribbon"/></svg>Board</div><h2>2026–27 officers</h2><p class="lead">Elected and appointed in October. Click a card to view the full post.</p></div></div>
+    <div class="board-grid" id="boardGrid"></div>
+  </div>
+</section>
+
+<div class="divider"><svg viewBox="0 0 24 34" aria-hidden="true"><use href="#ribbon"/></svg></div>
+<section id="gallery">
+  <div class="wrap">
+    <div class="head fade"><div><div class="kicker"><svg viewBox="0 0 24 34" aria-hidden="true"><use href="#ribbon"/></svg>Gallery</div><h2>Meetings and events</h2></div></div>
+    <div class="gallery" id="gal"></div>
+  </div>
+</section>
+
+<section class="join ribbons" id="join">
+  <div class="wrap">
+    <div class="head fade"><div><div class="kicker"><svg viewBox="0 0 24 34" aria-hidden="true"><use href="#ribbon"/></svg>Join</div><h2>How to get involved</h2><p class="lead">Anyone at Troy can join. Come to a meeting on Monday at lunch in Room 904, then:</p></div></div>
+    <div class="steps">
+      <div class="step fade"><div class="n">1</div><h3>Join the Google Classroom</h3><p>Meeting updates, applications, and announcements are all posted here.</p><button class="copy" id="copy">bminfczc <small>Copy code</small></button></div>
+      <div class="step fade"><div class="n">2</div><h3>Fill out the interest form</h3><p>So we can reach you about meetings, events, and board openings.</p><a class="btn primary" href="https://tinyurl.com/thsacsinterest" target="_blank" rel="noopener">Interest form →</a></div>
+      <div class="step fade"><div class="n">3</div><h3>Sign up to volunteer</h3><p>Register for current ACS volunteering opportunities. Questions? Message us on Instagram.</p><a class="btn ghost" href="https://forms.gle/GzicFeSnYwGNETaY9" target="_blank" rel="noopener">Volunteer form →</a></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="img/logo.png" alt="">Troy Cancer Society</a>
+    <span>American Cancer Society club · Troy High School, Fullerton, CA</span>
+    <span><a href="https://www.instagram.com/troyhsacssocials/" target="_blank" rel="noopener">@troyhsacssocials</a> · <a href="https://www.instagram.com/ths_acs/" target="_blank" rel="noopener">@ths_acs</a></span>
+    <span>Site by Troy Web Development</span>
+  </div>
+</footer>
+
+<div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-label="Image viewer">
+  <span class="vcount" id="vcount"></span>
+  <button class="vbtn vclose" id="vclose" aria-label="Close">✕</button>
+  <button class="vbtn vprev" id="vprev" aria-label="Previous">←</button>
+  <figure><img id="vimg" alt=""><figcaption id="vcap"></figcaption></figure>
+  <button class="vbtn vnext" id="vnext" aria-label="Next">→</button>
+</div>
+<div class="toast" id="toast">Copied “bminfczc”</div>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+
+/* mobile menu */
+$('#menu').onclick=()=>{const o=$('#links').classList.toggle('open');$('#menu').setAttribute('aria-expanded',o)};
+$$('#links a').forEach(a=>a.onclick=()=>$('#links').classList.remove('open'));
+
+/* hero photo rotation */
+const heroShots=['elections_3','firstmeeting_1','elections_0','acsmain_1'];let hi=0;
+setInterval(()=>{const im=$('#heroImg');hi=(hi+1)%heroShots.length;const n=new Image();n.src=`img/${heroShots[hi]}.jpg`;n.onload=()=>{im.style.opacity=0;setTimeout(()=>{im.src=n.src;im.style.opacity=1},600)}},5000);
+
+/* events */
+const events=[
+  {m:'Dec',d:'1',c:'meeting',t:'Meet the board',p:'The 2026–27 board was introduced. <a href="#board">See the board</a>.',img:['board_0']},
+  {m:'Nov',d:'27',c:'outreach',t:'Volunteering opportunities',p:'In honor of Thanksgiving, give back by volunteering with ACS. <a href="https://forms.gle/GzicFeSnYwGNETaY9" target="_blank" rel="noopener">Register here</a>.',img:['volunteer']},
+  {m:'Nov',d:'18',c:'fundraiser',t:'Chipotle fundraiser with A Friend in Me',p:'Chipotle on State College Blvd, 4–8 PM. 25% of event sales were donated to the cause.',img:['chipotle']},
+  {m:'Nov',d:'16',c:'meeting',t:'Club meeting: fundraisers, events & collabs',p:'Planning for the rest of the semester in Room 904.',img:['monday']},
+  {m:'Oct',d:'27',c:'outreach',t:'Guest speaker: Dr. Erin Lin, DO',p:'A board-certified surgical oncologist specializing in breast health spoke on breast cancer and surgery.',img:['drlin']},
+  {m:'Oct',d:'19',c:'outreach',t:'Breast Cancer Awareness Month',p:'A meeting on breast cancer and why early detection matters.',img:['bcam']},
+  {m:'Oct',d:'12',c:'meeting',t:'Board elections',p:'Candidates gave speeches and members voted. Results were sent by email.',img:['elections_4','elections_2']},
+  {m:'Oct',d:'7',c:'meeting',t:'Board applications',p:'Elected: VP, Secretary, Treasurer. Appointed: Communications, Outreach, Research Directors. Due Oct 11.',img:['apply']},
+  {m:'Sep',d:'28',c:'meeting',t:'First meeting',p:'A big turnout for our first meeting. We went over board applications and the plan for the year.',img:['firstmeeting_0','firstmeeting_1']},
+  {m:'Sep',d:'19',c:'research',t:'APU research symposium',p:'Members heard from researchers at Azusa Pacific University about current cancer research.',img:['acsmain_0','acsmain_1']},
+];
+const label={meeting:'Meeting',outreach:'Outreach',fundraiser:'Fundraiser',research:'Research'};
+$('#list').innerHTML=events.map(e=>`
+  <article class="ev" data-c="${e.c}">
+    <div class="date"><b>${e.d}</b><span>${e.m}</span></div>
+    <div><span class="pill p-${e.c}">${label[e.c]}</span><h3>${e.t}</h3><p>${e.p}</p></div>
+    <div class="thumbs">${e.img.map(i=>`<img src="img/${i}.jpg" alt="${e.t}" loading="lazy" data-v="${e.t}">`).join('')}</div>
+  </article>`).join('');
+$('#filters').onclick=e=>{const b=e.target.closest('button');if(!b)return;
+  $$('#filters button').forEach(x=>x.classList.toggle('on',x===b));
+  $$('.ev').forEach(ev=>ev.classList.toggle('hide',b.dataset.f!=='all'&&ev.dataset.c!==b.dataset.f))};
+
+/* board */
+const board=[
+  ['board_1','Presidents','Zaid Anees, Tiger Liu'],
+  ['board_2','Vice Presidents','Aarushi Desai, Kyle Kao'],
+  ['board_3','Treasurer','Nathan Lee'],
+  ['board_4','Secretary','Prashanth Peddi'],
+  ['board_5','Research Directors','Josh Luu, Jessie Chen, Wesley Wu, Yulin Yu'],
+  ['board_6','Outreach Directors','Anika Prasad, Logan Rosenblumm, Sophia Ilustrisimo'],
+  ['board_7','Computations Directors','Ismail Churaev, Jayesh Immadisetty, Pratheek Danam'],
+];
+$('#boardGrid').innerHTML=`<div class="member intro"><div><h3>18 officers across 7 roles</h3><p>Questions about a role or the club? Message any officer or DM us on Instagram.</p></div><a class="btn ghost" style="border-color:#fff;color:#fff;margin-top:20px;justify-content:center" href="https://www.instagram.com/troyhsacssocials/" target="_blank" rel="noopener">@troyhsacssocials</a></div>`+
+  board.map(([img,r,n],i)=>`<button class="member" data-b="${i}"><img src="img/${img}.jpg" alt="${r}: ${n}" loading="lazy"><div><h3>${r}</h3><p>${n}</p></div></button>`).join('');
+
+/* gallery */
+const gal=['firstmeeting_0','elections_0','acsmain_0','elections_1','firstmeeting_1','elections_2','acsmain_1','elections_3','elections_4'];
+$('#gal').innerHTML=gal.map(g=>`<img src="img/${g}.jpg" alt="Troy Cancer Society event photo" loading="lazy" data-g>`).join('');
+
+/* viewer: shared for board, gallery, events */
+let set=[],idx=0;
+function show(){const s=set[idx];$('#vimg').src=s.src;$('#vimg').alt=s.title||'';$('#vcap').innerHTML=s.title?`<b>${s.title}</b><span>${s.sub||''}</span>`:'';
+  $('#vcount').textContent=set.length>1?`${idx+1} / ${set.length}`:'';$('#vprev').style.display=$('#vnext').style.display=set.length>1?'':'none'}
+function open(list,i){set=list;idx=i;show();$('#viewer').classList.add('open');document.body.style.overflow='hidden';$('#vclose').focus()}
+function close(){$('#viewer').classList.remove('open');document.body.style.overflow=''}
+function step(d){idx=(idx+d+set.length)%set.length;show()}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-b]');if(b){open(board.map(([img,r,n])=>({src:`img/${img}.jpg`,title:r,sub:n})),+b.dataset.b);return}
+  const g=e.target.closest('[data-g]');if(g){const all=$$('[data-g]');open(all.map(x=>({src:x.src})),all.indexOf(g));return}
+  const v=e.target.closest('[data-v]');if(v){const sib=[...v.parentNode.querySelectorAll('img')];open(sib.map(x=>({src:x.src,title:x.dataset.v})),sib.indexOf(v))}
+});
+$('#vclose').onclick=close;$('#vprev').onclick=()=>step(-1);$('#vnext').onclick=()=>step(1);
+$('#viewer').addEventListener('click',e=>{if(e.target.id==='viewer')close()});
+addEventListener('keydown',e=>{if(!$('#viewer').classList.contains('open'))return;if(e.key==='Escape')close();if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
+let tx=null;$('#viewer').addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true});
+$('#viewer').addEventListener('touchend',e=>{if(tx===null)return;const dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>50)step(dx<0?1:-1);tx=null});
+
+/* copy code */
+$('#copy').onclick=async()=>{try{await navigator.clipboard.writeText('bminfczc')}catch(e){}const t=$('#toast');t.classList.add('show');setTimeout(()=>t.classList.remove('show'),1800)};
+
+/* 1 in 8 figures */
+const fig='<svg viewBox="0 0 30 50" aria-hidden="true"><path d="M15 2a6 6 0 1 1 0 12a6 6 0 1 1 0-12zM8 16h14a4 4 0 0 1 4 4l2 13h-5l-1 15h-14l-1-15h-5l2-13a4 4 0 0 1 4-4z"/></svg>';
+$('#people').innerHTML=Array.from({length:8},(_,i)=>i===5?fig.replace('<svg','<svg class="on"'):fig).join('');
+
+
+/* next meeting */
+{const d=new Date(),day=d.getDay(),add=day===1&&d.getHours()<13?0:(8-day)%7||7,n=new Date(d);n.setDate(d.getDate()+add);
+ const txt=add===0?'today':add===1?'tomorrow':`in ${add} days`;
+ $('#next').innerHTML=`Next meeting <b>${n.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'})}</b> · ${txt}`;}
+
+/* ribbon colors */
+const ribbons=[['#f5a3bd','Pink','Breast cancer'],['#b9a3e3','Lavender','All cancers'],['#e0b04a','Gold','Childhood cancer'],['#8ec5ee','Light blue','Prostate cancer'],['#2fa3a0','Teal','Ovarian cancer'],['#f4f4f4','White','Lung cancer'],['#23408e','Dark blue','Colorectal cancer'],['#f08a2e','Orange','Leukemia'],['#9a9ea8','Gray','Brain cancer'],['#7d3c98','Purple','Pancreatic cancer']];
+$('#sw').innerHTML=ribbons.map((r,i)=>`<button class="sw${i?'':' on'}" style="background:${r[0]}" data-i="${i}" aria-label="${r[1]}: ${r[2]}"></button>`).join('');
+const pickRib=i=>{const r=ribbons[i];$('#rcPath').style.stroke=r[0];$('#rcName').textContent=r[2];$('#rcCol').textContent=r[1];$$('.sw').forEach((b,j)=>b.classList.toggle('on',j===i))};
+$('#sw').addEventListener('click',e=>{const b=e.target.closest('.sw');if(b)pickRib(+b.dataset.i)});
+$('#sw').addEventListener('mouseover',e=>{const b=e.target.closest('.sw');if(b)pickRib(+b.dataset.i)});
+
+/* myth or fact */
+const quiz=[
+ ['Only women can get breast cancer.',false,'Men can get it too. An estimated 530 U.S. men will die from breast cancer this year.'],
+ ['Catching breast cancer early makes a big difference.',true,'The 5-year relative survival rate with early diagnosis is 99%.'],
+ ['Smoking is the leading cause of lung cancer.',true,'Most lung cancer cases are linked to smoking. Avoiding tobacco is one of the biggest ways to lower risk.'],
+ ['You only need sunscreen on sunny days.',false,'UV rays reach you through clouds too. Daily sunscreen helps lower skin cancer risk.'],
+];
+let answered=0,right=0;
+function drawQuiz(){answered=right=0;$('#score').textContent='0 of 4 answered';
+ $('#quiz').innerHTML=quiz.map((q,i)=>`<div class="qc" data-q="${i}"><div class="in"><div class="f"><p>${q[0]}</p><div class="ask"><span role="button" tabindex="0" data-a="1">Fact</span><span role="button" tabindex="0" data-a="0">Myth</span></div></div><div class="b"><b></b><p>${q[2]}</p></div></div></div>`).join('')}
+drawQuiz();
+$('#quiz').addEventListener('click',e=>{const a=e.target.closest('[data-a]'),c=e.target.closest('.qc');if(!c)return;
+ if(c.classList.contains('flip')){return}
+ if(!a)return;const q=quiz[+c.dataset.q],ok=(a.dataset.a==='1')===q[1];
+ const b=c.querySelector('.b b');b.textContent=(ok?'Correct. ':'Not quite. ')+(q[1]?'Fact.':'Myth.');b.className=ok?'ok':'no';
+ c.classList.add('flip');answered++;if(ok)right++;
+ $('#score').textContent=answered<4?`${answered} of 4 answered · ${right} correct`:`You got ${right} of 4 right`});
+$('#quiz').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.dataset.a){e.preventDefault();e.target.click()}});
+$('#qreset').onclick=drawQuiz;
+
+/* fundraiser calc */
+$('#spend').oninput=e=>{const v=+e.target.value;$('#spendV').textContent='$'+v;$('#give').textContent='$'+(v*.25).toFixed(2)};
+
+/* board card tilt (hover only) */
+if(matchMedia('(hover:hover)').matches&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+ $('#boardGrid').addEventListener('pointermove',e=>{const c=e.target.closest('button.member');if(!c)return;const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform=`perspective(800px) rotateY(${x*10}deg) rotateX(${-y*10}deg) translateY(-4px)`});
+ $('#boardGrid').addEventListener('pointerout',e=>{const c=e.target.closest('button.member');if(c&&!c.contains(e.relatedTarget))c.style.transform=''});
+}
+
+/* fade-in */
+const fio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');fio.unobserve(e.target)}}),{threshold:.12});
+$$('.fade').forEach(el=>fio.observe(el));
+
+/* count-up once */
+const cio=new IntersectionObserver(es=>{if(!es[0].isIntersecting)return;cio.disconnect();
+  $$('[data-to]').forEach(el=>{const to=+el.dataset.to,pre=el.dataset.pre||'',suf=el.dataset.suf||'',t0=performance.now();
+    (function f(n){const p=Math.min(1,(n-t0)/1400),v=Math.round(to*(1-Math.pow(1-p,3)));el.textContent=pre+(pre?Math.max(1,v):v.toLocaleString())+suf;if(p<1)requestAnimationFrame(f)})(t0)})},{threshold:.4});
+cio.observe($('#awareness'));
+
+/* active nav link */
+const nio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)$$('#links a').forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
+['about','events','learn','board','gallery','join'].forEach(id=>nio.observe(document.getElementById(id)));
+}
+</script>
+</body>
+</html>
