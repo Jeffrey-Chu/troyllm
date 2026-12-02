@@ -79,7 +79,7 @@ button, input, textarea { font: inherit; color: inherit; border-radius: 0; }
 main { flex: 1; }
 
 /* ================= HOME HERO: the lens ================= */
-.lens { position: relative; display: flex; flex-direction: column; min-height: max(560px, min(calc(100vh - 64px), 980px)); overflow: hidden; cursor: crosshair; background: #000; touch-action: pan-y; }
+.lens { position: relative; display: flex; flex-direction: column; min-height: 0; overflow: hidden; cursor: crosshair; background: #000; touch-action: pan-y; }
 .lens img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; user-select: none; -webkit-user-drag: none; }
 .lens .base { filter: grayscale(1) contrast(1.15) brightness(.42); }
 .lens .color { -webkit-mask-image: radial-gradient(circle var(--rr, 170px) at var(--x, 70%) var(--y, 45%), #000 98%, transparent 100%); mask-image: radial-gradient(circle var(--rr, 170px) at var(--x, 70%) var(--y, 45%), #000 98%, transparent 100%); filter: contrast(1.05) saturate(1.1); }
@@ -94,7 +94,7 @@ main { flex: 1; }
 .readout { position: absolute; left: var(--x, 70%); top: var(--y, 45%); transform: translate(calc(var(--rr, 170px) + 14px), -50%); pointer-events: none; white-space: nowrap; font: 600 .68rem/1.6 var(--mono); letter-spacing: .12em; color: #fff; text-transform: uppercase; }
 .readout span { display: block; color: rgba(255, 255, 255, .6); }
 .readout b { color: var(--lime); font-weight: 600; }
-.lens-ui { position: relative; z-index: 2; flex: 1; padding-top: 4.6rem; display: flex; flex-direction: column; justify-content: flex-end; pointer-events: none; padding-bottom: clamp(2rem, 6vw, 4.5rem); background: linear-gradient(to top, rgba(0, 0, 0, .85), transparent 55%); }
+.lens-ui { position: relative; z-index: 2; flex: 1; padding-top: clamp(7rem, 16vw, 11rem); padding-bottom: clamp(3rem, 6vw, 5rem); display: flex; flex-direction: column; justify-content: flex-end; pointer-events: none; padding-bottom: clamp(2rem, 6vw, 4.5rem); background: linear-gradient(to top, rgba(0, 0, 0, .85), transparent 55%); }
 .lens-ui .wrap { pointer-events: none; }
 .lens-ui a, .lens-ui button { pointer-events: auto; }
 .lens h1 { font-weight: 500; font-size: clamp(2.6rem, min(8.4vw, 12.5vh), 9rem); line-height: .88; letter-spacing: -.05em; margin: 0; max-width: 11ch; }
@@ -277,7 +277,7 @@ td.yr { font: 600 .78rem var(--mono); color: var(--mute); }
 }
 
 /* ================= ABOUT ================= */
-.strip-hero { position: relative; height: clamp(460px, 70vh, 760px); overflow: hidden; border-bottom: 1px solid var(--line); }
+.strip-hero { position: relative; height: clamp(260px, 40vh, 400px); overflow: hidden; border-bottom: 1px solid var(--line); }
 .strip { position: absolute; top: 0; bottom: 0; left: 0; display: flex; gap: 6px; will-change: transform; }
 .strip img { height: 100%; width: auto; filter: grayscale(1) contrast(1.1) brightness(.55); transition: filter .5s; }
 .strip img:hover { filter: none; }
@@ -494,11 +494,6 @@ footer { border-top: 1px solid var(--line); }
 <!-- ===================== HOME ===================== -->
 <div class="panel" data-tab="home">
   <section class="lens" id="lens" aria-label="Troy Web Development">
-    <img class="base" src="img/room/hackathon.webp" alt="" fetchpriority="high">
-    <img class="color" src="img/room/hackathon.webp" alt="Club members presenting at a hackathon during LA Tech Week">
-    <div class="scan"></div>
-    <div class="xh"></div><div class="yh"></div><div class="ring"></div>
-    <div class="readout" aria-hidden="true"><b id="ro-a">LA TECH WEEK</b><span id="ro-b">X 0.70 · Y 0.45</span><span>Troy Web Development</span></div>
     <div class="corner l lbl" aria-hidden="true"><span class="dot blink"></span>Live · <span id="ro-n">13</span> sites</div>
     <div class="corner r lbl" aria-hidden="true">33.88° N · 117.92° W<br>Fullerton, CA</div>
     <div class="lens-ui">
@@ -540,22 +535,6 @@ footer { border-top: 1px solid var(--line); }
     </div>
   </section>
 
-
-  <section class="sec pile-sec" aria-labelledby="pile-title">
-    <div class="wrap">
-      <div class="sec-top">
-        <p class="lbl"><span class="dot"></span>From the room</p>
-        <div>
-          <h2 class="h-l" id="pile-title">Where it gets built.</h2>
-          <p class="lede">Brainstorms, hackathons, tech fairs, late nights. <span class="hov">Drag</span><span class="tch">Drag</span> the photos around the table.</p>
-        </div>
-      </div>
-      <div class="pile" id="pile">
-        <span class="pile-hint lbl">Drag to move · double-click to bring forward</span>
-        <div class="pile-actions"><button class="btn ghost sm" type="button" id="shuffle">Shuffle</button><button class="btn ghost sm" type="button" id="spread">Spread out</button></div>
-      </div>
-    </div>
-  </section>
 
   <section class="sec" aria-labelledby="play-title">
     <div class="wrap">
@@ -636,7 +615,6 @@ footer { border-top: 1px solid var(--line); }
 <!-- ===================== ABOUT ===================== -->
 <div class="panel" data-tab="about" hidden>
   <section class="strip-hero" id="strip-hero" aria-labelledby="about-title">
-    <div class="strip" id="strip"></div>
     <div class="over"><div class="wrap">
       <p class="lbl"><span class="dot"></span>Since 2023</p>
       <h1 class="h-xl" id="about-title" style="margin-top:1rem">About the club.</h1>
@@ -825,7 +803,6 @@ footer { border-top: 1px solid var(--line); }
     if (tab === 'projects') setupAuto();
     if (tab === 'about') stripTick();
     if (tab === 'join') buildNext();
-    if (tab === 'home') layoutPile();
   }
   function route() {
     var id = decodeURIComponent(location.hash.slice(1)) || 'home';
@@ -842,26 +819,6 @@ footer { border-top: 1px solid var(--line); }
     if (a && a.getAttribute('href') === location.hash) { e.preventDefault(); current = null; route(); }
   });
 
-  /* ---------------- HOME: lens hero ---------------- */
-  var lens = $('#lens'), rob = $('#ro-b'), roa = $('#ro-a'), lx = .7, ly = .45, tx = .7, ty = .45, active = false, lt = 0;
-  var SPOTS = [[.25, .45, 'Presenting'], [.5, .4, 'Hackathon intro'], [.78, .62, 'The audience'], [.45, .72, 'Laptops out']];
-  function lensSet() {
-    lens.style.setProperty('--x', (lx * 100).toFixed(2) + '%'); lens.style.setProperty('--y', (ly * 100).toFixed(2) + '%');
-    rob.textContent = 'X ' + lx.toFixed(2) + ' · Y ' + ly.toFixed(2);
-    var best = SPOTS[0], bd = 9; SPOTS.forEach(function (s) { var d = Math.hypot(s[0] - lx, s[1] - ly); if (d < bd) { bd = d; best = s; } });
-    roa.textContent = bd < .18 ? best[2] : 'LA Tech Week';
-  }
-  function lensMove(e) { var r = lens.getBoundingClientRect(); tx = (e.clientX - r.left) / r.width; ty = (e.clientY - r.top) / r.height; active = true; }
-  lens.addEventListener('pointermove', lensMove);
-  lens.addEventListener('pointerdown', lensMove);
-  lens.addEventListener('pointerleave', function () { active = false; });
-  lens.style.setProperty('--rr', Math.max(110, Math.min(200, innerWidth * .12)) + 'px');
-  (function loop(now) {
-    requestAnimationFrame(loop);
-    if (current !== 'home') return;
-    if (!active && !reduce) { var t = now / 1000; tx = .62 + .22 * Math.sin(t * .35); ty = .42 + .14 * Math.sin(t * .53 + 1); }
-    lx += (tx - lx) * .14; ly += (ty - ly) * .14; lensSet();
-  })(0);
   var WORDS = ['clubs.', 'nonprofits.', 'student groups.', 'small shops.', 'musicians.', 'games.'], wi = 0, GL = '<>/{}=#01_';
   function decode(node, to) {
     var n = Math.max(node.textContent.length, to.length), f = 0, total = 16;
@@ -936,36 +893,6 @@ footer { border-top: 1px solid var(--line); }
     swapBoard(rowsEl, rows);
   });
   $('#post-reset').addEventListener('click', function () { $('#post-in').value = ''; boardBuilt = true; swapBoard(rowsEl, boardRows); });
-
-  /* ---------------- HOME: photo pile ---------------- */
-  var PH = [['brainstorm', 'Brainstorm'], ['techfair', 'Tech Fair'], ['hackathon', 'Hackathon'], ['latechweek', 'LA Tech Week'], ['desk', 'Late nights'], ['data', 'Data work'], ['lab', 'Lecture'], ['headband', 'Builds'], ['snacks', 'Snack run'], ['selfie', 'After hours']];
-  var pile = $('#pile'), z = 10, cards = [];
-  PH.forEach(function (p, i) {
-    var f = el('figure', 'ph'); f.style.margin = 0;
-    var im = el('img'); im.src = 'img/room/' + p[0] + '.webp'; im.alt = p[1]; im.loading = 'lazy'; im.draggable = false;
-    var cap = el('figcaption'); cap.appendChild(el('span', null, p[1])); cap.appendChild(el('span', null, String(i + 1).padStart(2, '0')));
-    f.appendChild(im); f.appendChild(cap); pile.appendChild(f); cards.push(f);
-    var sx, sy, ox, oy, drag = false;
-    f.addEventListener('pointerdown', function (e) { drag = true; f.setPointerCapture(e.pointerId); sx = e.clientX; sy = e.clientY; ox = f._x; oy = f._y; f.style.zIndex = ++z; f.style.transition = 'none'; });
-    f.addEventListener('pointermove', function (e) { if (!drag) return; f._x = ox + e.clientX - sx; f._y = oy + e.clientY - sy; f.style.setProperty('--tx', f._x + 'px'); f.style.setProperty('--ty', f._y + 'px'); f.style.setProperty('--rot', ((e.clientX - sx) * .02 + f._r) + 'deg'); });
-    f.addEventListener('pointerup', function () { drag = false; f.style.transition = ''; f.style.setProperty('--rot', f._r + 'deg'); });
-    f.addEventListener('dblclick', function () { f.style.zIndex = ++z; });
-  });
-  function place(spread) {
-    var W = pile.clientWidth, H = pile.clientHeight, cw = cards[0] ? cards[0].offsetWidth : 200, ch = cw * 1.35;
-    cards.forEach(function (f, i) {
-      var x, y;
-      if (spread) { var cols = Math.max(2, Math.floor(W / (cw * .82))), rows = Math.ceil(cards.length / cols); x = (i % cols) * (W - cw) / Math.max(1, cols - 1); y = Math.floor(i / cols) * (H - ch) / Math.max(1, rows - 1); }
-      else { x = W / 2 - cw / 2 + (Math.random() - .5) * (W - cw) * .8; y = H / 2 - ch / 2 + (Math.random() - .5) * (H - ch) * .7; }
-      f._x = x; f._y = y; f._r = spread ? (Math.random() - .5) * 4 : (Math.random() - .5) * 22;
-      f.style.setProperty('--tx', x + 'px'); f.style.setProperty('--ty', y + 'px'); f.style.setProperty('--rot', f._r + 'deg');
-      f.style.transition = 'transform .7s cubic-bezier(.2,.8,.2,1)'; f.style.zIndex = ++z;
-    });
-  }
-  var piled = false; function layoutPile() { if (piled || !pile.clientWidth) return; piled = true; place(false); }
-  $('#shuffle').addEventListener('click', function () { place(false); });
-  $('#spread').addEventListener('click', function () { place(true); });
-  addEventListener('resize', function () { if (current === 'home') place(false); });
 
   /* ---------------- HOME: playground ---------------- */
   var PRESETS = [
@@ -1091,14 +1018,8 @@ footer { border-top: 1px solid var(--line); }
   });
 
   /* ---------------- ABOUT: scroll-linked film strip ---------------- */
-  var strip = $('#strip'), sh = $('#strip-hero');
-  ['lab', 'brainstorm', 'techfair', 'hackathon', 'latechweek', 'desk', 'data', 'headband', 'snacks', 'selfie'].forEach(function (k) { var im = el('img'); im.src = 'img/room/' + k + '.webp'; im.alt = ''; im.loading = 'lazy'; strip.appendChild(im); });
-  var sx = 0;
   function stripTick() {
     if (current !== 'about') return;
-    var max = Math.max(0, strip.scrollWidth - innerWidth), p = Math.min(1, Math.max(0, scrollY / (sh.offsetHeight * 1.2)));
-    var target = -(max * (.15 + p * .85)) || 0; sx += (target - sx) * .1;
-    strip.style.transform = 'translateX(' + sx.toFixed(1) + 'px)';
     aboutScroll();
     requestAnimationFrame(stripTick);
   }
