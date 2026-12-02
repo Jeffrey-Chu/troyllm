@@ -346,7 +346,7 @@ let sx=0;lb.addEventListener('touchstart',e=>sx=e.touches[0].clientX,{passive:tr
 const ring=$('#ring'),scene=$('#scene'),RP=PHOTOS.slice(0,10),n=RP.length;
 ring.innerHTML=RP.map((p,i)=>`<figure data-i="${i}">${ph(p.k,'',p.l,p.s)}</figure>`).join('');
 let ang=0,vel=RM?0:.1,drag=null,moved=0,R=400;
-function layout(){const W=scene.clientWidth,cw=Math.max(100,Math.min(170,W*.13));R=Math.max(W*.36,cw*n/6.28*1.15);scene.style.setProperty('--cw',cw+'px');$('#stage3').style.transform=`translateZ(${-R}px) rotateX(-8deg)`;$('.title').style.transform=`translate(-50%,-50%) translateZ(${R+60}px)`;
+function layout(){const W=scene.clientWidth,cw=Math.max(140,Math.min(250,W*.21));R=Math.max(W*.3,cw*n/6.28*1.12);scene.style.setProperty('--cw',cw+'px');$('#stage3').style.transform=`translateZ(${-R}px) rotateX(-8deg)`;$('.title').style.transform=`translate(-50%,-50%) translateZ(${R+60}px)`;
   ring.querySelectorAll('figure').forEach((f,i)=>f.style.transform=`rotateY(${i*360/n}deg) translateZ(${R}px)`)}
 const rro=new ResizeObserver(layout);rro.observe(scene);
 (function spin(){if(!drag){ang+=vel;vel+=((RM?0:.1)-vel)*.02}ring.style.transform=`rotateY(${ang}deg)`;requestAnimationFrame(spin)})();
