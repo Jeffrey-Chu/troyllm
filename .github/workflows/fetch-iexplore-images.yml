@@ -1,0 +1,39 @@
+name: fetch-iexplore-images
+on:
+  push:
+    branches: [add-iexplore-music-site]
+    paths: [.github/workflows/fetch-iexplore-images.yml]
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          B=https://images.squarespace-cdn.com/content/v1/67ea3176b33887384cc3027c
+          D=public/iexplore/img; mkdir -p $D
+          while read name path; do curl -sSfL -o "$D/$name" "$B/$path?format=1500w"; done <<'L'
+          logo.png b6dc52e9-98dc-43b2-a9e4-4382345df237/Asset+22x.png
+          home.jpg b40b6001-ff1b-4265-9068-5a6884deaca1/image_2025-04-27_224338347.jpg
+          about.jpg 5a92c0ff-08f6-4d1e-84c8-147b641d6e43/image_2025-05-09_154948767.jpg
+          hanyu.jpg b596153f-82a5-41b2-b7f4-099f625d8d54/hanyuiexplore.jpg
+          zhengbo.png f0eb9bcd-c322-4c86-a7b9-2e1c0cee8d2f/mesmhvp.png
+          ryan.jpg e425233c-5ee0-4ae3-9632-a9a358ecb589/734755836_27508158048854801_8164087247772079858_n.jpg
+          eliana.jpg 383318f8-9627-47e7-9d56-9824de5dce2d/elianaiexplore.jpg
+          cambridge-venue.jpg 54d61070-700c-4035-8852-79a7e0080e74/cambridge-court--fullerton.jpg
+          oakmont-venue.png 3fe01835-305c-40cf-a715-aa04473fc1d1/Screenshot+2026-06-05+151002.png
+          2026-07-oakmont.jpg a05871a0-695e-493e-984c-93ff2faf88b4/oakmont.jpg
+          2026-04.jpg 484ae7cd-c0be-44fd-a495-2811ecb9d9cf/111.jpg
+          2026-02.jpg cc4b7067-f04b-461e-93bc-a7fcfefbb6ae/555.jpg
+          2026-01.jpg bb1fa653-3aec-42b4-90df-089a58a1fb6b/444.jpg
+          2025-11.jpg 6850ceb9-eaab-4d67-b984-9926c4be2913/222.jpg
+          2025-09-parkvista.jpg 5c7d66d9-9bdc-426d-b62f-0e63a8ef6290/parkvista_sept2125.jpg
+          2025-03.jpg 4f723806-4e63-4c8d-99a3-db02cd65f034/marchiexplore.jpg
+          2025-02.jpg 08b9df00-425f-40e4-be4f-a9db17cf492b/febiexplore.jpg
+          2025-01.jpg 4389432d-b4ee-4514-bf26-06312cf96886/Janiexplore.jpg
+          2024-12.jpg b483b5ee-e6f8-4310-870b-86d376a2bfc3/Decemberiexplore.jpg
+          L
+          ls -la $D
+          git config user.name "RJ2020bro"; git config user.email "RJ2020bro@users.noreply.github.com"
+          git add $D && git commit -m "Add iExplore Music photos" && git push
