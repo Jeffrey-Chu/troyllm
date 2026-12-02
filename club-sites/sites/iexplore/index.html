@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>iExplore Music</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,300..900;1,62..125,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a student gig poster that grew up — confident, warm, calm on the eyes
+   IDEA: the concert hall: house lights down, photos orbit the name, then the season scrolls past like tickets
+   PICTURE: the real performance photos circling the wordmark in 3D, passing in front of and behind it
+   COLOUR+TYPE: soft charcoal-green stage, stone paper, muted teal, dusty rose; Archivo at expanded and condensed widths
+   LAYOUT: orbit hero, venue marquee, pinned horizontal ticket run, 3D piano, photo pile, flip team, booking ticket, footer */
+:root{color-scheme:light dark;
+--bg:light-dark(#ecebe5,#191e1d);--bg2:light-dark(#e1e0d9,#202726);--ink:light-dark(#252b2a,#dedfd8);--mute:light-dark(#66706c,#97a09c);
+--stage:#1c2321;--stage2:#252e2c;--on:#e6e4dc;--teal:light-dark(#4b726d,#76a19b);--teal2:light-dark(#d3ddda,#263130);--rose:#c9836f;--line:light-dark(#cfcdc5,#323b39);--card:light-dark(#f5f4ef,#222a29)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Archivo,system-ui,sans-serif;font-stretch:100%;overflow-x:clip}
+h1,h2,h3,.dsp{font-family:Archivo,sans-serif;font-stretch:125%;font-weight:800;line-height:.95;margin:0;text-wrap:balance;letter-spacing:-.01em}
+h2{font-size:clamp(36px,5.6vw,64px);text-transform:uppercase}
+h3{font-size:22px;font-stretch:112%;font-weight:700;line-height:1.1}
+.cond{font-stretch:70%;font-weight:600}
+a{color:inherit}
+.band{padding:clamp(56px,8vw,112px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.lead{font-size:18px;max-width:58ch;color:var(--mute)}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:999px;border:1.5px solid currentColor;background:none;font:600 15px Archivo,sans-serif;font-stretch:108%;color:inherit;text-decoration:none;cursor:pointer;transition:transform .2s,background .2s}
+.btn:hover{transform:translateY(-2px)}.btn.f{background:var(--rose);border-color:var(--rose);color:#fff}
+.btn:disabled{opacity:.4;cursor:default}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+:focus-visible{outline:3px solid var(--rose);outline-offset:3px}
+/* image with graceful fallback */
+.ph{position:relative;overflow:hidden;background:linear-gradient(150deg,#4b726d,#2c403d)}
+.ph img{display:block;width:100%;height:100%;object-fit:cover}
+.ph.noimg img{display:none}
+.ph.noimg::before{content:attr(data-l);position:absolute;left:12px;top:10px;right:12px;color:#e6e4dc;font:800 clamp(18px,2.4vw,28px)/1 Archivo;font-stretch:125%;text-transform:uppercase}
+.ph.noimg::after{content:attr(data-s);position:absolute;left:12px;bottom:10px;right:12px;color:#e6e4dcb0;font:500 13px/1.3 Archivo}
+/* nav */
+nav{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--stage) 92%,transparent);backdrop-filter:blur(10px);color:var(--on)}
+nav .wrap{display:flex;align-items:center;gap:16px;padding:8px max(5vw,16px);flex-wrap:wrap}
+.logo{height:44px;display:flex;align-items:center;text-decoration:none;font:800 18px Archivo;font-stretch:125%}
+.logo img{height:44px;width:auto;filter:invert(1) brightness(.95)}.logo b{display:none}.logo.noimg b{display:inline}.logo.noimg img{display:none}
+nav ul{display:flex;gap:2px;list-style:none;margin:0 0 0 auto;padding:0;overflow-x:auto}
+nav ul a{display:block;padding:10px 13px;border-radius:999px;text-decoration:none;font-size:15px;white-space:nowrap}
+nav ul a.on,nav ul a:hover{background:#ffffff14}
+/* hero orbit */
+.hero{background:var(--stage);color:var(--on);position:relative;overflow:hidden;padding:0}
+.spot{position:absolute;inset:0;background:radial-gradient(600px circle at var(--mx,50%) var(--my,40%),#ffffff12,transparent 60%);pointer-events:none}
+.scene{height:min(86vh,760px);min-height:520px;perspective:1300px;position:relative;cursor:grab;touch-action:pan-y;user-select:none}
+.scene:active{cursor:grabbing}
+.stage3{position:absolute;left:50%;top:46%;transform-style:preserve-3d}
+.ring{position:absolute;transform-style:preserve-3d}
+.ring figure{position:absolute;margin:0;width:var(--cw);height:calc(var(--cw)*1.25);left:calc(var(--cw)/-2);top:calc(var(--cw)*-.625);border-radius:8px;overflow:hidden;cursor:pointer;box-shadow:0 30px 40px -20px #000a}
+.ring .ph{position:absolute;inset:0}
+.title{position:absolute;left:0;top:0;text-align:center;white-space:nowrap;pointer-events:none}
+.title h1{font-size:clamp(54px,12vw,176px);font-weight:900;color:var(--on);text-shadow:0 10px 40px #0008}
+.title .sub{display:block;font:600 clamp(14px,1.6vw,20px) Archivo;font-stretch:125%;letter-spacing:.5em;margin-top:10px;color:var(--rose);text-transform:uppercase}
+.heroinfo{position:absolute;left:0;right:0;bottom:0;padding:0 max(5vw,16px) 28px;display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap}
+.heroinfo p{max-width:30em;margin:0;color:#e6e4dccc;font-size:16.5px}
+.heroinfo .hint{font-size:13px;color:#e6e4dc88}
+/* marquee */
+.mq{background:var(--rose);color:#fff;overflow:hidden;white-space:nowrap;padding:12px 0}
+.mq div{display:inline-flex;gap:40px;animation:mq 40s linear infinite;font:700 15px Archivo;font-stretch:115%;text-transform:uppercase}
+.mq span::after{content:"✦";margin-left:40px;opacity:.7}
+@keyframes mq{to{transform:translateX(-50%)}}
+/* intro */
+.intro{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:center}
+.intro h2 em{font-style:italic;font-stretch:70%;font-weight:500;color:var(--teal);text-transform:none}
+.persp{perspective:1000px}
+.persp .ph{aspect-ratio:4/5;border-radius:12px;transform:rotateY(-10deg) rotateX(4deg);box-shadow:30px 40px 60px -40px #0009;transition:transform .3s}
+/* pinned ticket run */
+.run{background:var(--stage);color:var(--on);position:relative}
+.pin{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;flex-direction:column;justify-content:center}
+.runhead{padding:0 max(5vw,16px) 20px;display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap}
+.track{display:flex;gap:26px;padding:20px max(5vw,16px);will-change:transform;perspective:1200px}
+.tk{flex:0 0 clamp(260px,26vw,340px);background:var(--stage2);border-radius:14px;overflow:hidden;position:relative;transform-style:preserve-3d;transition:transform .4s;cursor:pointer;border:0;padding:0;color:inherit;text-align:left;font:inherit}
+.tk:hover{transform:rotateY(-8deg) translateY(-6px)}
+.tk .ph{aspect-ratio:4/3}
+.tk .body{padding:16px 18px 18px;position:relative}
+.tk .body::before{content:"";position:absolute;left:0;right:0;top:0;border-top:2px dashed #ffffff22}
+.tk .d{font:800 40px/1 Archivo;font-stretch:125%}
+.tk .m{font:600 14px Archivo;font-stretch:115%;text-transform:uppercase;color:var(--rose)}
+.tk .v{font-size:15px;color:#e6e4dcbb;margin-top:8px}
+.tk .up{position:absolute;top:12px;left:12px;z-index:2;background:var(--rose);color:#fff;font-size:12.5px;font-weight:700;padding:4px 10px;border-radius:999px}
+.prog{height:3px;background:#ffffff1a;margin:10px max(5vw,16px) 0;border-radius:2px}.prog i{display:block;height:100%;width:0;background:var(--rose);border-radius:2px}
+@media(max-width:760px){.pin{position:relative;height:auto;padding:60px 0}.track{overflow-x:auto;scroll-snap-type:x mandatory;transform:none!important}.tk{scroll-snap-align:start}.prog{display:none}}
+/* drawer */
+.drawer{position:fixed;inset:0;z-index:60;display:none;background:#0f1312b8;backdrop-filter:blur(4px)}
+.drawer.on{display:block}
+.dpanel{position:absolute;right:0;top:0;bottom:0;width:min(560px,100%);background:var(--bg);color:var(--ink);overflow:auto;padding:22px;animation:slide .35s ease}
+@keyframes slide{from{transform:translateX(40px);opacity:0}}
+.dpanel .ph{aspect-ratio:4/3;border-radius:12px;margin:16px 0}
+.dpanel h3{font-size:30px}
+dl{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;margin:16px 0}dt{color:var(--mute)}dd{margin:0}
+.x{width:46px;height:46px;border-radius:50%;border:1.5px solid var(--ink);background:none;color:var(--ink);font-size:20px;cursor:pointer}
+/* piano */
+.pgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(24px,4vw,56px);align-items:center}
+.pstage{perspective:900px;position:relative;padding-top:150px}
+#fx{position:absolute;left:0;right:0;top:0;height:170px;width:100%;pointer-events:none}
+.keys{position:relative;display:flex;height:clamp(140px,16vw,190px);transform:rotateX(26deg);transform-origin:50% 0;transform-style:preserve-3d;user-select:none;touch-action:none;background:var(--stage);padding:10px 8px 10px;border-radius:12px;box-shadow:0 40px 50px -30px #000a}
+.w{flex:1;background:linear-gradient(#f6f5f0,#e4e2da);border-right:1px solid #b9b6ac;border-radius:0 0 6px 6px;position:relative;cursor:pointer;transform-origin:50% 0;transition:transform .08s,background .1s;box-shadow:inset 0 -7px 0 #d0cdc3}
+.b{position:absolute;top:10px;height:58%;background:linear-gradient(#3d4644,#121615);border-radius:0 0 5px 5px;z-index:2;cursor:pointer;transform-origin:50% 0;transition:transform .08s;box-shadow:inset 0 -5px 0 #000,0 5px 5px #0007}
+.w.on{transform:rotateX(-6deg);background:linear-gradient(#ead5cd,#dfc0b5)}.b.on{transform:rotateX(-7deg);background:linear-gradient(#c9836f,#8c5242)}
+.w.hit{background:linear-gradient(#cfe0dc,#b2ccc6)}.w.miss,.b.miss{background:#d9a79a}
+.k{position:absolute;bottom:12px;left:0;right:0;text-align:center;font-size:11px;color:#8d8a80}.b .k{color:#8d958f;bottom:8px}
+.deck{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}.deck .btn{min-height:42px;font-size:14px;padding:0 14px}
+.rec.on{background:var(--rose);border-color:var(--rose);color:#fff}
+.game{margin-top:16px;padding:14px 16px;border-radius:14px;background:var(--card);border:1px solid var(--line);font-size:15px}
+.game b{color:var(--teal)}
+@media(max-width:720px){.k{display:none}}
+/* photo pile */
+.pilewrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(24px,4vw,56px);align-items:center}
+.pile{position:relative;height:clamp(420px,48vw,560px);border-radius:20px;background:var(--teal2);overflow:hidden}
+.pc{position:absolute;width:clamp(150px,20vw,230px);background:#f6f5f0;padding:8px 8px 30px;border-radius:3px;box-shadow:0 14px 24px -12px #0008;cursor:grab;touch-action:none;transition:box-shadow .2s}
+.pc:active{cursor:grabbing;box-shadow:0 30px 40px -16px #0009}
+.pc .ph{aspect-ratio:1}
+.pc span{position:absolute;left:10px;right:10px;bottom:6px;font:600 12.5px Archivo;font-stretch:90%;color:#333;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lb{position:fixed;inset:0;z-index:70;background:#0f1312e6;display:none;place-items:center;padding:60px 16px}
+.lb.on{display:grid}.lb .ph{width:min(1000px,100%);aspect-ratio:4/3;border-radius:10px;background:#000}.lb .ph img{object-fit:contain}
+.lb p{color:#ddd;text-align:center;margin:10px 0 0}
+.lbb{position:absolute;width:48px;height:48px;border-radius:50%;border:0;background:#ecebe5;color:#252b2a;font-size:20px;cursor:pointer}
+/* featured */
+.feat{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.vid{display:block;position:relative;aspect-ratio:16/10;text-decoration:none;perspective:1000px}
+.vid .ph{position:absolute;inset:0;border-radius:14px;transition:transform .5s;box-shadow:0 40px 50px -36px #000a}
+.vid:hover .ph{transform:rotateY(5deg) rotateX(-2deg)}
+.pb{position:absolute;inset:0;display:grid;place-items:center;z-index:2}
+.pb b{width:80px;height:80px;border-radius:50%;background:#f5f4efee;display:grid;place-items:center;box-shadow:0 10px 30px #0005}
+.pb b::after{content:"";border-left:22px solid var(--rose);border-block:13px solid transparent;margin-left:6px}
+.mvt{border-left:3px solid var(--rose);padding-left:14px;margin:18px 0;font-size:18px}
+/* team */
+.team{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:18px;margin-top:30px}
+.card3{perspective:900px;aspect-ratio:3/4;cursor:pointer;background:none;border:0;padding:0;color:inherit;font:inherit;text-align:left}
+.inner{position:relative;width:100%;height:100%;transition:transform .7s;transform-style:preserve-3d}
+.card3.flip .inner{transform:rotateY(180deg)!important}
+.face{position:absolute;inset:0;backface-visibility:hidden;border-radius:14px;overflow:hidden;box-shadow:0 26px 36px -26px #0008}
+.face.front .ph{position:absolute;inset:0}
+.nm{position:absolute;left:0;right:0;bottom:0;padding:44px 16px 14px;background:linear-gradient(transparent,#1c2321ee);color:#ecebe5}
+.nm span{font-size:14px;opacity:.85}
+.face.back{transform:rotateY(180deg);background:var(--stage);color:var(--on);padding:22px;display:flex;flex-direction:column;justify-content:space-between}
+.face.back .big{font:800 34px/1 Archivo;font-stretch:125%;color:var(--rose);text-transform:uppercase}
+/* booking */
+.builder{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;margin-top:30px}
+fieldset{border:0;margin:0 0 18px;padding:0}legend{font-weight:700;margin-bottom:10px}
+.opt{display:flex;flex-wrap:wrap;gap:8px}
+.opt input{position:absolute;opacity:0;pointer-events:none}
+.opt label{min-height:42px;display:inline-flex;align-items:center;padding:0 15px;border:1.5px solid var(--line);border-radius:999px;cursor:pointer;font-size:15px;background:var(--card)}
+.opt input:checked+label{background:var(--teal);color:#f4f3ee;border-color:var(--teal)}
+.opt input:focus-visible+label{outline:3px solid var(--rose);outline-offset:2px}
+.fl{display:grid;gap:6px;margin-bottom:14px}
+.fl input{font:16px Archivo;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);min-height:46px}
+.ticket{background:var(--stage);color:var(--on);border-radius:18px;padding:26px;align-self:start;position:sticky;top:84px;transform:rotate(1deg)}
+.ticket pre{white-space:pre-wrap;font:14.5px/1.6 Archivo;margin:16px 0;border-top:1.5px dashed #ffffff30;padding-top:16px;color:#e6e4dcdd}
+.note{font-size:13.5px;opacity:.7;margin-top:12px}
+footer{background:var(--stage);color:var(--on)}
+.fg{display:grid;grid-template-columns:minmax(0,1.5fr) repeat(2,minmax(0,1fr));gap:32px}
+footer ul{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:8px}
+.big-foot{font:900 clamp(48px,11vw,150px)/.9 Archivo;font-stretch:125%;color:#ffffff10;margin-top:40px;white-space:nowrap;overflow:hidden}
+.toast{position:fixed;bottom:20px;left:50%;translate:-50% 0;background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:999px;font-weight:600;opacity:0;transition:opacity .3s;z-index:80;pointer-events:none}.toast.on{opacity:1}
+.rv{opacity:0;translate:0 26px;transition:opacity .8s,translate .8s}.rv.in{opacity:1;translate:0 0}
+@media(max-width:860px){.intro,.pgrid,.pilewrap,.feat,.builder,.fg{grid-template-columns:minmax(0,1fr)}.ticket{position:relative;top:0;transform:none}.heroinfo .hint{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;translate:0}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="logo" href="#top"><img data-img="logo" alt="iExplore Music"><b>iExplore</b></a>
+  <ul id="menu"><li><a href="#about">About</a></li><li><a href="#season">Performances</a></li><li><a href="#play">Piano</a></li><li><a href="#photos">Photos</a></li><li><a href="#team">Team</a></li><li><a href="#book">Book us</a></li></ul>
+</div></nav>
+
+<header class="hero" id="top">
+  <div class="scene" id="scene" aria-label="Performance photos orbiting the iExplore name — drag to spin, tap a photo to open">
+    <div class="spot"></div>
+    <div class="stage3" id="stage3">
+      <div class="ring" id="ring"></div>
+      <div class="title"><h1>iExplore</h1><span class="sub">Music</span></div>
+    </div>
+  </div>
+  <div class="heroinfo">
+    <p>A student-run organization that showcases young talent and brings live performances to our community.</p>
+    <span class="hint">Drag to spin · tap a photo</span>
+  </div>
+</header>
+<div class="mq" aria-hidden="true"><div id="mq"></div></div>
+
+<section class="band" id="about"><div class="wrap intro">
+  <div class="rv">
+    <h2>Music brings <em>people</em> together.</h2>
+    <p class="lead" style="margin-top:22px">Our team works to produce strong performances and share the joy of music. We create performance opportunities for young and aspiring musicians in our community — singers, instrumentalists, experienced performers and first-timers alike — and we welcome everyone in the audience, too.</p>
+    <div class="row" style="margin-top:24px"><a class="btn f" href="#season">Perform with us</a><a class="btn" href="#team">Meet the team</a></div>
+  </div>
+  <div class="persp rv" id="aboutTilt"><div class="ph" data-img="about" data-l="iExplore" data-s="Our musicians"></div></div>
+</div></section>
+
+<section class="run" id="season">
+  <div class="pin" id="pin">
+    <div class="runhead"><div><h2>The season</h2><p style="color:#e6e4dcaa;margin:10px 0 0">Every performance so far — scroll through, tap a ticket for details.</p></div><div class="row" id="vf"></div></div>
+    <div class="track" id="track"></div>
+    <div class="prog"><i id="progbar"></i></div>
+  </div>
+</section>
+<div class="drawer" id="drawer" role="dialog" aria-label="Performance details"><div class="dpanel" id="dpanel"></div></div>
+
+<section class="band" style="background:var(--bg2)"><div class="wrap feat">
+  <a class="vid rv" href="https://www.youtube.com/@iExploreMusic" target="_blank" rel="noopener" aria-label="Watch on YouTube">
+    <div class="ph" data-img="home" data-l="Rachmaninoff" data-s="Piano Concerto No. 2"></div><span class="pb"><b></b></span>
+  </a>
+  <div class="rv">
+    <span class="cond" style="color:var(--rose);text-transform:uppercase;font-size:15px">Featured performance</span>
+    <h2 style="margin-top:12px">Rachmaninoff, Concerto No.&nbsp;2</h2>
+    <p class="mvt">Piano Concerto No. 2, Op. 18 — III. Allegro scherzando<br><span style="color:var(--mute)">Ryan Jian &amp; Hanyu Huang</span></p>
+    <div class="row"><a class="btn f" href="https://www.youtube.com/@iExploreMusic" target="_blank" rel="noopener">Watch on YouTube</a><a class="btn" href="https://www.instagram.com/iexplore_org/" target="_blank" rel="noopener">Instagram</a></div>
+  </div>
+</div></section>
+
+<section class="band" id="play"><div class="wrap pgrid">
+  <div>
+    <h2>Your turn</h2>
+    <p class="lead">Tap the keys or type A–; (black keys W E T Y U O P). Record a phrase, play it back, or test your ear.</p>
+    <div class="deck">
+      <button class="btn rec" id="rec" type="button" aria-pressed="false">● Record</button>
+      <button class="btn" id="pl" type="button" disabled>▶ Play back</button>
+      <button class="btn" id="demo" type="button">♪ Demo</button>
+      <button class="btn" id="sus" type="button" aria-pressed="false">Pedal off</button>
+    </div>
+    <div class="game" aria-live="polite"><button class="btn" id="ear" type="button" style="min-height:40px">Ear trainer</button> <span id="gmsg" style="margin-left:6px">Hear a note, find it on the keys.</span></div>
+  </div>
+  <div class="pstage"><canvas id="fx" aria-hidden="true"></canvas><div class="keys" id="keys" role="group" aria-label="Playable piano"></div></div>
+</div></section>
+
+<section class="band" id="photos" style="background:var(--bg2)"><div class="wrap pilewrap">
+  <div>
+    <h2>The photo pile</h2>
+    <p class="lead">Drag photos around, double-tap to open one, or shuffle the pile.</p>
+    <div class="row" style="margin-top:20px"><button class="btn" id="shuffle" type="button">Shuffle</button><button class="btn" id="spread" type="button">Spread out</button><button class="btn" id="openAll" type="button">View all</button></div>
+  </div>
+  <div class="pile" id="pile"></div>
+</div></section>
+<div class="lb" id="lb" role="dialog" aria-label="Photo viewer"><div style="width:100%;display:grid;justify-items:center"><div class="ph" id="lbph"></div><p id="lbc"></p></div>
+<button class="lbb" id="lbx" style="top:12px;right:12px" aria-label="Close">×</button><button class="lbb" id="lbp" style="left:12px;top:50%" aria-label="Previous">←</button><button class="lbb" id="lbn" style="right:12px;top:50%" aria-label="Next">→</button></div>
+
+<section class="band" id="team"><div class="wrap">
+  <h2>The team</h2><p class="lead">Tap a card to turn it over.</p>
+  <div class="team" id="tm"></div>
+</div></section>
+
+<section class="band" id="book" style="background:var(--teal2)"><div class="wrap">
+  <h2>Host a performance</h2>
+  <p class="lead">Venues open to student performances: build your request and we’ll draft the email. Musicians: open a date in the season to sign up.</p>
+  <div class="builder">
+    <form id="req" novalidate>
+      <fieldset><legend>Venue type</legend><div class="opt" id="o-venue"></div></fieldset>
+      <fieldset><legend>Music you’d enjoy</legend><div class="opt" id="o-style"></div></fieldset>
+      <fieldset><legend>Instruments</legend><div class="opt" id="o-inst"></div></fieldset>
+      <div class="fl"><label for="org">Venue name</label><input id="org" autocomplete="organization"></div>
+      <div class="fl"><label for="when">Preferred date</label><input id="when" type="date"></div>
+      <div class="fl"><label for="who">Your name</label><input id="who" autocomplete="name"></div>
+    </form>
+    <aside class="ticket" aria-live="polite">
+      <h3>Performance inquiry</h3><pre id="out"></pre>
+      <div class="row"><button class="btn f" type="button" id="cp">Copy email</button><a class="btn" id="mail" href="#">Open in mail</a></div>
+      <p class="note">To: iexploremusic98@gmail.com · or use the <a href="https://docs.google.com/forms/d/e/1FAIpQLSeFjXSUZdb1e-NzOWA8gfwIqdOcq8Yjbj7qPf-1OcMk7dulDg/viewform?usp=header" target="_blank" rel="noopener">venue request form</a></p>
+    </aside>
+  </div>
+</div></section>
+
+<footer class="band"><div class="wrap">
+  <div class="fg">
+    <div><h3 style="font-size:26px">iExplore Music Organization</h3><p style="opacity:.75;max-width:40ch">Student-run. Recognized through the <a href="https://www.presidentialserviceawards.gov/" target="_blank" rel="noopener">President’s Volunteer Service Award</a>.</p></div>
+    <div><b>Contact</b><ul><li><a href="mailto:iexploremusic98@gmail.com">iexploremusic98@gmail.com</a></li><li><button class="btn" type="button" id="cpe" style="min-height:40px;font-size:13.5px">Copy address</button></li></ul></div>
+    <div><b>Follow</b><ul><li><a href="https://www.instagram.com/iexplore_org/" target="_blank" rel="noopener">Instagram @iexplore_org</a></li><li><a href="https://www.youtube.com/@iExploreMusic" target="_blank" rel="noopener">YouTube @iExploreMusic</a></li></ul></div>
+  </div>
+  <div class="big-foot" aria-hidden="true">iExplore Music</div>
+  <div style="font-size:13.5px;opacity:.55">© <span id="yr"></span> iExplore Music Organization</div>
+</div></footer>
+<div class="toast" id="toast"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s),RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t.h);t.h=setTimeout(()=>t.classList.remove('on'),1800)};
+$('#yr').textContent=new Date().getFullYear();
+
+/* ---------- images: local file first (img/), then the original site's CDN ---------- */
+const CDN='https://images.squarespace-cdn.com/content/v1/67ea3176b33887384cc3027c/';
+const IMG={
+ logo:['logo.png','b6dc52e9-98dc-43b2-a9e4-4382345df237/Asset+22x.png?format=1500w'],
+ home:['home.jpg','b40b6001-ff1b-4265-9068-5a6884deaca1/image_2025-04-27_224338347.jpg'],
+ about:['about.jpg','5a92c0ff-08f6-4d1e-84c8-147b641d6e43/image_2025-05-09_154948767.jpg'],
+ hanyu:['hanyu.jpg','b596153f-82a5-41b2-b7f4-099f625d8d54/hanyuiexplore.jpg'],
+ zhengbo:['zhengbo.png','f0eb9bcd-e322-4c86-a7b9-2e1c0cee8d2f/mesmhvp.png'],
+ ryan:['ryan.jpg','e425233c-5ee0-4ae3-9632-a9a358ecb589/734755836_27508158048854801_8164087247772079858_n.jpg'],
+ eliana:['eliana.jpg','383318f8-9627-47e7-9d56-9824de5dce2d/elianaiexplore.jpg'],
+ cambridge:['cambridge-venue.jpg','54d61070-700c-4035-8852-79a7e0080e74/cambridge-court--fullerton.jpg'],
+ oakmontv:['oakmont-venue.png','3fe01835-305c-40cf-a715-aa04473fc1d1/Screenshot+2026-06-05+151002.png'],
+ p2607:['2026-07-oakmont.jpg','a05871a0-695e-493e-984c-93ff2faf88b4/oakmont.jpg'],
+ p2604:['2026-04.jpg','484ae7cd-c0be-44fd-a495-2811ecb9d9cf/111.jpg'],
+ p2602:['2026-02.jpg','cc4b7067-f04b-461e-93bc-a7fcfefbb6ae/555.jpg'],
+ p2601:['2026-01.jpg','bb1fa653-3aec-42b4-90df-089a58a1fb6b/444.jpg'],
+ p2511:['2025-11.jpg','6850ceb9-eaab-4d67-b984-9926c4be2913/222.jpg'],
+ p2509:['2025-09-parkvista.jpg','5c7d66d9-9bdc-426d-b62f-0e63a8ef6290/parkvista_sept2125.jpg'],
+ p2503:['2025-03.jpg','4f723806-4e63-4c8d-99a3-db02cd65f034/marchiexplore.jpg'],
+ p2502:['2025-02.jpg','08b9df00-425f-40e4-be4f-a9db17cf492b/febiexplore.jpg'],
+ p2501:['2025-01.jpg','4389432d-b4ee-4514-bf26-06312cf96886/Janiexplore.jpg'],
+ p2412:['2024-12.jpg','b483b5ee-e6f8-4310-870b-86d376a2bfc3/Decemberiexplore.jpg']};
+const tries=k=>IMG[k]?[CDN+IMG[k][1],'img/'+IMG[k][0]]:[];
+const ph=(k,alt,l,s)=>`<div class="ph" data-img="${k}" data-l="${esc(l||'')}" data-s="${esc(s||'')}"></div>`;
+function hydrate(root){(root||document).querySelectorAll('[data-img]:not([data-done])').forEach(box=>{box.dataset.done=1;
+  const list=tries(box.dataset.img);let img=box.tagName==='IMG'?box:box.querySelector('img');
+  if(!img){img=document.createElement('img');img.alt=box.dataset.s||box.dataset.l||'';img.draggable=false;box.appendChild(img)}
+  let i=0;const holder=img===box?box.closest('.logo'):box;
+  img.onerror=()=>{i++;if(i<list.length)img.src=list[i];else holder&&holder.classList.add('noimg')};
+  if(list.length)img.src=list[0];else holder&&holder.classList.add('noimg')})}
+
+/* ---------- data (from iexploremusic.org) ---------- */
+const P=[
+{d:'2026-11-29',v:'Oakmont',full:'Oakmont Senior Living',t:'3:00–4:00 pm',img:'oakmontv',form:'https://forms.gle/v2S4UgZTXNQXTtGU7',venueImg:1},
+{d:'2026-11-22',v:'Cambridge Court',full:'Cambridge Court Assisted Living',t:'11:30 am–12:30 pm',img:'cambridge',form:'https://forms.gle/FPBnN9EtM4XBjgnFA',venueImg:1},
+{d:'2026-07-12',v:'Oakmont',full:'Oakmont of Whittier',img:'p2607'},
+{d:'2026-04-19',v:'Cambridge Court',full:'Cambridge Court Assisted Living',img:'p2604'},
+{d:'2026-02-22',v:'Cambridge Court',full:'Cambridge Court Assisted Living',img:'p2602'},
+{d:'2026-01-18',v:'Cambridge Court',full:'Cambridge Court Assisted Living',img:'p2601'},
+{d:'2025-11-23',v:'Cambridge Court',full:'Cambridge Court Assisted Living',img:'p2511'},
+{d:'2025-09-21',v:'Park Vista',full:'Park Vista Assisted Living',img:'p2509'},
+{d:'2025-03-23',v:'Cambridge Court',full:'Cambridge Court Assisted Living',img:'p2503'},
+{d:'2025-02-23',v:'Cambridge Court',full:'Cambridge Court Assisted Living',img:'p2502'},
+{d:'2025-01-26',v:'Cambridge Court',full:'Cambridge Court Assisted Living',img:'p2501'},
+{d:'2024-12-22',v:'Cambridge Court',full:'Cambridge Court Assisted Living',img:'p2412'}
+].map(p=>({...p,date:new Date(p.d+'T12:00')})).sort((a,b)=>b.date-a.date);
+const today=new Date();today.setHours(0,0,0,0);P.forEach(p=>p.up=p.date>=today);
+const fmt=(d,o)=>d.toLocaleDateString('en-US',o||{month:'short',day:'numeric',year:'numeric'});
+const TEAM=[{n:'Hanyu Huang',r:'President',l:'Performance Lead',img:'hanyu'},{n:'Zhengbo Yu',r:'Co-President',l:'Outreach Lead',img:'zhengbo'},{n:'Ryan Jian',r:'Vice President',l:'Development Lead',img:'ryan'},{n:'Eliana Wong',r:'Activities Director',l:'Logistics Lead',img:'eliana'}];
+const PHOTOS=[...P.filter(p=>!p.venueImg).map(p=>({k:p.img,l:fmt(p.date,{month:'short',year:'numeric'}),s:p.full})),{k:'about',l:'iExplore',s:'Our musicians'},{k:'home',l:'Featured',s:'Rachmaninoff Concerto No. 2'}];
+
+/* ---------- lightbox ---------- */
+let shown=PHOTOS,cur=0;const lb=$('#lb');
+const openLb=(list,i)=>{shown=list;cur=(i+list.length)%list.length;const p=list[cur],box=$('#lbph');box.className='ph';box.innerHTML='';box.removeAttribute('data-done');box.dataset.img=p.k;box.dataset.l=p.l;box.dataset.s=p.s;hydrate(box.parentNode);$('#lbc').textContent=`${p.s} · ${p.l} · ${cur+1}/${list.length}`;lb.classList.add('on')};
+$('#lbx').onclick=()=>lb.classList.remove('on');$('#lbp').onclick=()=>openLb(shown,cur-1);$('#lbn').onclick=()=>openLb(shown,cur+1);
+lb.addEventListener('click',e=>{if(e.target===lb)lb.classList.remove('on')});
+let sx=0;lb.addEventListener('touchstart',e=>sx=e.touches[0].clientX,{passive:true});lb.addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>50)openLb(shown,cur+(d<0?1:-1))});
+
+/* ---------- hero orbit ---------- */
+const ring=$('#ring'),scene=$('#scene'),RP=PHOTOS.slice(0,10),n=RP.length;
+ring.innerHTML=RP.map((p,i)=>`<figure data-i="${i}">${ph(p.k,'',p.l,p.s)}</figure>`).join('');
+let ang=0,vel=RM?0:.1,drag=null,moved=0,R=400;
+function layout(){const W=scene.clientWidth,cw=Math.max(140,Math.min(250,W*.21));R=Math.max(W*.3,cw*n/6.28*1.12);scene.style.setProperty('--cw',cw+'px');$('#stage3').style.transform=`translateZ(${-R}px) rotateX(-8deg)`;$('.title').style.transform=`translate(-50%,-50%) translateZ(${R+60}px)`;
+  ring.querySelectorAll('figure').forEach((f,i)=>f.style.transform=`rotateY(${i*360/n}deg) translateZ(${R}px)`)}
+const rro=new ResizeObserver(layout);rro.observe(scene);
+(function spin(){if(!drag){ang+=vel;vel+=((RM?0:.1)-vel)*.02}ring.style.transform=`rotateY(${ang}deg)`;requestAnimationFrame(spin)})();
+scene.addEventListener('pointermove',e=>{const r=scene.getBoundingClientRect();scene.style.setProperty('--mx',e.clientX-r.left+'px');scene.style.setProperty('--my',e.clientY-r.top+'px');
+  if(!drag)return;const dx=e.clientX-drag.x;moved=Math.max(moved,Math.abs(dx));const na=drag.a+dx*.3;vel=na-ang;ang=na});
+scene.addEventListener('pointerdown',e=>{drag={x:e.clientX,a:ang};moved=0;scene.setPointerCapture(e.pointerId)});
+scene.addEventListener('pointerup',e=>{if(drag&&moved<6){scene.releasePointerCapture(e.pointerId);const f=document.elementFromPoint(e.clientX,e.clientY)?.closest('figure');if(f)openLb(RP,+f.dataset.i)}drag=null});
+$('#mq').innerHTML=[...P,...P].map(p=>`<span>${esc(p.full)} · ${fmt(p.date,{month:'short',year:'numeric'})}</span>`).join('');
+
+/* ---------- season: pinned ticket run ---------- */
+const VEN=['All','Cambridge Court','Oakmont','Park Vista'];let vf='All';
+$('#vf').innerHTML=VEN.map(v=>`<button class="btn" type="button" data-v="${v}" aria-pressed="${v==='All'}" style="min-height:40px;font-size:14px;${v==='All'?'background:#ffffff1f':''}">${v}</button>`).join('');
+const track=$('#track'),run=$('#season'),pin=$('#pin');
+function tickets(){const L=P.filter(p=>vf==='All'||p.v===vf);
+  track.innerHTML=L.map(p=>`<button class="tk" type="button" data-i="${P.indexOf(p)}">${p.up?'<span class="up">Upcoming</span>':''}${ph(p.img,'',p.v,p.full)}<div class="body"><div class="m">${fmt(p.date,{month:'long',year:'numeric'})}</div><div class="d">${String(p.date.getDate()).padStart(2,'0')}</div><div class="v">${esc(p.full)}${p.t?' · '+p.t:''}</div></div></button>`).join('');
+  hydrate(track);size()}
+function size(){if(innerWidth<=760){run.style.height='';return}const extra=Math.max(0,track.scrollWidth-innerWidth);run.style.height=(innerHeight+extra)+'px';scrollRun()}
+function scrollRun(){if(innerWidth<=760)return;const r=run.getBoundingClientRect(),max=run.offsetHeight-innerHeight,p=Math.min(1,Math.max(0,-r.top/max||0));
+  track.style.transform=`translateX(${-p*Math.max(0,track.scrollWidth-innerWidth)}px)`;$('#progbar').style.width=p*100+'%'}
+addEventListener('scroll',()=>requestAnimationFrame(scrollRun),{passive:true});addEventListener('resize',size);
+$('#vf').onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;vf=b.dataset.v;$('#vf').querySelectorAll('button').forEach(x=>{x.setAttribute('aria-pressed',x===b);x.style.background=x===b?'#ffffff1f':''});tickets()};
+const dr=$('#drawer');
+track.addEventListener('click',e=>{const t=e.target.closest('.tk');if(!t)return;const p=P[+t.dataset.i];
+  $('#dpanel').innerHTML=`<div class="row" style="justify-content:space-between"><span class="cond" style="color:var(--rose);text-transform:uppercase">${p.up?'Upcoming':'Past performance'}</span><button class="x" id="dx" type="button" aria-label="Close">×</button></div>
+  ${ph(p.img,'',p.v,p.full)}<h3>${esc(p.full)}</h3><dl><dt>Date</dt><dd>${fmt(p.date,{weekday:'long',month:'long',day:'numeric',year:'numeric'})}</dd>${p.t?`<dt>Time</dt><dd>${p.t} (1 hour)</dd>`:''}</dl>
+  ${p.form?`<a class="btn ${p.up?'f':''}" href="${p.form}" target="_blank" rel="noopener">${p.up?'Sign up to perform':'Performer sign-up form'}</a>`:'<p style="color:var(--mute)">Photos from this visit are in the photo pile below.</p>'}`;
+  hydrate($('#dpanel'));dr.classList.add('on');$('#dx').focus();tone(64+(+t.dataset.i%5)*2,.9)});
+dr.addEventListener('click',e=>{if(e.target===dr||e.target.id==='dx')dr.classList.remove('on')});
+tickets();
+
+/* ---------- piano ---------- */
+const WH=['C','D','E','F','G','A','B'],OFF=[0,2,4,5,7,9,11],wk="asdfghjkl;'zxc".split(''),bk='wetyuop[]-'.split('');
+const N=[];let wi=0,bi=0;
+for(let o=4;o<=5;o++)WH.forEach((nm,i)=>{N.push({m:12*(o+1)+OFF[i],w:1,k:wk[wi++],nm:nm+o});if(nm!=='E'&&nm!=='B')N.push({m:12*(o+1)+OFF[i]+1,w:0,k:bk[bi++],nm:nm+'♯'+o})});
+const kb=$('#keys'),nw=N.filter(x=>x.w).length;let c=0;
+kb.innerHTML=N.map(x=>x.w?(c++,`<div class="w" data-m="${x.m}"><span class="k">${x.k.toUpperCase()}</span></div>`):`<div class="b" data-m="${x.m}" style="left:calc(8px + (100% - 16px) * ${c/nw} - (100% - 16px) * ${.3/nw});width:calc((100% - 16px) * ${.6/nw})"><span class="k">${x.k.toUpperCase()}</span></div>`).join('');
+const KM={};N.forEach(x=>KM[x.k]=x.m);
+let ac,out,sus=false,rec=false,take=[],t0=0;
+const audio=()=>{if(!ac){ac=new (window.AudioContext||window.webkitAudioContext)();out=ac.createDynamicsCompressor();out.connect(ac.destination)}if(ac.state==='suspended')ac.resume();return ac};
+const fx=$('#fx'),cx=fx.getContext('2d'),parts=[];
+const fit=()=>{fx.width=fx.clientWidth*devicePixelRatio;fx.height=fx.clientHeight*devicePixelRatio};const fro=new ResizeObserver(fit);fro.observe(fx);
+function tone(m,len){try{const a=audio(),t=a.currentTime,f=440*2**((m-69)/12),g=a.createGain(),L=len||(sus?3.5:1.3);
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.26,t+.006);g.gain.exponentialRampToValueAtTime(.001,t+L);g.connect(out);
+  [[1,'triangle',1],[2,'sine',.3],[4,'sine',.06]].forEach(([h,ty,v])=>{const o=a.createOscillator(),og=a.createGain();o.type=ty;o.frequency.value=f*h;og.gain.value=v;o.connect(og).connect(g);o.start(t);o.stop(t+L+.05)})}catch(e){}}
+function play(m,len,user){tone(m,len);const el=kb.querySelector(`[data-m="${m}"]`);if(!el)return;el.classList.add('on');setTimeout(()=>el.classList.remove('on'),180);
+  const r=el.getBoundingClientRect(),F=fx.getBoundingClientRect();parts.push({x:(r.left-F.left+r.width/2)*devicePixelRatio,y:fx.height,w:r.width*.6*devicePixelRatio,h:18*devicePixelRatio,b:el.classList.contains('b')});
+  if(rec)take.push({m,t:performance.now()-t0});if(user)guess(m,el)}
+(function draw(){cx.clearRect(0,0,fx.width,fx.height);for(let i=parts.length-1;i>=0;i--){const p=parts[i];p.y-=2*devicePixelRatio;p.h+=.4;
+  cx.globalAlpha=Math.max(0,p.y/fx.height)*.8;cx.fillStyle=p.b?'#c9836f':'#6f9a95';cx.beginPath();cx.roundRect?cx.roundRect(p.x-p.w/2,p.y,p.w,p.h,5*devicePixelRatio):cx.rect(p.x-p.w/2,p.y,p.w,p.h);cx.fill();if(p.y+p.h<0)parts.splice(i,1)}
+  cx.globalAlpha=1;requestAnimationFrame(draw)})();
+let lastK=null;
+kb.addEventListener('pointerdown',e=>{const k=e.target.closest('[data-m]');if(k){lastK=k;play(+k.dataset.m,0,1)}});
+kb.addEventListener('pointermove',e=>{if(e.buttons!==1)return;const k=document.elementFromPoint(e.clientX,e.clientY)?.closest('[data-m]');if(k&&k!==lastK){lastK=k;play(+k.dataset.m,0,1)}});
+addEventListener('pointerup',()=>lastK=null);
+const held=new Set();
+addEventListener('keydown',e=>{
+  if(lb.classList.contains('on')){if(e.key==='Escape')lb.classList.remove('on');if(e.key==='ArrowRight')openLb(shown,cur+1);if(e.key==='ArrowLeft')openLb(shown,cur-1);return}
+  if(dr.classList.contains('on')){if(e.key==='Escape')dr.classList.remove('on');return}
+  if(e.target.closest('input,textarea')||e.metaKey||e.ctrlKey||e.altKey)return;const m=KM[e.key.toLowerCase()];if(m&&!held.has(m)){held.add(m);play(m,0,1)}});
+addEventListener('keyup',e=>held.delete(KM[e.key.toLowerCase()]));
+$('#sus').onclick=e=>{sus=!sus;e.currentTarget.textContent='Pedal '+(sus?'on':'off');e.currentTarget.setAttribute('aria-pressed',sus)};
+$('#rec').onclick=e=>{rec=!rec;const b=e.currentTarget;b.classList.toggle('on',rec);b.setAttribute('aria-pressed',rec);
+  if(rec){take=[];t0=performance.now();b.textContent='■ Stop';toast('Recording — play something')}else{b.textContent='● Record';$('#pl').disabled=!take.length;toast(take.length?`Recorded ${take.length} notes`:'Nothing recorded')}};
+const seq=s=>s.forEach(({m,t})=>setTimeout(()=>play(m,1.5),t));
+$('#pl').onclick=()=>seq(take);
+$('#demo').onclick=()=>{audio();seq([60,64,67,72,76,79,76,72,74,71,67,72].map((m,i)=>({m,t:i*170})).concat([72,76,79].map(m=>({m,t:2250}))))};
+let target=null,score=0,tr=0,best=0;try{best=+localStorage.getItem('iem-best')||0}catch(e){}
+const gm=$('#gmsg'),pool=N.map(x=>x.m),nameOf=m=>N.find(x=>x.m===m).nm;
+function newRound(){target=pool[Math.floor(Math.random()*pool.length)];tr=0;setTimeout(()=>tone(target,1.4),250);gm.innerHTML=`Listen… which key? Score <b>${score}</b> · best <b>${best}</b>`;$('#ear').textContent='↻ Hear again'}
+$('#ear').onclick=()=>{audio();if(target==null)newRound();else tone(target,1.4)};
+function guess(m,el){if(target==null)return;tr++;
+  if(m===target){score+=tr===1?3:1;best=Math.max(best,score);try{localStorage.setItem('iem-best',best)}catch(e){}el.classList.add('hit');setTimeout(()=>el.classList.remove('hit'),600);gm.innerHTML=`Yes — ${nameOf(m)}! Score <b>${score}</b> · best <b>${best}</b>`;target=null;$('#ear').textContent='Next note';setTimeout(()=>{if(target==null)newRound()},1300)}
+  else{el.classList.add('miss');setTimeout(()=>el.classList.remove('miss'),400);gm.innerHTML=`Not quite — go ${m<target?'higher':'lower'}. Score <b>${score}</b>`;if(tr>=3){gm.innerHTML=`It was ${nameOf(target)}. Score reset.`;const t=target;target=null;setTimeout(()=>play(t,1),300);$('#ear').textContent='Next note';score=0}}}
+
+/* ---------- photo pile ---------- */
+const pile=$('#pile');let z=1;
+pile.innerHTML=PHOTOS.map((p,i)=>`<div class="pc" data-i="${i}">${ph(p.k,'',p.l,p.s)}<span>${esc(p.l)} · ${esc(p.s)}</span></div>`).join('');
+const cards=[...pile.children];
+function scatter(spread){const W=pile.clientWidth,H=pile.clientHeight;cards.forEach((c,i)=>{const cw=c.offsetWidth,chh=c.offsetHeight;
+  let x,y;if(spread){const cols=Math.max(2,Math.floor(W/(cw*.8))),rows=Math.ceil(cards.length/cols);x=(i%cols)*((W-cw)/Math.max(1,cols-1));y=Math.floor(i/cols)*((H-chh)/Math.max(1,rows-1))}
+  else{x=W/2-cw/2+(Math.random()-.5)*W*.55;y=H/2-chh/2+(Math.random()-.5)*H*.45}
+  c.style.transition=RM?'':'left .6s cubic-bezier(.2,.8,.2,1),top .6s cubic-bezier(.2,.8,.2,1),transform .6s';
+  c.style.left=Math.max(0,Math.min(W-cw,x))+'px';c.style.top=Math.max(0,Math.min(H-chh,y))+'px';c.style.transform=`rotate(${(Math.random()-.5)*(spread?8:30)}deg)`;c.style.zIndex=++z})}
+let pd=null,lastTap=0;
+pile.addEventListener('pointerdown',e=>{const c=e.target.closest('.pc');if(!c)return;c.style.transition='box-shadow .2s';c.style.zIndex=++z;c.setPointerCapture(e.pointerId);
+  pd={c,x:e.clientX,y:e.clientY,l:c.offsetLeft,t:c.offsetTop,m:0};const now=Date.now();if(now-lastTap<320)openLb(PHOTOS,+c.dataset.i);lastTap=now});
+pile.addEventListener('pointermove',e=>{if(!pd)return;const dx=e.clientX-pd.x,dy=e.clientY-pd.y;pd.m=Math.max(pd.m,Math.abs(dx)+Math.abs(dy));
+  pd.c.style.left=Math.max(-40,Math.min(pile.clientWidth-pd.c.offsetWidth+40,pd.l+dx))+'px';pd.c.style.top=Math.max(-40,Math.min(pile.clientHeight-pd.c.offsetHeight+40,pd.t+dy))+'px';pd.c.style.transform=`rotate(${dx*.05}deg) scale(1.04)`});
+pile.addEventListener('pointerup',()=>{if(pd)pd.c.style.transform=`rotate(${(Math.random()-.5)*14}deg)`;pd=null});
+pile.addEventListener('dblclick',e=>{const c=e.target.closest('.pc');if(c)openLb(PHOTOS,+c.dataset.i)});
+$('#shuffle').onclick=()=>scatter(false);$('#spread').onclick=()=>scatter(true);$('#openAll').onclick=()=>openLb(PHOTOS,0);
+const pro=new ResizeObserver(()=>scatter(false));pro.observe(pile);
+
+/* ---------- team ---------- */
+$('#tm').innerHTML=TEAM.map((t,i)=>`<button class="card3" type="button" aria-label="${esc(t.n)} — turn card"><div class="inner"><div class="face front">${ph(t.img,'',t.n,t.r)}<div class="nm"><h3>${t.n}</h3><span>${t.r}</span></div></div>
+<div class="face back"><span style="font-size:14px;opacity:.75">${t.n}</span><div><div class="big">${t.r}</div><p style="margin:.6em 0 0;font-size:17px">${t.l}</p></div></div></div></button>`).join('');
+$('#tm').addEventListener('click',e=>{const c=e.target.closest('.card3');if(c){c.classList.toggle('flip');tone(72+[...c.parentNode.children].indexOf(c)*2,.8)}});
+const tilt=(box,sel,amt)=>{box.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const c=e.target.closest(sel);if(!c)return;const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.querySelector('.inner,.ph').style.transform=`rotateY(${x*amt}deg) rotateX(${-y*amt}deg)`});
+  box.addEventListener('pointerleave',()=>box.querySelectorAll('.inner,.ph').forEach(i=>i.style.transform=''))};
+tilt($('#tm'),'.card3:not(.flip)',14);tilt($('#aboutTilt'),'.persp',14);
+
+/* ---------- booking ---------- */
+const O={venue:['Senior living','Hospital','Library','School','Community event'],style:['Classical','Film & musicals','Pop covers','Holiday','Chinese folk'],inst:['Piano','Violin','Cello','Voice','Flute','Ensemble']};
+for(const k in O)$('#o-'+k).innerHTML=O[k].map((o,i)=>`<input type="${k==='venue'?'radio':'checkbox'}" name="${k}" id="${k}${i}" value="${o}" ${i===0?'checked':''}><label for="${k}${i}">${o}</label>`).join('');
+const pick=k=>[...document.querySelectorAll(`[name=${k}]:checked`)].map(x=>x.value);let body='';
+function render(){const org=$('#org').value.trim()||'our venue',who=$('#who').value.trim(),d=$('#when').value,dt=d?fmt(new Date(d+'T12:00'),{weekday:'long',month:'long',day:'numeric',year:'numeric'}):'a date that works for you',s=pick('style'),ins=pick('inst');
+  body=`Hi iExplore Music,\n\nI’m reaching out from ${org} (${(pick('venue')[0]||'venue').toLowerCase()}). We’d love to host a student performance on ${dt}.\n\nMusic we’d enjoy: ${s.join(', ')||'open to suggestions'}\nInstruments: ${ins.join(', ')||'whatever you bring'}\n\nPlease let us know what you need from us (piano, space, timing).\n\nThank you!${who?'\n'+who:''}`;
+  $('#out').textContent=body;$('#mail').href='mailto:iexploremusic98@gmail.com?subject='+encodeURIComponent('Performance Inquiry — '+org)+'&body='+encodeURIComponent(body);
+  try{localStorage.setItem('iem',JSON.stringify({o:$('#org').value,w:$('#who').value}))}catch(e){}}
+try{const s=JSON.parse(localStorage.getItem('iem')||'{}');if(s.o)$('#org').value=s.o;if(s.w)$('#who').value=s.w}catch(e){}
+['input','change'].forEach(ev=>$('#req').addEventListener(ev,render));$('#req').addEventListener('submit',e=>e.preventDefault());render();
+const copy=(t,m)=>navigator.clipboard.writeText(t).then(()=>toast(m),()=>toast('Copy blocked — select the text instead'));
+$('#cp').onclick=()=>copy(body,'Email copied');$('#cpe').onclick=()=>copy('iexploremusic98@gmail.com','Address copied');
+
+/* ---------- scroll ---------- */
+hydrate();
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+const links=[...document.querySelectorAll('#menu a')];
+const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.hash==='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
+['about','season','play','photos','team','book'].forEach(id=>so.observe(document.getElementById(id)));
+}
+</script>
+</body>
+</html>
